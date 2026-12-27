@@ -2,39 +2,39 @@ format: sdh/signoff@1
 kind: approval
 bundle: feature
 by: ai-panel
-at: "2026-12-27T09:20:33Z"
+at: "2026-12-27T16:17:22Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 809ab11d27a39b56c48997f6fb89649f89fc3ba4
+      blob: 35ea88733bc54615a4edad687f52dda97ad1a353
     - path: spec/contexts/gathering/model.yaml
-      blob: 4e1e0324e03618118ef2afefbe40bbc6a9a157ad
+      blob: 40bf3d2b4f767a0d2984200a56176664f516f873
     - path: spec/contexts/recording/model.yaml
-      blob: 6b9af50ce33bf8a6da7540b5555b94e58ded15fa
+      blob: 2624614bfc93b2f45b7aff539df0343318722548
     - path: spec/contexts/retrospect/model.yaml
       blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
     - path: spec/contexts/upkeep/model.yaml
-      blob: b0c55ee7b82df4d1852b49e19d0c8675daa84064
+      blob: b70ea53cc3dc23b841409a44a26662a76d5f2e29
     - path: spec/features/FEAT-0001-RECORD.yaml
-      blob: e46cccde812dbfd2a2458055d343b5f5d9fcd26e
+      blob: 38be5430e7defa200808974da1de77a166f748d1
     - path: spec/features/FEAT-0002-KEEP.yaml
-      blob: 4f805765c643d9e58b6860cc037164fd0bafcfa5
+      blob: 2e2d498cd0f6eff59f2f79c2a6ba5cc3108837f7
     - path: spec/features/FEAT-0003-COLLECT.yaml
-      blob: 88b942a8bedeade8708127c3fb8a89ee05addeb0
+      blob: 97a928a72e5b952e1c980491d8a8f46cc915c54b
     - path: spec/features/FEAT-0004-CONNECT.yaml
-      blob: 5f47703dfb7f9d2d12719adf91c88ba0983ecd3d
+      blob: 3a9cd410b35f86834d9af3b2dd743886157ad926
     - path: spec/features/FEAT-0005-DAY.yaml
       blob: 9f0194a76a14cdb8ba9cb71319bc7fbc40dd4d12
     - path: spec/features/FEAT-0006-TASK.yaml
       blob: f622269e43ad65019625fdf9e15a6e9786d711c2
     - path: spec/features/FEAT-0007-SEARCH.yaml
-      blob: 84622cec31ed5eae833978113e1643745f26b1fa
+      blob: 31f7d6d658d76646292dbfdbcea62467fba84f21
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
       blob: 161b9751e2d2fba0a7c504676664f41d35bf4b53
     - path: spec/features/FEAT-0009-UPDATE.yaml
-      blob: e95889b18910bc77a51e6a3d45857526bca08150
+      blob: 6a10c3f77ad231ace3d1debd020ac2acffc31432
     - path: spec/features/FEAT-0010-INSTALL.yaml
-      blob: 0ebedb247b8cc8406d17c6d8c551343868623c51
+      blob: f4874f69ff20235418f862a8aa81e208b86ac686
     - path: spec/flows/FLOW-0001-RECORDING.yaml
       blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
@@ -51,5 +51,5 @@ files:
       blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
-round: 1
+round: 2
 epoch: 0

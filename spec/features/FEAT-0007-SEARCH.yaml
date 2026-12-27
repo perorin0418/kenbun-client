@@ -26,7 +26,7 @@ requirements:
       context: retrospect
       elements: [SearchResult]
       flows: [FLOW-0007-SEARCH]
-      contracts: [kenbun-server, Windows のファイルシステム]
+      contracts: [kenbun-server, Windows のファイルシステム, Windows のフォルダーの選択とエクスプローラー]
   - id: REQ-0007-04-SEARCH-OFFLINE
     ears: "サーバーに接続できないとき、システムは、検索できないことを示し、入力した文を残さなければならない"
     rationale: "AI が決めた：検索はサーバーが行うので、オフラインでは結果を出せないため"

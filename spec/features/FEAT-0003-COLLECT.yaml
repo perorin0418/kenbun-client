@@ -11,7 +11,7 @@ requirements:
       context: gathering
       elements: [CollectionSettings, SourceFile, CollectedFile, INV-0209-SETTINGS-OWN-LIST, INV-0201-DEFAULT-EXT, INV-0202-NO-OVERLAP, POL-0201-INITIAL, POL-0203-SKIP-TEMP]
       flows: [FLOW-0002-DOCUMENT]
-      contracts: [Windows のファイルシステム]
+      contracts: [Windows のファイルシステム, Windows のフォルダーの選択とエクスプローラー]
   - id: REQ-0003-02-CHANGE
     ears: "設定したフォルダーのファイルが追加・変更されたとき、システムは、内容・更新日時・大きさが一致するコピーを作って送らなければならない"
     rationale: "ストーリー STORY-0001-DAYLOG から：設定したフォルダーの資料を集めて送る"
@@ -19,7 +19,7 @@ requirements:
       context: gathering
       elements: [SourceFile, CollectedFile, INV-0205-SNAPSHOT, INV-0208-COMPLETE, INV-0206-ELIGIBLE, POL-0204-RESCAN]
       flows: [FLOW-0002-DOCUMENT]
-      contracts: [Windows のファイルシステム, kenbun-server]
+      contracts: [Windows のファイルシステム, kenbun-server, Windows のデスクトップ通知]
   - id: REQ-0003-03-LATEST
     ears: "同じファイルが、送信を待つ間に何度も変わったとき、システムは最新の内容だけを送らなければならない"
     rationale: "AI が決めた：検索に使うのは最新の内容だけで、古い内容を送ると送信が遅れるため"
@@ -37,13 +37,13 @@ requirements:
       flows: [FLOW-0008-MISSING]
       contracts: [Windows のファイルシステム, kenbun-server]
   - id: REQ-0003-05-FOLDER-GONE
-    ears: "設定したフォルダーそのものが見つからないとき、システムは、通知して設定の画面に示し、利用者が削除・移動したと答えるまで、中の資料を元の場所に無いと伝えてはならない"
-    rationale: "人から聞いた：設定を直すまで待つ。フォルダーが見つからないと通知して設定の画面に出し、中の資料には、まだ元の場所に無いと付けない"
+    ears: "設定したフォルダーそのものが見つからないとき、システムは、通知して設定の画面に示し、利用者が、削除・移動したと答えるか、移動した先を選び直すまで、中の資料を元の場所に無いと伝えてはならない"
+    rationale: "人から聞いた：設定を直すまで待つ。フォルダーが見つからないと通知して設定の画面に出し、中の資料には、まだ元の場所に無いと付けない。AI が決めた：移動した先を選び直したときも、移動したと答えたものとみなす"
     touches:
       context: gathering
       elements: [WatchedFolder, MissingFile, INV-0203-REACHABLE, INV-0204-REMOVE-QUIET]
       flows: [FLOW-0008-MISSING]
-      contracts: [Windows のファイルシステム, Windows のデスクトップ通知, kenbun-server]
+      contracts: [Windows のファイルシステム, Windows のデスクトップ通知, kenbun-server, Windows のフォルダーの選択とエクスプローラー]
   - id: REQ-0003-06-ORDER-TIME
     ears: "PC の時計が戻ったとき、システムは、同じパスの確認した日時を、すでに伝えた日時に 1 ミリ秒を加えた日時にしなければならない"
     rationale: "AI が決めた：サーバーは確認した日時の新しいほうに従うので、逆転すると古い内容が検索に使われるため"
@@ -81,7 +81,7 @@ requirements:
       context: delivery
       elements: [DocumentShipment, MissingReport, INV-0306-COPY-REMOVED, INV-0308-REPORT-ALL]
       flows: [FLOW-0002-DOCUMENT, FLOW-0008-MISSING]
-      contracts: [kenbun-server, Windows のデスクトップ通知]
+      contracts: [kenbun-server, Windows のデスクトップ通知, Windows のファイルシステム]
 acceptance:
   - id: AC-0003-01-EXISTING
     requirement: REQ-0003-01-FOLDER

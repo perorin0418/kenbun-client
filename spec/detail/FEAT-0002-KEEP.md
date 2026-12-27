@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0002-KEEP, blob: 4f805765c643d9e58b6860cc037164fd0bafcfa5 }
+  - { id: FEAT-0002-KEEP, blob: 2e2d498cd0f6eff59f2f79c2a6ba5cc3108837f7 }
 ---
 # 録画と録音の送信と保管の詳細
 

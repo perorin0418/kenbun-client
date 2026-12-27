@@ -10,35 +10,35 @@ requirements:
     touches:
       context: upkeep
       elements: [AppUpdate, INV-0502-NEWER, POL-0501-CHECK]
-      contracts: [GitHub リリース]
+      contracts: [GitHub リリース, Windows の TLS と証明書の検証]
   - id: REQ-0009-02-VERIFY
     ears: "インストーラーを取得したとき、システムは、配布元の署名を検証し、検証できなければ実行せずに削除して通知しなければならない"
     rationale: "AI が決めた：すり替えられたファイルを自動で実行しないため"
     touches:
       context: upkeep
       elements: [AppUpdate, INV-0501-SIGNED]
-      contracts: [GitHub リリース, Windows のデスクトップ通知]
+      contracts: [GitHub リリース, Windows のデスクトップ通知, Windows のファイルシステム]
   - id: REQ-0009-03-QUIET
     ears: "入れる準備ができたとき、システムは、画面がロックされている間に更新し、新しいバージョンを見つけてから 24 時間ロックされなければ、10 分の予告を通知して更新しなければならない"
     rationale: "AI が決めた：作業中の記録が途切れる時間を減らす"
     touches:
       context: upkeep
       elements: [AppUpdate, POL-0502-QUIET-TIME, INV-0503-FILES-CLOSED, INV-0509-GIVE-UP]
-      contracts: [Windows のセッションと電源の通知, Windows のデスクトップ通知]
+      contracts: [Windows のセッションと電源の通知, Windows のデスクトップ通知, Windows のプロセスの起動]
   - id: REQ-0009-04-AFTER
     ears: "更新が終わったとき、システムは、新しいバージョンで起動し、設定・未送信の記録・一時停止を引き継がなければならない"
     rationale: "人から聞いた：本人が再開するまで、更新の後も一時停止のままにする"
     touches:
       context: upkeep
       elements: [AppUpdate, INV-0503-FILES-CLOSED, INV-0507-KEEP-DATA]
-      contracts: [Windows のファイルシステム]
+      contracts: [Windows のファイルシステム, Windows のプロセスの起動]
   - id: REQ-0009-05-ROLLBACK
     ears: "更新に失敗したとき、システムは、前のバージョンで起動し直して通知し、同じバージョンの更新は 24 時間以上空けて合わせて 3 回までにしなければならない"
     rationale: "AI が決めた：更新の失敗で記録が停止したままになることと、停止の繰り返しを防ぐ"
     touches:
       context: upkeep
       elements: [AppUpdate, INV-0504-KEEP-OLD, INV-0508-LIMITED-RETRY]
-      contracts: [Windows のデスクトップ通知]
+      contracts: [Windows のデスクトップ通知, Windows のファイルシステム, Windows のプロセスの起動]
 acceptance:
   - id: AC-0009-01-NEWER
     requirement: REQ-0009-01-CHECK

@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0007-SEARCH, blob: 84622cec31ed5eae833978113e1643745f26b1fa }
+  - { id: FEAT-0007-SEARCH, blob: 31f7d6d658d76646292dbfdbcea62467fba84f21 }
 ---
 # 作業と資料の検索の詳細
 

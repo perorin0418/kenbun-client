@@ -35,7 +35,7 @@ requirements:
       context: delivery
       elements: [RecordingShipment, INV-0303-REJECTED-BY-OWNER, INV-0304-LENT, POL-0304-RETRY]
       flows: [FLOW-0001-RECORDING]
-      contracts: [kenbun-server, Windows のデスクトップ通知]
+      contracts: [kenbun-server, Windows のデスクトップ通知, Windows のファイルシステム]
   - id: REQ-0002-05-RETAIN
     ears: "記録の終わりから 168 時間が過ぎたとき、システムは送信済みの録画と録音を削除しなければならない。期間は、直近に受け取ったサーバーの日時で数える"
     rationale: "人から聞いた：録画と録音は 7 日間残す。AI が決めた：PC の時計が大きく進んだだけで、まとめて削除されるのを防ぐ"

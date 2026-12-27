@@ -10,7 +10,7 @@ requirements:
     touches:
       context: upkeep
       elements: [Installation, INV-0505-NO-ADMIN]
-      contracts: [Windows のファイルシステム]
+      contracts: [Windows のファイルシステム, Windows のプロセスの起動]
   - id: REQ-0010-02-AUTOSTART
     ears: "インストールしたとき、システムは、サインインしたら自動で起動するように登録し、アンインストールしたら登録を削除しなければならない"
     rationale: "人から聞いた：サインイン中は自動で常に記録する"
@@ -19,13 +19,13 @@ requirements:
       elements: [Installation, INV-0506-AUTOSTART]
       contracts: [Windows の自動起動]
   - id: REQ-0010-03-UNINSTALL
-    ears: "利用者がアンインストールするとき、システムは、記録と資料の収集を停止して送れるものを最長 2 分まで送り、送信済みの録画と録音・鍵・資料のコピーと資料を集めた履歴・保存した結果・設定を削除しなければならない"
+    ears: "利用者がアンインストールするとき、システムは、記録と資料の収集を停止して送れるものを最長 2 分まで送り、送信済みの録画と録音・鍵・資料のコピーと資料を集めた履歴・元の場所に無いという通知・保存した結果・設定を削除しなければならない"
     rationale: "人から聞いた：送信済みの録画・録音と鍵は自動で削除する"
     touches:
       context: upkeep
       elements: [Installation, INV-0507-KEEP-DATA, POL-0308-UNINSTALL, POL-0206-CLEAR-HISTORY, RecordingShipment, DocumentShipment, MissingReport, TaskChangeQueue, ReceivedResults, ServerConnection]
       flows: [FLOW-0001-RECORDING]
-      contracts: [Windows のファイルシステム, kenbun-server]
+      contracts: [Windows のファイルシステム, kenbun-server, Windows の自動起動, Windows のプロセスの起動]
   - id: REQ-0010-04-ASK
     ears: "アンインストールするときに、送れていない録画・録音か、反映していないやるべき作業の変更が残っていれば、システムは、件数を示し、残すか削除するかを利用者が選ぶまで何も削除してはならない"
     rationale: "人から聞いた：送れていないものがあるときだけ、残すか削除するかを確認する。やるべき作業の変更も同じ画面で確認する"

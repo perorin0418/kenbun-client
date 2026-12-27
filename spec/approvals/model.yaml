@@ -2,21 +2,21 @@ format: sdh/signoff@1
 kind: approval
 bundle: model
 by: ai-panel
-at: "2026-12-27T09:20:33Z"
+at: "2026-12-27T16:16:49Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 809ab11d27a39b56c48997f6fb89649f89fc3ba4
+      blob: 35ea88733bc54615a4edad687f52dda97ad1a353
     - path: spec/contexts/gathering/model.yaml
-      blob: 4e1e0324e03618118ef2afefbe40bbc6a9a157ad
+      blob: 40bf3d2b4f767a0d2984200a56176664f516f873
     - path: spec/contexts/recording/model.yaml
-      blob: 6b9af50ce33bf8a6da7540b5555b94e58ded15fa
+      blob: 2624614bfc93b2f45b7aff539df0343318722548
     - path: spec/contexts/retrospect/model.yaml
       blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
     - path: spec/contexts/upkeep/model.yaml
-      blob: b0c55ee7b82df4d1852b49e19d0c8675daa84064
+      blob: b70ea53cc3dc23b841409a44a26662a76d5f2e29
     - path: spec/field.yaml
-      blob: 1d038eef5dc22347612db4f463a641c028204e37
+      blob: 70da80287b1a248062883853fe64c2add35a1b82
     - path: spec/flows/FLOW-0001-RECORDING.yaml
       blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
@@ -39,5 +39,5 @@ files:
       blob: 6a5cef60479f0f12f0a31a5dcd146ef3f1107509
     - path: spec/strategic/quality.yaml
       blob: cc72073faf3f9e337ce3f68547856db6e0809ec9
-round: 2
+round: 3
 epoch: 0

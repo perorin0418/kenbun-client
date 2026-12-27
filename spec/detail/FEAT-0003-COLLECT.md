@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0003-COLLECT, blob: 88b942a8bedeade8708127c3fb8a89ee05addeb0 }
+  - { id: FEAT-0003-COLLECT, blob: 97a928a72e5b952e1c980491d8a8f46cc915c54b }
 ---
 # 資料の収集と送信の詳細
 

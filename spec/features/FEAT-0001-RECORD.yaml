@@ -40,7 +40,7 @@ requirements:
     touches:
       context: recording
       elements: [Recorder, INV-0104-VISIBLE]
-      contracts: [Windows のタスクトレイ]
+      contracts: [Windows のタスクトレイ, Windows のデスクトップ通知]
   - id: REQ-0001-06-DEVICES
     ears: "モニターの構成か、使う録音機器が変わったとき、システムは、変わった機器の記録だけをそこで区切り、新しい構成で記録を続けなければならない"
     rationale: "人から聞いた：全部のモニターを録画する。AI が決めた：機器が変わっても、同じモニターは同じ番号で見返せるようにする"

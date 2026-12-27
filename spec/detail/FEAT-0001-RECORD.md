@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0001-RECORD, blob: e46cccde812dbfd2a2458055d343b5f5d9fcd26e }
+  - { id: FEAT-0001-RECORD, blob: 38be5430e7defa200808974da1de77a166f748d1 }
 ---
 # 画面と音の記録の詳細
 

@@ -12,7 +12,7 @@ requirements:
       elements: [ServerConnection]
       contracts: [kenbun-server]
   - id: REQ-0004-02-SWITCH
-    ears: "利用者が、別の PC の鍵を登録しようとしたとき、システムは、同意を得て、記録を続けながら残っているものを送り、送り終えたら記録と資料の収集を停止して最後の分を送り、保存した結果と資料を集めた履歴を削除して切り替えなければならない。停止して 2 分で送り終えられなければ、切り替えずに記録と収集を再開しなければならない。送信できない記録が残っているか、登録済みの鍵が無効で残りを送れないときは、記録と収集を停止せずに、切り替えを断らなければならない"
+    ears: "利用者が、別の PC の鍵を登録しようとしたとき、システムは、同意を得て、記録を続けながら残っているものを送り、送り終えたら記録と資料の収集を停止して最後の分を送り、保存した結果と資料を集めた履歴を削除して切り替えなければならない。停止して 2 分で送り終えられなければ、切り替えずに記録と収集を再開しなければならない。停止している間に、受け付けられない録画・録音が出たか、鍵が無効になったときは、2 分を待たずに、切り替えずに再開しなければならない。送信できない録画・録音が残っているか、登録済みの鍵が無効か、鍵が未登録で、残りを送れないときは、記録と収集を停止せずに、切り替えを断らなければならない"
     rationale: "AI が決めた：公開契約では、ほかの PC の upload_id と task_id は存在しないものとして扱われ、途中の送信や変更を続けられないため"
     touches:
       context: delivery
@@ -24,14 +24,14 @@ requirements:
     touches:
       context: delivery
       elements: [ServerConnection, INV-0312-KEY-SECRET]
-      contracts: [Windows のデータ保護（DPAPI）, kenbun-server]
+      contracts: [Windows のデータ保護（DPAPI）, kenbun-server, Windows のファイルシステム]
   - id: REQ-0004-04-HTTPS
     ears: "システムは、HTTPS で証明書を検証できた相手にだけ接続しなければならない"
     rationale: "AI が決めた：画面と音声には対外秘の情報が入るため"
     touches:
       context: delivery
       elements: [ServerConnection, INV-0313-HTTPS]
-      contracts: [kenbun-server]
+      contracts: [kenbun-server, Windows の TLS と証明書の検証]
   - id: REQ-0004-05-UNAUTHORIZED
     ears: "サーバーが鍵を無効と答えたとき、システムは、送信を停止して 1 回通知し、送るものを残し、新しい鍵が登録されたら続きから送らなければならない"
     rationale: "AI が決めた：公開契約のルールに従い、記録を失わないため"
@@ -152,3 +152,13 @@ acceptance:
     given: "鍵を登録していない"
     when: "アプリを起動する"
     then: "登録を求める通知が 1 回出て、記録は始まり、画面に登録が必要なことと、送信待ちの件数が示される"
+  - id: AC-0004-22-LAST-REJECTED
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えに同意し、記録と収集が停止して、最後の録画が残っている"
+    when: "サーバーが、最後の録画に 400 を返す"
+    then: "2 分を待たずに記録と収集が再開し、PC-A の鍵のままで、送信できない録画があることが示される"
+  - id: AC-0004-23-LAST-UNAUTHORIZED
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えに同意し、記録と収集が停止して、最後の録画が残っている"
+    when: "サーバーが、最後の録画に 401 を返す"
+    then: "2 分を待たずに記録と収集が再開し、切り替わらず、最後の録画は残り、今の PC の鍵が無効なことが示される"
