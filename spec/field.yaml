@@ -1,0 +1,131 @@
+format: sdh/field@1
+contexts: [recording, gathering, delivery, retrospect, upkeep]
+laws: [builtin/*, project/*]
+flows: [FLOW-*]
+code:
+  include:
+    - src/**
+    - tests/**
+  readers:
+    - { lang: rust, by: telescope, encoding: utf-8 }
+  contexts:
+    - { match: "src/recording/domain/**", context: recording, layer: domain }
+    - { match: "src/recording/application/**", context: recording, layer: application }
+    - { match: "src/recording/infrastructure/**", context: recording, layer: infrastructure }
+    - { match: "src/recording/presentation/**", context: recording, layer: presentation }
+    - { match: "src/gathering/domain/**", context: gathering, layer: domain }
+    - { match: "src/gathering/application/**", context: gathering, layer: application }
+    - { match: "src/gathering/infrastructure/**", context: gathering, layer: infrastructure }
+    - { match: "src/gathering/presentation/**", context: gathering, layer: presentation }
+    - { match: "src/delivery/domain/**", context: delivery, layer: domain }
+    - { match: "src/delivery/application/**", context: delivery, layer: application }
+    - { match: "src/delivery/infrastructure/**", context: delivery, layer: infrastructure }
+    - { match: "src/delivery/presentation/**", context: delivery, layer: presentation }
+    - { match: "src/retrospect/domain/**", context: retrospect, layer: domain }
+    - { match: "src/retrospect/application/**", context: retrospect, layer: application }
+    - { match: "src/retrospect/infrastructure/**", context: retrospect, layer: infrastructure }
+    - { match: "src/retrospect/presentation/**", context: retrospect, layer: presentation }
+    - { match: "src/upkeep/domain/**", context: upkeep, layer: domain }
+    - { match: "src/upkeep/application/**", context: upkeep, layer: application }
+    - { match: "src/upkeep/infrastructure/**", context: upkeep, layer: infrastructure }
+    - { match: "src/upkeep/presentation/**", context: upkeep, layer: presentation }
+external_contracts:
+  - name: Windows の画面と音声のキャプチャ
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [recording]
+    check: Windows 11 の実機で記録し、できたファイルを再生して確認する
+    items:
+      - { name: 画面のキャプチャ, description: 接続されているすべてのモニターの画像を、1 秒に 1 枚取得する }
+      - { name: WASAPI のループバック録音, description: PC から出ている音を取得する }
+      - { name: WASAPI のマイク録音, description: マイクの音を取得する }
+      - { name: Media Foundation での圧縮, description: 画像と音を、動画と音声のファイルに圧縮する }
+  - name: Windows のセッションと電源の通知
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [recording]
+    check: Windows 11 の実機で、ロック・スリープ・サインアウトを行って確認する
+    items:
+      - { name: ロックとロック解除の通知, description: 画面ロック中に記録を停止し、解除されたら再開する }
+      - { name: スリープと復帰の通知, description: スリープの前に書きかけのファイルを閉じ、復帰したら記録を再開する }
+      - { name: サインアウトとシャットダウンの通知, description: 終了の前に書きかけのファイルを閉じる }
+  - name: Windows の動画と音声の再生
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [retrospect]
+    check: Windows 11 の実機で、残っている録画と録音を再生して確認する
+    items:
+      - { name: Media Foundation での展開と WASAPI での出力, description: 残っている録画と録音を、アプリの中で同時に再生する }
+  - name: Windows のファイルシステム
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [recording, gathering, delivery, retrospect]
+    check: 一時的なフォルダーを使うテストと、Windows 11 の実機での確認
+    items:
+      - { name: フォルダーの走査と変更の通知, description: 設定したフォルダーから、新しいファイルと変わったファイルを探す }
+      - { name: 使用中のファイルの読み取り, description: Office で開いている最中のファイルを読む。読めないときは後でやり直す }
+      - { name: オンラインのみのファイルの属性, description: OneDrive などで PC に実体が無いファイルを見分ける }
+      - { name: 録画と録音のファイルの保存・読み取り・削除, description: 記録を保存し、再生のときに読み取り、残す期間を過ぎて送信も済んだものを削除する }
+      - { name: 空き容量の取得, description: 空き容量が少なくなったことを調べる }
+  - name: Windows のタスクトレイ
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [recording, retrospect]
+    check: Windows 11 の実機で操作して確認する
+    items:
+      - { name: アイコンとメニュー, description: 記録中かどうかを示し、一時停止や一覧を開く操作を受け付ける }
+  - name: Windows のデスクトップ通知
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [recording, delivery, upkeep]
+    check: Windows 11 の実機で通知を出して確認する
+    items:
+      - { name: 通知の表示, description: 記録の停止・送信の失敗・空き容量の不足・更新の結果を利用者に伝える }
+  - name: Windows の自動起動
+    kind: OS の設定
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [upkeep]
+    check: Windows 11 の実機でサインインし直して確認する
+    items:
+      - { name: サインイン時の自動起動の登録, description: サインインしたらアプリを起動する }
+  - name: Windows のデータ保護（DPAPI）
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [delivery]
+    check: Windows で暗号化と復号を実行するテスト
+    items:
+      - { name: CryptProtectData・CryptUnprotectData, description: サーバーに接続するための PC ごとの鍵を、暗号化して保存し、使うときに復号する }
+  - name: GitHub リリース
+    kind: Web からのダウンロード
+    provider: GitHub
+    contexts: [upkeep]
+    check: 応答をまねるサーバーを使うテストと、実際のリリースからの更新
+    items:
+      - { name: 最新のリリースの取得, description: 新しいバージョンがあるかを調べる。リポジトリは公開なので、認証なしで取得する }
+      - { name: インストーラーのダウンロード, description: 新しいバージョンのインストーラーを取得して入れる }
+      - { name: インストーラーの署名の取得, description: 取得したインストーラーが配布元の作ったものかを照合し、合わなければ入れない }
+out_of_field:
+  - item: サーバー側（AWS の受信側、ローカル LLM と音声認識での解析、解析結果のウィキ、AI からの利用）の内部の動作
+    reason: 別のリポジトリで作るので、ここにソースが無い。このリポジトリでは、公開契約どおりに答える模擬サーバーで確認し、実際のサーバーとの結合はサーバー側ができてから確認する
+  - item: Windows の画面のキャプチャ・録音・圧縮・再生の内部の動作と、機器ごとの違い
+    reason: OS とドライバーの内部は観測できない。Windows 11 の実機で記録と再生を行って確認する
+  - item: src/main.rs・src/lib.rs・src/app/（アプリの起動と、コンテキストの構築）
+    reason: すべてのコンテキストを呼び出すエントリーポイントなので、1 つのコンテキストに対応させられない。業務の規則を書いていないことをコードレビューで確認し、動作はアプリを起動して確認する
+  - item: tests/ のコンテキストの対応
+    reason: 受入基準のテストは複数のコンテキストをまたぐので、1 つのコンテキストに対応させない。受入基準との結び付きは検査される
+  - item: インストーラーの定義・CI の設定・アプリのマニフェスト
+    reason: コード解析の対象の言語ではない。CI でのビルドと、Windows 11 の実機でのインストール・更新・アンインストールで確認する
+  - item: 画面の見た目
+    reason: sdh コマンドは見た目を検査しない。スクリーンショットを AI レビュアーが見て確認する
+  - item: 外部のライブラリ（クレート）の内部の動作
+    reason: 依存するライブラリの中は検査範囲に入れない。使う機能を、このアプリのテストと Windows 11 の実機で確認する
+  - item: 集めたファイルの内容が正しく解析できるか
+    reason: アプリは内容を読まずにそのまま送り、解析はサーバー側が行う。アプリでは、送ったファイルが元のファイルと同じ内容であることを確認する

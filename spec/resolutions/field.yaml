@@ -1,0 +1,19 @@
+format: sdh/resolutions@1
+bundle: field
+entries:
+    - key: F1:field-scope
+      rule: F1
+      title: 検査の対象に含めたフォルダー `tests/**` は、どのコンテキストにも割り当てていないので、未観測になります。
+      how: accepted
+      note: そのままでよい。受入基準のテストは複数のコンテキストをまたぐので、1 つに割り当てるほうが不正確になる。 out_of_field に理由があり、受入基準との結び付きは検査されると書かれている。
+      by: ai-panel
+      at: "2026-12-27T07:43:32Z"
+      via: panel
+    - key: F6:field-out
+      rule: F6
+      title: 次の 8 件は、sdh コマンドが検査しません。検査しないまま進めてよいですか。
+      how: accepted
+      note: 8 件とも、そのままでよい。別のリポジトリ・OS や外部ライブラリの内部・見た目など、sdh で観測できないものか、1 つのコンテキストに対応させられないもので、それぞれ代わりの確認方法が書かれている。 注意が要るのは src/main.rs・src/lib.rs・src/app/。業務の規則が入っても検査で見つからないので、実装の工程のコードレビューで必ず確認する。
+      by: ai-panel
+      at: "2026-12-27T07:43:32Z"
+      via: panel

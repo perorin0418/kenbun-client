@@ -1,0 +1,17 @@
+format: sdh/context-map@1
+contexts:
+  - name: recording
+    title: 記録
+    layers: [domain, application, infrastructure, presentation]
+  - name: gathering
+    title: 資料の収集
+    layers: [domain, application, infrastructure, presentation]
+  - name: delivery
+    title: 送信と保管
+    layers: [domain, application, infrastructure, presentation]
+  - name: retrospect
+    title: ふりかえり
+    layers: [domain, application, infrastructure, presentation]
+  - name: upkeep
+    title: 導入と更新
+    layers: [domain, application, infrastructure, presentation]
