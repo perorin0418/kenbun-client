@@ -1,0 +1,197 @@
+format: sdh/model@1
+context: delivery
+value_objects:
+  - name: RecordedSegment
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", max_length: "10 分", video: "MP4（H.264）、1 秒に 1 枚、音なし", audio: "MP4（AAC-LC）、48 kHz、1 か 2 チャンネル", monitor_number: "1 から始まる番号。再接続した後も、同じモニターには同じ番号を付ける" }
+  - name: CollectedFile
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま", size_unit: "バイト", size_max: "5000000000" }
+  - name: MissingFile
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま" }
+  - name: DaySummary
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00" }
+  - name: Activity
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00" }
+  - name: Task
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: TaskList
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", order: "行う日の早い順。同じ日の中では作った日時の早い順、それも同じなら作業の ID の順" }
+  - name: TaskChange
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: SearchQuery
+    convention: { character_count: "Unicode のコードポイント", text_length: "1〜500", limit: "1〜100" }
+  - name: SearchResult
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", order: "関連の強い順" }
+  - name: StorageLevel
+    convention: { unit: "GB（1 GB は 1073741824 バイト）", low_below: "20", stop_below: "5" }
+  - name: RetentionPeriod
+    convention: { length: "7 日（記録の終わりから 168 時間）" }
+  - name: DeviceKey
+    convention: { form: "英数字と - _ の 32〜256 字", storage: "Windows のデータ保護（DPAPI）で暗号化" }
+  - name: DeliveryState
+    convention: { values: "送信待ち・送信中・送信済み・送信できない" }
+aggregates:
+  - name: RecordingShipment
+    root: RecordingShipment
+    states: [waiting, sending, sent, rejected, deleted]
+    terminal: [deleted]
+    invariants:
+      - id: INV-0301-CONFIRMED
+        statement: "送信済みにするのは、サーバーが受け取ったと答えたときだけにする"
+        rationale: "人から聞いた：送れていない記録は送れるまで残す。AI が決めた：送り終えただけでは、サーバーが内容を確認したか分からないため"
+      - id: INV-0302-KEEP-UNSENT
+        statement: "送信待ち・送信中の録画と録音は、空き容量が少なくても削除しない。アンインストールのときに、本人が削除を選んだものだけを除く"
+        rationale: "人から聞いた：送れるまで残す。アンインストールのときは、まだ送れていないものを残すか削除するかを確認する"
+      - id: INV-0303-REJECTED-BY-OWNER
+        statement: "サーバーが受け付けなかった録画と録音は、本人が「もう一度送る」か「削除する」を選ぶまで残す"
+        rationale: "人から聞いた：通知して本人が決める"
+      - id: INV-0304-LENT
+        statement: "再生のために貸している録画と録音は、返されるまで削除しない。本人が削除を選んだときは、貸し出しを終えてから削除の操作を受け付ける。アプリが起動したときは、すべて返されたものとする"
+        rationale: "AI が決めた：再生の途中でファイルが無くなるのを防ぎ、異常終了の後に貸したままのものが残らないようにするため"
+      - id: INV-0305-SAME-ID
+        statement: "同じ内容を送り直すときは、同じ upload_id を使う。upload_id は、送り始める前に保存する。サーバーが upload_conflict と答えたときは、新しい upload_id で始める"
+        rationale: "AI が決めた：アプリが途中で終了しても、サーバーで二重に登録されないようにするため"
+      - id: INV-0317-ACCEPT-ONCE
+        statement: "同じ記録の区切りを 2 回受け取っても、1 件として扱う。保存し終えてから、受け取ったと記録に答える"
+        rationale: "AI が決めた：渡す途中でアプリが終了すると、記録が同じ区切りを渡し直すため"
+      - id: INV-0318-HASH-ONCE
+        statement: "sha256 は、受け取ったときに 1 回だけ計算して保存し、送るときも送り直すときも同じ値を使う"
+        rationale: "AI が決めた：送る直前に計算すると、保管している間に破損した内容を、正しい内容として送ってしまうため"
+    commands:
+      - { name: begin, from: [waiting], to: sending }
+      - { name: interrupt, from: [sending], to: waiting }
+      - { name: confirm, from: [sending], to: sent }
+      - { name: reject, from: [sending], to: rejected }
+      - { name: resend, from: [rejected], to: waiting }
+      - { name: discard, from: [rejected], to: deleted }
+      - { name: purge, from: [waiting, sending, sent, rejected], to: deleted }
+      - { name: accept }
+      - { name: lend }
+      - { name: giveBack }
+      - { name: expire, from: [sent], to: deleted }
+  - name: DocumentShipment
+    root: DocumentShipment
+    states: [waiting, sending, sent, rejected, purged]
+    terminal: [sent, rejected, purged]
+    invariants:
+      - id: INV-0306-COPY-REMOVED
+        statement: "資料のコピーは、送信済みになるか、サーバーが受け付けなかったら削除する。受け付けなかったときは利用者に通知する"
+        rationale: "AI が決めた：元のファイルが PC にあるので、コピーを残す必要が無いため"
+      - id: INV-0307-REPLACE-OLD
+        statement: "同じパスのより新しい内容を受け取ったら、まだ送り始めていない古い内容は送らずに置き換える。同じ内容を送り直すときは同じ upload_id を使い、置き換えたときと、サーバーが upload_conflict と答えたときは、新しい upload_id にする"
+        rationale: "AI が決めた：検索に使うのは最新の内容だけで、古い内容を送ると送信が遅れるため。サーバーは確認した日時で新しさを決めるので、送る順は決めなくてよい"
+      - id: INV-0319-DOCUMENT-ONCE
+        statement: "同じパス・同じ確認した日時の資料を 2 回受け取っても、1 件として扱う。sha256 は、受け取ったときに 1 回だけ計算して保存する"
+        rationale: "AI が決めた：渡す途中でアプリが終了すると、収集が同じ資料を渡し直すため"
+    commands:
+      - { name: accept }
+      - { name: purge, from: [waiting, sending], to: purged }
+      - { name: begin, from: [waiting], to: sending }
+      - { name: interrupt, from: [sending], to: waiting }
+      - { name: confirm, from: [sending], to: sent }
+      - { name: reject, from: [sending], to: rejected }
+      - { name: replaceContent, from: [waiting], to: waiting }
+  - name: MissingReport
+    root: MissingReport
+    states: [waiting, reported, rejected, purged]
+    terminal: [reported, rejected, purged]
+    invariants:
+      - id: INV-0308-REPORT-ALL
+        statement: "元の場所に無いという通知は、サーバーが受け付けるか、内容が正しくないと答えるまで保存し、送り直す。アンインストールのときは除く。その資料をサーバーがまだ受け取っていなくても送る。内容が正しくないと答えられたら、やり直さずに利用者に通知する"
+        rationale: "人から聞いた：元の場所に無い資料は、検索でそう表示する"
+    commands:
+      - { name: accept }
+      - { name: purge, from: [waiting], to: purged }
+      - { name: report, from: [waiting], to: reported }
+      - { name: reject, from: [waiting], to: rejected }
+  - name: TaskChangeQueue
+    root: TaskChangeQueue
+    invariants:
+      - id: INV-0309-SAVE-FIRST
+        statement: "利用者の変更は、画面に反映する前に保存する"
+        rationale: "AI が決めた：直後にアプリが終了しても、変更を失わないため"
+      - id: INV-0310-NUMBER
+        statement: "作業ごとに 1 つ作り、最後に付けた番号と、反映していない変更を持つ。変更の番号は、サーバーから受け取った番号と最後に付けた番号の大きいほうより 1 大きい番号にする。変更は番号の順に 1 つずつ送り、サーバーが答えるまで次を送らない"
+        rationale: "AI が決めた：公開契約のルールに従い、1 回だけ、行った順に反映するため"
+      - id: INV-0311-REJECTED-SHOWN
+        statement: "サーバーが受け付けなかった変更は、反映していない変更から除いて内容を別に残し、利用者に示す。利用者が確認したら削除する。後の変更は続けて送る"
+        rationale: "AI が決めた：1 回の変更には作業の内容がすべて入っているので、後の変更は前の変更が無くても正しく反映できるため"
+    commands:
+      - { name: append }
+      - { name: sendNext }
+      - { name: apply }
+      - { name: reject }
+      - { name: acknowledgeRejected }
+      - { name: purge }
+  - name: ServerConnection
+    root: ServerConnection
+    states: [unregistered, registered, key_rejected]
+    invariants:
+      - id: INV-0312-KEY-SECRET
+        statement: "PC ごとの鍵は暗号化して保存し、画面・ログ・通知に出さない。アップロード用の URL には送らない"
+        rationale: "人から聞いた：PC ごとに発行した鍵をアプリに 1 回登録し、Windows の機能で暗号化して保存する"
+      - id: INV-0313-HTTPS
+        statement: "HTTPS で、証明書を検証できた相手にだけ接続する"
+        rationale: "AI が決めた：画面と音声には対外秘の情報が入るため"
+      - id: INV-0314-KEEP-UNAUTHORIZED
+        statement: "鍵が無効と答えられたら、送信を停止して通知し、送るものは残す。新しい鍵を登録したら続きから送る"
+        rationale: "AI が決めた：公開契約のルールに従い、記録を失わないため"
+    commands:
+      - { name: register, from: [unregistered], to: registered }
+      - { name: replaceKey, from: [registered, key_rejected], to: registered }
+      - { name: rejectKey, from: [registered], to: key_rejected }
+  - name: StorageMonitor
+    root: StorageMonitor
+    states: [enough, low, stop]
+    invariants:
+      - id: INV-0315-LEVEL
+        statement: "空き容量の段階は、録画と録音の保存先のドライブの空きが、20 GB 以上なら十分、5 GB 以上 20 GB 未満なら不足、5 GB 未満なら停止とする"
+        rationale: "人から聞いた：20 GB を下回ったら通知し、5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら再開する"
+    commands:
+      - { name: dropToLow, from: [enough], to: low, emits: [StorageLevelChanged] }
+      - { name: dropToStop, from: [enough, low], to: stop, emits: [StorageLevelChanged] }
+      - { name: recoverToLow, from: [stop], to: low, emits: [StorageLevelChanged] }
+      - { name: recoverToEnough, from: [low, stop], to: enough, emits: [StorageLevelChanged] }
+  - name: ReceivedResults
+    root: ReceivedResults
+    invariants:
+      - id: INV-0316-LAST-RESULT
+        statement: "最後に受け取った今日やったことと、やるべき作業の一覧を、日付ごとに保存し、サーバーに接続できないときは、受け取った日時と一緒に渡す。変更を送った応答の作業は、保存した一覧に反映し、一覧に無ければ加える。持っているものより変更の番号が小さい作業と、変更が反映される前に取得を始めた一覧では上書きしない"
+        rationale: "AI が決めた：アプリの再起動の後やオフラインのときにも一覧を確認でき、反映が済んだ変更が元の内容に戻って見えないようにするため"
+    commands:
+      - { name: store }
+      - { name: read }
+events:
+  - name: StorageLevelChanged
+policies:
+  - id: POL-0301-RETENTION
+    name: DeleteAfterSevenDays
+    statement: "送信済みの録画と録音は、残す期間が過ぎたら削除する"
+    rationale: "人から聞いた：7 日間残す。送信できたものも 7 日間は PC に残す"
+  - id: POL-0302-FREE-SPACE
+    name: DeleteOldestWhenLow
+    statement: "空き容量が 20 GB を下回っている間は、残す期間の途中でも、送信済みの録画と録音を、記録の終わりが古いものから、20 GB 以上に戻るまで削除する"
+    rationale: "人から聞いた：送信済みの古い録画から削除して記録を続ける。AI が決めた：録音も同じ順で削除する。録画だけを削除すると、同じ時間の録画と音を同時に見返せなくなるため"
+  - id: POL-0303-PRIORITY
+    name: RecordingsFirst
+    statement: "録画と録音は、記録の終わりが古いものから、複数を並行して送る。やり直しを待っているものは飛ばして、次を送る。資料は 1 件ずつ、すぐに送れる録画と録音が無いときだけ送り始める。資料の送信中に録画か録音を受け取ったら、資料の完了を待たずに並行して送る。やるべき作業の変更と、元の場所に無いという通知は、これらの完了を待たずに送る"
+    rationale: "人から聞いた：録画と録音の送信を優先して、資料は少しずつ送る。AI が決めた：大きな資料や、失敗した 1 件のせいで、録画と録音の送信が 15 分を超えないようにするため。並行して送る数は、実機で測って決める"
+  - id: POL-0304-RETRY
+    name: RetryWithBackoff
+    statement: "通信の失敗・429・サーバーの障害では、公開契約のルールどおり待ってからやり直す。内容が一致しないという答えが、同じものに 3 回続いたら、受け付けられなかったものとして扱う"
+    rationale: "AI が決めた：PC の中のファイルが破損していると、やり直しが終わらないため"
+  - id: POL-0305-COPY-SPACE
+    name: RefuseCopyWhenFull
+    statement: "資料のコピーを作ると空き容量が 20 GB を下回るときは、送信を待つ資料が無いときに 1 件だけ受け取る。5 GB を下回るときは受け取らない"
+    rationale: "AI が決めた：大量の資料のコピーのせいで、送信済みの録画が 7 日を待たずに削除されたり、記録が停止したりするのを防ぐため。空き容量が 20 GB に満たない PC でも、資料を少しずつ送れるようにするため"
+  - id: POL-0306-UNKNOWN-KIND
+    name: SkipUnknownKind
+    statement: "検索の結果のうち、知らない種類のものだけを除き、ほかの値と並び順は変えない"
+    rationale: "AI が決めた：公開契約で、結果の種類は増えることがあるため"
+  - id: POL-0307-LOW-NOTICE
+    name: NotifyLowSpace
+    statement: "空き容量の段階が不足か停止に下がったら、利用者に通知する"
+    rationale: "人から聞いた：20 GB を下回ったら通知する"
+  - id: POL-0308-UNINSTALL
+    name: CleanUpOnUninstall
+    statement: "アンインストールのときは、送信済みの録画と録音・資料のコピー・元の場所に無いという通知・鍵・保存した結果を削除する。送信済みでない録画・録音と、反映していないやるべき作業の変更は、件数を導入と更新に伝え、本人の選択のとおりに残すか削除する。残すときは、記録の日時・モニターの番号・sha256・upload_id も残し、再びインストールして鍵を登録したら続きから送る"
+    rationale: "人から聞いた：送信済みの録画・録音と鍵は自動で削除する。まだ送れていないものがあるときだけ、残すか削除するかを確認する。AI が決めた：やるべき作業の変更は利用者の入力で、サーバーにまだ無いので、録画・録音と同じ扱いにする。資料は元のファイルが PC にあり、保存した結果はサーバーにあるので、削除してよい。元の場所に無いという通知は、削除すると後から伝え直せないが、送る時間を取っても送れなかった場合だけなので、許容する"

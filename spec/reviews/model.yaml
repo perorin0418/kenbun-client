@@ -1,0 +1,71 @@
+format: sdh/review@1
+bundle: model
+round: 1
+at: "2026-12-27T08:17:52Z"
+tool_version: 0.10.0
+files:
+    - path: spec/contexts/delivery/model.yaml
+      blob: 63675053211c2c5ea8e40c5ec1b7ce5813508efb
+    - path: spec/contexts/gathering/model.yaml
+      blob: ae6be6dcd026ea561c9d3a1ed811b1b9c18ae80c
+    - path: spec/contexts/recording/model.yaml
+      blob: d620a9661ffbe77c5dfb8ff888476a368ef3d68e
+    - path: spec/contexts/retrospect/model.yaml
+      blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
+    - path: spec/contexts/upkeep/model.yaml
+      blob: 9d8098f8c2814e9acba92230e8460c95efd92283
+    - path: spec/field.yaml
+      blob: 1d038eef5dc22347612db4f463a641c028204e37
+    - path: spec/flows/FLOW-0001-RECORDING.yaml
+      blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
+    - path: spec/flows/FLOW-0002-DOCUMENT.yaml
+      blob: b9d9f57eeeeda27f3e1ab19abaf64a33d6c9d586
+    - path: spec/flows/FLOW-0003-RESULT.yaml
+      blob: 83aead86acddca19525fe5b6d341a01ebca06d63
+    - path: spec/flows/FLOW-0004-PLAYBACK.yaml
+      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+    - path: spec/flows/FLOW-0005-TASK.yaml
+      blob: 19d457f56bd96641510f69e2607e907f8442fb59
+    - path: spec/flows/FLOW-0006-TASKLIST.yaml
+      blob: 2e516ca546fffb1668ba9a2f0fcb3aa88428238d
+    - path: spec/flows/FLOW-0007-SEARCH.yaml
+      blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
+    - path: spec/flows/FLOW-0008-MISSING.yaml
+      blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: spec/strategic/context-map.yaml
+      blob: 6233da4b170b4554f58516c04f96ed671e38f2b5
+    - path: spec/strategic/glossary.yaml
+      blob: 27bd1cbb14eff1bec944a8323c67d1d14c94f552
+    - path: spec/strategic/quality.yaml
+      blob: cc72073faf3f9e337ce3f68547856db6e0809ec9
+reviews:
+    - reviewer: spec-reviewer
+      findings:
+          - summary: 資料を集めた記録を、アンインストールのときに誰が削除するかが決まっていない
+            at: spec/contexts/upkeep/model.yaml
+            resolution: declined
+            reason: 4 回目のレビューなので戦術設計は直さず、アンインストールの機能仕様で決める。src/app/ が資料の収集を呼び出して削除する案とする。レビュアーも機能仕様で足りるとした
+          - summary: 集めた記録を削除すると、再インストールの後に、確認した日時の順序（INV-0207）が保証されない
+            at: spec/contexts/gathering/model.yaml
+            resolution: declined
+            reason: 時計が戻った状態で再インストールしたときだけ起きる。パスごとの最後の日時を残すか、制限として受け容れるかを、機能仕様で決める
+    - reviewer: domain-reviewer
+      findings:
+          - summary: 資料を集めた記録を削除する規則が、持ち主の gathering に無い
+            at: spec/contexts/gathering/model.yaml
+            resolution: declined
+            reason: spec-reviewer の 1 件目と同じ。機能仕様で、src/app/ が gathering の削除を呼び出すことと、その受入基準を書く
+          - summary: INV-0207 の「最後の日時を残す」と、集めた記録の削除が食い違う
+            at: spec/contexts/gathering/model.yaml
+            resolution: declined
+            reason: spec-reviewer の 2 件目と同じ。レビュアーも、起きる場面は限られ、どちらでも進められるとした
+    - reviewer: flow-reviewer
+      findings:
+          - summary: 資料を集めた記録を削除する担当が無い
+            at: spec/contexts/upkeep/model.yaml
+            resolution: declined
+            reason: spec-reviewer の 1 件目と同じ。再インストールで資料が集め直されることを、受入基準で確かめる
+          - summary: アンインストールの前の確認を、やるべき作業の変更にも広げたのは AI の判断で、人の答えがまだ無い
+            at: spec/contexts/upkeep/model.yaml
+            resolution: declined
+            reason: 利用者の入力を黙って失わない側の判断で、理由に「AI が決めた」と書いてある。ユーザーには伝えてあり、違うと言われたら直す

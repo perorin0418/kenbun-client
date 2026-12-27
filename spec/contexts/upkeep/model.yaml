@@ -1,0 +1,59 @@
+format: sdh/model@1
+context: upkeep
+value_objects:
+  - name: AppVersion
+    convention: { form: "v<メジャー>.<マイナー>.<パッチ>", order: "左の数字から順に、数として比較" }
+aggregates:
+  - name: AppUpdate
+    root: AppUpdate
+    states: [available, downloaded, verified, installing, installed, failed, superseded]
+    terminal: [installed, superseded]
+    invariants:
+      - id: INV-0501-SIGNED
+        statement: "配布元の署名を検証できたインストーラーだけを実行する。検証できなければ削除し、通知する"
+        rationale: "AI が決めた：自動で入れるので、すり替えられたファイルを実行しないようにするため"
+      - id: INV-0502-NEWER
+        statement: "今より新しいバージョンにだけ更新する"
+        rationale: "AI が決めた：古い不具合のあるバージョンに置き換えられるのを防ぐため"
+      - id: INV-0503-FILES-CLOSED
+        statement: "アプリを置き換えるのは、記録が停止し、書きかけのファイルと渡し終えていないファイルが無くなったことを確認した後だけにする"
+        rationale: "AI が決めた：更新で記録を失わないため"
+      - id: INV-0504-KEEP-OLD
+        statement: "更新に失敗したら、前のバージョンで起動し直し、通知する"
+        rationale: "AI が決めた：更新の失敗で記録が停止したままになるのを防ぐため"
+      - id: INV-0508-LIMITED-RETRY
+        statement: "失敗したか、署名を検証できなかった同じバージョンの更新は、24 時間以上空けて、合わせて 3 回までにする。より新しいバージョンが見つかったら、古いほうの更新はやめる"
+        rationale: "AI が決めた：更新できないバージョンのために、記録の停止を繰り返さないため"
+    commands:
+      - { name: download, from: [available], to: downloaded }
+      - { name: verify, from: [downloaded], to: verified }
+      - { name: refuse, from: [downloaded], to: failed }
+      - { name: install, from: [verified], to: installing }
+      - { name: complete, from: [installing], to: installed }
+      - { name: rollBack, from: [installing], to: failed }
+      - { name: retry, from: [failed], to: available }
+      - { name: supersede, from: [available, downloaded, verified, failed], to: superseded }
+  - name: Installation
+    root: Installation
+    invariants:
+      - id: INV-0505-NO-ADMIN
+        statement: "インストール・更新・アンインストールに、管理者権限を求めない"
+        rationale: "人から聞いた：管理者権限なしで入れる"
+      - id: INV-0506-AUTOSTART
+        statement: "インストールしたら、サインインのときに自動で起動するように登録し、アンインストールしたら登録を削除する"
+        rationale: "人から聞いた：サインイン中は自動で常に記録する"
+      - id: INV-0507-KEEP-DATA
+        statement: "アンインストールは、記録を停止してすべてのファイルを送信と保管に渡し終え、送れるものを最長 2 分まで送った後に行う。送信済みの録画・録音と鍵は自動で削除する。送信済みでない録画・録音か、反映していないやるべき作業の変更が残ったときだけ、件数を示し、残すか削除するかを利用者に確認する。資料を集めた記録も削除し、再びインストールしたら集め直す。更新のときは、これらを削除しない"
+        rationale: "人から聞いた：送信済みのものと鍵は自動で削除する。まだ送れていないものがあるときだけ、残すか削除するかを確認する。AI が決めた：直前まで記録していた分はまだ送れていないので、送る時間を取らないと、オンラインでも毎回確認することになるため。集めた記録を残すと、削除したコピーの資料が集め直されないため。アンインストールしている間に無くなった資料は、元の場所に無いと伝えられないが、限られた場面なので許容する"
+    commands:
+      - { name: install }
+      - { name: uninstall }
+policies:
+  - id: POL-0501-CHECK
+    name: CheckDaily
+    statement: "起動したときと、その後 24 時間ごとに、新しいバージョンがあるかを調べる"
+    rationale: "人から聞いた：新しいバージョンは、アプリが自動で入れる"
+  - id: POL-0502-QUIET-TIME
+    name: UpdateWhileLocked
+    statement: "更新は、画面がロックされている間に行う。新しいバージョンを見つけてから 24 時間たってもロックされなければ、通知してから行う"
+    rationale: "AI が決めた：作業中の記録が途切れる時間を減らすため"

@@ -1,0 +1,91 @@
+format: sdh/model@1
+context: retrospect
+value_objects:
+  - name: RecordedSegment
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", max_length: "10 分", video: "MP4（H.264）、1 秒に 1 枚、音なし", audio: "MP4（AAC-LC）、48 kHz、1 か 2 チャンネル", monitor_number: "1 から始まる番号。再接続した後も、同じモニターには同じ番号を付ける" }
+  - name: DaySummary
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00" }
+  - name: Activity
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00" }
+  - name: Task
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: TaskList
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", order: "行う日の早い順。同じ日の中では作った日時の早い順、それも同じなら作業の ID の順" }
+  - name: TaskChange
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: SearchQuery
+    convention: { character_count: "Unicode のコードポイント", text_length: "1〜500", limit: "1〜100" }
+  - name: SearchResult
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", order: "関連の強い順" }
+aggregates:
+  - name: TaskItem
+    root: TaskItem
+    states: [open, done, dismissed]
+    invariants:
+      - id: INV-0401-TITLE
+        statement: "題名は、前後の空白を取り除いて 1〜200 字、補足は 0〜4,000 字とする。空白だけの題名は受け付けない"
+        rationale: "人から聞いた：題名 200 字で必須、補足 4,000 字で任意。空白だけの題名は受け付けない"
+      - id: INV-0402-CLOSE-TODAY
+        statement: "前の日から残っている作業を完了か不要にしたら、行う日を、その操作をした日に変える"
+        rationale: "人から聞いた：完了にした作業は、その日の一覧に残る。不要にした作業は、「不要にした作業も表示」に切り替えて戻す。AI が決めた：公開契約の一覧は、前の日の作業のうち未完了のものだけを返すので、行う日を変えないと、一覧に出せなくなるため"
+      - id: INV-0403-REOPEN
+        statement: "完了にした作業も不要にした作業も、未完了に戻せる"
+        rationale: "人から聞いた：どちらも戻せる"
+      - id: INV-0410-CREATED-ONCE
+        statement: "作った日時は、追加したときに 1 回だけ付け、その後の変更では同じ値を使う"
+        rationale: "AI が決めた：一覧の並び順に使うので、変わると、反映の前後で順番が変わるため"
+    commands:
+      - { name: add }
+      - { name: edit, from: [open], to: open }
+      - { name: complete, from: [open], to: done }
+      - { name: dismiss, from: [open, done], to: dismissed }
+      - { name: reopen, from: [done, dismissed], to: open }
+  - name: TaskBoard
+    root: TaskBoard
+    invariants:
+      - id: INV-0404-OVERLAY
+        statement: "一覧は、送信と保管が持つ最後の一覧に、まだ反映していない変更を変更の番号の順に重ね、指定した日の作業と、それより前の未完了の作業を選んで作る。サーバーが受け付けなかった変更は重ねない。並び順は、行う日の早い順、同じ日の中では作った日時の早い順、それも同じなら作業の ID の順とする"
+        rationale: "人から聞いた：終わるか不要にするまで、次の日以降の一覧に出し続ける"
+      - id: INV-0405-HIDE-DISMISSED
+        statement: "不要にした作業は、「不要にした作業も表示」にしたときだけ出す"
+        rationale: "人から聞いた：不要にした作業は一覧から消える。切り替えて戻す"
+    commands:
+      - { name: show }
+      - { name: toggleDismissed }
+  - name: DayReport
+    root: DayReport
+    invariants:
+      - id: INV-0406-PROGRESS
+        statement: "解析が済んでいない時間があれば、どこまで済んだかを出す。サーバーが記録を受け取っていない日は、作業が無いとは表示せず、サーバーが受け取った記録がまだ無いと表示する"
+        rationale: "AI が決めた：作業が無かったのか、まだ解析していないのかを取り違えないようにするため"
+      - id: INV-0407-READ-ONLY
+        statement: "行った作業は、アプリから変更しない"
+        rationale: "AI が決めた：解析の結果はサーバーが決めるため"
+    commands:
+      - { name: show }
+  - name: Playback
+    root: Playback
+    states: [ready, playing, paused, closed]
+    terminal: [closed]
+    invariants:
+      - id: INV-0408-SYNC
+        statement: "同じ日時の録画と録音を同時に再生し、ずれを 1 秒以内にする。録画か録音の一方が無い時間は、ある方だけを再生し、無いことを表示する"
+        rationale: "人から聞いた：録画と音を同時に見返せる"
+      - id: INV-0409-LEASE
+        statement: "再生を始めるときに録画と録音を借り、閉じるときに必ず返す。閉じた後は、再生も移動も受け付けない"
+        rationale: "AI が決めた：借りたままだと、残す期間を過ぎても削除できないため"
+    commands:
+      - { name: play, from: [ready, paused], to: playing }
+      - { name: pause, from: [playing], to: paused }
+      - { name: seek }
+      - { name: finish, from: [playing], to: ready }
+      - { name: close, from: [ready, playing, paused], to: closed }
+policies:
+  - id: POL-0401-TRIM-QUERY
+    name: TrimQuery
+    statement: "検索の文は、前後の空白を取り除いて 1〜500 字とし、空白だけなら検索しない"
+    rationale: "人から聞いた：検索の文は 500 字まで。前後の空白は取り除く"
+  - id: POL-0402-OFFLINE
+    name: ShowOffline
+    statement: "サーバーに接続できないとき、一覧は最後に受け取った内容を受け取った日時と一緒に表示し、検索は接続できないことを表示する"
+    rationale: "AI が決めた：検索はサーバーが行うので、オフラインでは結果を出せないため"

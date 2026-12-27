@@ -1,0 +1,89 @@
+format: sdh/model@1
+context: recording
+value_objects:
+  - name: RecordedSegment
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", max_length: "10 分", video: "MP4（H.264）、1 秒に 1 枚、音なし", audio: "MP4（AAC-LC）、48 kHz、1 か 2 チャンネル", monitor_number: "1 から始まる番号。再接続した後も、同じモニターには同じ番号を付ける" }
+  - name: StorageLevel
+    convention: { unit: "GB（1 GB は 1073741824 バイト）", low_below: "20", stop_below: "5" }
+  - name: RecordingState
+    convention: { stop_reasons: "本人の一時停止・画面ロック・スリープ・空き容量の不足・更新やアンインストールの準備" }
+aggregates:
+  - name: Recorder
+    root: Recorder
+    states: [stopped, recording]
+    invariants:
+      - id: INV-0101-ALL-REASONS
+        statement: "停止の理由は同時に複数持てる。理由が 1 つも無いときだけ記録し、1 つでもあれば記録しない"
+        rationale: "人から聞いた：空き容量が戻っても、本人が一時停止していたときは再開しない。AI が決めた：画面ロックの解除などでも、同じように一時停止を優先する"
+      - id: INV-0102-PAUSE-KEPT
+        statement: "本人の一時停止は、本人が再開したときだけ解除する。アプリの更新・再起動・PC の再起動の後も続く。再起動の後に引き継ぐ停止の理由は、これだけとする"
+        rationale: "人から聞いた：本人が再開するまで、更新や再起動の後も一時停止のままにする。AI が決めた：更新の準備などの理由を引き継ぐと、記録が再開しなくなるため"
+      - id: INV-0103-NO-CAPTURE
+        statement: "停止している間の画面と音は、ファイルにも一時的な保存先にも書かない"
+        rationale: "人から聞いた：記録したくないときは本人が一時停止する。AI が決めた：停止している間の内容が残ると、一時停止した意味が無くなるため"
+      - id: INV-0104-VISIBLE
+        statement: "記録中・一部を記録できていない・停止中のどれかを、いつもタスクトレイのアイコンに出す。記録できていないものと、停止中のすべての理由を確認できる。マイクなどの機器が初めから無いことは、記録できていないことに含めない。すべての取得に失敗しているときは、停止中と同じ表示にして理由を示す"
+        rationale: "人から聞いた：記録中かどうかはアイコンで分かる。AI が決めた：一部が失敗しているのに記録中とだけ表示すると、記録の抜けに気づけないため"
+      - id: INV-0109-SAME-CUT
+        statement: "時計の 0・10・20・30・40・50 分に、すべての録画と録音を同時に区切る"
+        rationale: "AI が決めた：同時に区切ると、再生のときに画面と音を合わせやすく、日付の切り替わりとも一致するため"
+    commands:
+      - { name: start, from: [stopped], to: recording }
+      - { name: stop, from: [recording], to: stopped }
+      - { name: addReason, from: [stopped], to: stopped }
+      - { name: removeReason, from: [stopped], to: stopped }
+      - { name: captureFailed, from: [recording], to: recording }
+      - { name: captureRecovered, from: [recording], to: recording }
+      - { name: removeLastReason, from: [stopped], to: recording }
+  - name: SegmentFile
+    root: SegmentFile
+    states: [writing, closed, handed_over, discarded]
+    terminal: [handed_over, discarded]
+    invariants:
+      - id: INV-0105-ONE-SOURCE
+        statement: "1 つのファイルには、1 つのモニターの録画か、PC の音か、マイクの音の、どれか 1 つだけを入れる"
+        rationale: "ストーリー STORY-0001-DAYLOG から：画面と、PC から出ている音とマイクの音を記録する。AI が決めた：サーバーが、画面・相手の声・本人の声を区別して解析できるようにするため"
+      - id: INV-0106-TEN-MINUTES
+        statement: "記録の長さは 10 分を超えない"
+        rationale: "人から聞いた：10 分ごとに区切って送る"
+      - id: INV-0107-CLOSED-ONLY
+        statement: "送信と保管に渡すのは、閉じたファイルだけで、閉じた後は内容を変えない。送信と保管が保存し終えたことを確認するまで、渡し終えたとみなさない"
+        rationale: "AI が決めた：サーバーが受け取った内容と PC に残る内容を一致させ、渡す途中でアプリが終了しても記録を失わないため"
+      - id: INV-0108-TRUE-TIME
+        statement: "開始と終了の日時は、実際に記録した最初と最後の時刻にする。記録の途中で PC の時計が変わったら、そこで区切る"
+        rationale: "AI が決めた：日時がずれると、今日やったことの時刻が誤るため"
+      - id: INV-0110-REAL-ELAPSED
+        statement: "ファイルの中の経過時間は、実際の経過時間と一致させる。音のデータが来ない間は無音で埋め、画面を取得できなかった時間も詰めない"
+        rationale: "AI が決めた：PC から音が出ていない間はデータが来ないことがあり、詰めて書くと、再生のときに画面と音がずれるため"
+    commands:
+      - { name: close, from: [writing], to: closed, emits: [SegmentClosed] }
+      - { name: recover, from: [writing], to: closed, emits: [SegmentClosed] }
+      - { name: handOver, from: [closed], to: handed_over }
+      - { name: discard, from: [writing], to: discarded }
+events:
+  - name: SegmentClosed
+policies:
+  - id: POL-0101-RECOVER
+    name: RecoverUnfinished
+    statement: "前回の終了のときに閉じられなかったファイルは、次の起動で、再生できるところまでを閉じて渡す。まったく再生できなければ破棄し、破棄した時間帯を記録に残す。閉じたのに渡し終えていないファイルは、次の起動で渡し直す"
+    rationale: "AI が決めた：電源断や異常終了でも、できるだけ記録を失わないようにするため"
+  - id: POL-0102-RECONFIGURE
+    name: FollowDevices
+    statement: "モニターの数や大きさ、使うマイクやスピーカーが変わったら、そこで区切り、新しい構成で記録を続ける。マイクが無いか使用を許可されていないときは、ほかの記録を続け、通知する"
+    rationale: "人から聞いた：全部のモニターを録画する。サインイン中は常に記録する。AI が決めた：1 つの機器の問題で、ほかの記録まで停止しないようにするため"
+  - id: POL-0103-CAPTURE-FAILURE
+    name: RetryFailedCapture
+    statement: "画面か音の取得や圧縮に失敗したら、そこで区切って再開を試み、ほかの記録は続ける。続けて失敗したら通知し、再開できるまで間隔を空けて試み続ける"
+    rationale: "AI が決めた：1 つの失敗で記録全体を停止せず、記録できていないことに本人が気づけるようにするため"
+  - id: POL-0104-STARTUP
+    name: CheckReasonsAtStartup
+    statement: "起動したら、保存した一時停止と、今の画面ロック・空き容量を調べ終えてから、記録を始めるかを決める"
+    rationale: "AI が決めた：更新は画面ロックの間に行うので、調べずに始めると、ロック中の画面を記録してしまうため"
+  - id: POL-0105-CLOSE-ON-STOP
+    name: CloseAllOnStop
+    statement: "停止の理由が付いたときと、サインアウト・シャットダウン・アプリの終了のときは、書いているすべてのファイルを閉じて渡す。更新やアンインストールの準備では、渡し終えていないファイルが無くなったことを確認してから、準備ができたと答える"
+    rationale: "AI が決めた：停止した時点までの記録を送り、更新で失わないようにするため"
+  - id: POL-0106-CAPACITY
+    name: FollowStorageLevel
+    statement: "空き容量の段階が停止になったら、空き容量の不足を停止の理由に加え、停止でなくなったら除く。それで記録が再開したら通知する"
+    rationale: "人から聞いた：5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら自動で再開して通知する"
