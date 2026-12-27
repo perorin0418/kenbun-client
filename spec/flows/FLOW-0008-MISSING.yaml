@@ -1,0 +1,15 @@
+format: sdh/flow@1
+id: FLOW-0008-MISSING
+title: 元の場所に無い資料の確認からサーバーまで
+carries: MissingFile
+steps:
+  - context: gathering
+  - context: delivery
+    via: REL-0002-FILE
+  - context: kenbun-server
+    via: REL-0003-UPLOAD
+end_to_end:
+  - id: E2E-0009-MISSING
+    statement: サーバーに伝えた元の場所に無い資料は、収集が確認したものと、絶対パス・確認した日時（ミリ秒まで）が一致し、抜けが無い。絶対パスは、その資料を送ったときと同じ表記にする
+    tolerance: 0
+    rationale: "人から聞いた：元の場所に無い資料は、検索でそう表示する。AI が決めた：パスの表記が違うと、サーバーがどの資料のことかを特定できないため。このリポジトリでは模擬サーバーで確認し、実際のサーバーとは結合のときに確認する"

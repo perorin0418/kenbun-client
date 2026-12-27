@@ -1,0 +1,83 @@
+format: sdh/resolutions@1
+bundle: strategy
+entries:
+    - key: S4:sec-e2e-FLOW-0001-RECORDING
+      rule: S4
+      title: 流れ FLOW-0001-RECORDING（記録からサーバーまで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。upload_id によるやり直し、sha256 の照合、received を得てからの削除で、「抜けも重複も無い」を実現できる。許容差 0 は「送れるまで残す」という答えに合う。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0002-DOCUMENT
+      rule: S4
+      title: 流れ FLOW-0002-DOCUMENT（資料の収集からサーバーまで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。集めた時点のコピーを送るので、内容・パス・日時の一致を確認できる。上限を超えた資料も通知される。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0003-RESULT
+      rule: S4
+      title: 流れ FLOW-0003-RESULT（解析の結果から今日やったことの画面まで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。解析の進み具合も一致の対象なので、「作業が無い」と「まだ解析していない」を取り違えない。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0004-PLAYBACK
+      rule: S4
+      title: 流れ FLOW-0004-PLAYBACK（記録から再生まで）の通しの約束 2 件は、この内容でよいですか。
+      how: accepted
+      note: 2 件ともこのままでよい。「録画と音を同時に見返せる」という答えに合う。1 秒の許容差は 1FPS の録画に対して妥当。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0005-TASK
+      rule: S4
+      title: 流れ FLOW-0005-TASK（やるべき作業の変更からサーバーまで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。作業ごとの変更の番号で、順序と 1 回だけの反映を実現できる。PC ごとに別扱いという答えにも合う。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0006-TASKLIST
+      rule: S4
+      title: 流れ FLOW-0006-TASKLIST（やるべき作業の一覧から画面まで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。終わらない作業を次の日以降も出すという答えに合い、オフラインの変更も画面で元に戻って見えない。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0007-SEARCH
+      rule: S4
+      title: 流れ FLOW-0007-SEARCH（検索の結果から画面まで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。作業の日時、資料の場所、元の場所にあるかを含み、答えに合う。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S4:sec-e2e-FLOW-0008-MISSING
+      rule: S4
+      title: 流れ FLOW-0008-MISSING（元の場所に無い資料の確認からサーバーまで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: このままでよい。フォルダーに接続できないときを除き、observed_at で前後を決めるので、元の場所に戻った資料も扱える。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S6:term-記録の区切り
+      rule: S6
+      title: 11 語は、コンテキストによって意味が違います。この区別でよいですか。
+      how: accepted
+      note: 11 語とも区別は妥当。違いは、記録・収集する側、送信する側、見る側の役割の差で、定義どうしの矛盾は無い。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel
+    - key: S7:sheet-summary
+      rule: S7
+      title: 業務を 6 つのコンテキストに分け、コンテキストどうしの関係を 8 件にしています。このコンテキストの分け方と関係の向きは、業務の実態どおりですか。
+      how: accepted
+      note: 6 つのコンテキストと 8 件の関係でよい。鍵とサーバーとの通信が delivery に集まり、逆向きの関係にもそれぞれ理由がある。
+      by: ai-panel
+      at: "2026-12-27T08:03:40Z"
+      via: panel

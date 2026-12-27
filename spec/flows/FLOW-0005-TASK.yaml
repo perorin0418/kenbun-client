@@ -1,0 +1,15 @@
+format: sdh/flow@1
+id: FLOW-0005-TASK
+title: やるべき作業の変更からサーバーまで
+carries: TaskChange
+steps:
+  - context: retrospect
+  - context: delivery
+    via: REL-0006-REQUEST
+  - context: kenbun-server
+    via: REL-0003-UPLOAD
+end_to_end:
+  - id: E2E-0005-TASK
+    statement: 利用者が行ったやるべき作業の変更は、行った順に、サーバーに 1 回だけ、同じ内容で反映される
+    tolerance: 0
+    rationale: "人から聞いた：変更はサーバーにも送る。PC ごとの作業は別のものとして扱い、互いに編集しない。AI が決めた：同じ作業を変更する PC は 1 台だけなので、解析の結果よりも利用者の変更を優先すれば、変更が食い違うことは無い。このリポジトリでは模擬サーバーで確認し、実際のサーバーとは結合のときに確認する。AI から同じ内容が見えるかは、サーバー側で確認する"

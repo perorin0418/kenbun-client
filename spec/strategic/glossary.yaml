@@ -1,0 +1,101 @@
+format: sdh/glossary@1
+terms:
+  - term: 記録の区切り
+    code_name: RecordedSegment
+    meanings:
+      - context: recording
+        definition: 最長 10 分で区切って閉じた、1 つのモニターの録画か、PC の音かマイクの音の録音。始まりと終わりの日時を持つ。一時停止や画面ロックなどで、10 分より短くなる
+      - context: delivery
+        definition: 送信と保管の対象になる録画か録音のファイル。送信の状態を持つ
+      - context: retrospect
+        definition: 日時を選んで再生できる録画か録音
+  - term: 記録の状態
+    code_name: RecordingState
+    meanings:
+      - context: recording
+        definition: 記録中か、停止しているか。停止の理由は、本人の一時停止・画面ロック・スリープ・空き容量の不足・更新の準備に分ける。理由は同時に複数あり得る。すべて無くなったときだけ記録中に戻る。本人の一時停止は、更新や再起動の後も、本人が再開するまで続く
+  - term: 集めたファイル
+    code_name: CollectedFile
+    meanings:
+      - context: gathering
+        definition: 資料のうち、設定したフォルダーの中で対象の拡張子に一致し、まだ送信と保管に渡していないか、前に渡したときから内容が変わったか、元の場所に無いと伝えた後に元のパスに戻ったもの。空のファイルは除く
+      - context: delivery
+        definition: 送信を待つ資料のコピー。内容を解釈せずにそのまま送り、送信済みになったら削除する
+  - term: 元の場所に無い資料
+    code_name: MissingFile
+    meanings:
+      - context: gathering
+        definition: 前に渡した資料のうち、フォルダーを開けるのに、元のパスにファイルが無いもの。フォルダーに接続できないときは含めない
+      - context: delivery
+        definition: サーバーに伝える、資料が元の場所に無いという情報
+  - term: 送信の状態
+    code_name: DeliveryState
+    meanings:
+      - context: delivery
+        definition: 送信待ち・送信中・送信済み・送信できない、のどれか。送信済みは、サーバーが大きさと sha256 の一致を確認して受け取ったと答えた状態で、送り終えただけでは送信済みにしない
+  - term: 残す期間
+    code_name: RetentionPeriod
+    meanings:
+      - context: delivery
+        definition: 録画と録音を PC に残す期間。記録の終わりから 7 日間。送信済みでないものは、7 日を過ぎても送れるまで残す。空き容量が不足したら、7 日たっていなくても、送信済みの古いものから削除する
+  - term: 空き容量の段階
+    code_name: StorageLevel
+    meanings:
+      - context: delivery
+        definition: 保存先のドライブの空き容量を、十分・不足（20 GB を下回る）・停止（5 GB を下回る）に分けたもの。1 GB は、Windows の表示に合わせて 1,073,741,824 バイトとする
+      - context: recording
+        definition: 記録を続けてよいかを決める入力。停止の段階になると、空き容量の不足による停止の理由が付く。停止の段階でなくなると、その理由が無くなり、ほかの理由が無ければ再開して通知する
+  - term: 今日やったこと
+    code_name: DaySummary
+    meanings:
+      - context: retrospect
+        definition: 日本時間の午前 0 時から次の午前 0 時までに、この PC で行った作業を、始まりの早い順に並べたもの。解析が済んだところまでを表示する
+      - context: delivery
+        definition: サーバーから受け取った、この PC の 1 日分の解析の結果
+  - term: 行った作業
+    code_name: Activity
+    meanings:
+      - context: retrospect
+        definition: 解析の結果から分かった、過去に行った作業 1 件。始まりと終わりの日時を持ち、利用者は変更できない。やるべき作業とは別のもの
+      - context: delivery
+        definition: サーバーから受け取った、行った作業 1 件
+  - term: やるべき作業
+    code_name: Task
+    meanings:
+      - context: retrospect
+        definition: これから行うこと 1 件。解析が作った候補と、利用者が追加したものがある。未完了・完了・不要のどれかの状態を持つ。行った作業とは別のもの
+      - context: delivery
+        definition: サーバーから受け取った、やるべき作業 1 件。最後に反映した変更の番号を持つ
+  - term: やるべき作業の一覧
+    code_name: TaskList
+    meanings:
+      - context: retrospect
+        definition: 指定した日に行う予定の作業と、それより前の日から残っている未完了の作業。まだサーバーに反映していない利用者の変更を重ね、同じ条件で選び直して表示する。不要にした作業は表示しない
+      - context: delivery
+        definition: サーバーから受け取った、指定した日の一覧
+  - term: やるべき作業の変更
+    code_name: TaskChange
+    meanings:
+      - context: retrospect
+        definition: 利用者が行った、やるべき作業の追加・修正・完了・不要の 1 回分の操作
+      - context: delivery
+        definition: サーバーに 1 回だけ反映させる、送信待ちの変更。作業ごとの通し番号を持つ
+  - term: 検索の文
+    code_name: SearchQuery
+    meanings:
+      - context: retrospect
+        definition: 利用者が入力した、キーワードか文。500 字まで
+      - context: delivery
+        definition: サーバーに送る検索の依頼
+  - term: 検索の結果
+    code_name: SearchResult
+    meanings:
+      - context: retrospect
+        definition: この PC で行った作業と資料のうち、検索の文に関連するもの。関連の強い順に並ぶ
+      - context: delivery
+        definition: サーバーから受け取った検索の結果
+  - term: PC ごとの鍵
+    code_name: DeviceKey
+    meanings:
+      - context: delivery
+        definition: サーバーが PC ごとに発行する、接続のための鍵。暗号化して保存し、画面やログに出さない

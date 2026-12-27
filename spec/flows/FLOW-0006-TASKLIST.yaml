@@ -1,0 +1,15 @@
+format: sdh/flow@1
+id: FLOW-0006-TASKLIST
+title: やるべき作業の一覧から画面まで
+carries: TaskList
+steps:
+  - context: kenbun-server
+  - context: delivery
+    via: REL-0004-RESULT
+  - context: retrospect
+    via: REL-0005-VIEW
+end_to_end:
+  - id: E2E-0007-TASKLIST
+    statement: 画面のやるべき作業の一覧は、サーバーが返した一覧に、まだ反映していない利用者の変更を重ね、listTasks と同じ条件で選び直し、不要のものを除いたものと、件数・並び順・作業の ID・題名・補足・行う日・状態・作成元が一致する
+    tolerance: 0
+    rationale: "AI が決めた：オフラインでも、利用者が直した内容がすぐに画面に出て、元に戻って見えることが無いようにするため"

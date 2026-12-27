@@ -1,0 +1,15 @@
+format: sdh/flow@1
+id: FLOW-0007-SEARCH
+title: 検索の結果から画面まで
+carries: SearchResult
+steps:
+  - context: kenbun-server
+  - context: delivery
+    via: REL-0004-RESULT
+  - context: retrospect
+    via: REL-0005-VIEW
+end_to_end:
+  - id: E2E-0008-SEARCH
+    statement: 画面の検索の結果は、サーバーが返した結果のうちアプリが知っている種類のものと、件数・並び順・種類・題名・抜粋・日時・絶対パス・元の場所にあるかが一致する
+    tolerance: 0
+    rationale: "人から聞いた：見つかった作業の日時や資料の場所を表示し、元の場所に無い資料はそう表示する"

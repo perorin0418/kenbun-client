@@ -1,0 +1,15 @@
+format: sdh/flow@1
+id: FLOW-0003-RESULT
+title: 解析の結果から今日やったことの画面まで
+carries: DaySummary
+steps:
+  - context: kenbun-server
+  - context: delivery
+    via: REL-0004-RESULT
+  - context: retrospect
+    via: REL-0005-VIEW
+end_to_end:
+  - id: E2E-0003-RESULT
+    statement: 画面の今日やったことは、サーバーが返した行った作業と、件数・日時・題名・説明・解析の進み具合・解析が済んだ日時が一致する
+    tolerance: 0
+    rationale: "AI が決めた：作業が無いのか、まだ解析していないのかを、利用者が取り違えないようにするため。AI がウィキから見る内容と同じになるかは、サーバー側で確認する"

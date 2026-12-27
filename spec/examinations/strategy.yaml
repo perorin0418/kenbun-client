@@ -1,0 +1,31 @@
+format: sdh/signoff@1
+kind: examination
+bundle: strategy
+by: ai-panel
+at: "2026-12-27T08:03:40Z"
+tool_version: 0.10.0
+files:
+    - path: spec/flows/FLOW-0001-RECORDING.yaml
+      blob: 7d38c3b514f6d80ac83f19385cd786d1adb80a5d
+    - path: spec/flows/FLOW-0002-DOCUMENT.yaml
+      blob: 70a85872ddf6bbd2a923d1b41ae5345d2ecde99b
+    - path: spec/flows/FLOW-0003-RESULT.yaml
+      blob: 83aead86acddca19525fe5b6d341a01ebca06d63
+    - path: spec/flows/FLOW-0004-PLAYBACK.yaml
+      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+    - path: spec/flows/FLOW-0005-TASK.yaml
+      blob: 632d0b6880303545896e951ab400278df7958d33
+    - path: spec/flows/FLOW-0006-TASKLIST.yaml
+      blob: 778b62fb1598faa1d0c79a273ec431b7a5d419c4
+    - path: spec/flows/FLOW-0007-SEARCH.yaml
+      blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
+    - path: spec/flows/FLOW-0008-MISSING.yaml
+      blob: 169483b4e12c793489985007c64aaecebfce6a69
+    - path: spec/strategic/context-map.yaml
+      blob: ca633f97c9a314a5803e276e5ebd0ed208c40611
+    - path: spec/strategic/glossary.yaml
+      blob: 2b698522536deb8f254db754bdc21d35ebb71235
+    - path: spec/strategic/quality.yaml
+      blob: 8e8fd8bb07044598de3468e7172945f8899ed3a8
+round: 1
+epoch: 0

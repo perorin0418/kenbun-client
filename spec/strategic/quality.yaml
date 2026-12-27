@@ -1,0 +1,16 @@
+format: sdh/quality@1
+goals:
+  - id: QLT-0001-DELAY
+    statement: オンラインの間、録画と録音は、区切りの記録を始めてから 15 分以内にサーバーが受け取る
+    measured_by: 区切りの開始の日時から、アプリが受け取りの確認の応答を得た日時までの時間の最大（1 日ごと。どちらも PC の時計で測る。オフライン・スリープ・電源断と重なった区切りと、その間にたまった分を送り終えるまでの区切りは除く）
+    unit: 分
+    threshold: { max: 15 }
+    relates_to: [E2E-0001-RECORDING]
+    rationale: "人から聞いた：10 分ごとに区切って送り、オンラインなのに 15 分を超えたら遅れているとみなす"
+  - id: QLT-0002-LOSS
+    statement: サーバーが受け取っていない録画と録音を、アプリが削除しない
+    measured_by: 受け取りを確認する前に削除した録画と録音の数（1 日ごと）
+    unit: 件
+    threshold: { max: 0 }
+    relates_to: [E2E-0001-RECORDING]
+    rationale: "人から聞いた：送れていない録画と録音は、送れるまで残す"

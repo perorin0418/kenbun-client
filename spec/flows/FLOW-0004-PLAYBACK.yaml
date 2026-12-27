@@ -1,0 +1,19 @@
+format: sdh/flow@1
+id: FLOW-0004-PLAYBACK
+title: 記録から再生まで
+carries: RecordedSegment
+steps:
+  - context: recording
+  - context: delivery
+    via: REL-0001-SEGMENT
+  - context: retrospect
+    via: REL-0005-VIEW
+end_to_end:
+  - id: E2E-0004-PLAYBACK
+    statement: 再生する録画と録音は、記録が書き終えたファイルと、種類・内容・開始と終了の日時・モニターの番号が一致する
+    tolerance: 0
+    rationale: "AI が決めた：日時がずれると、選んだ日時と違う場面が再生されるため"
+  - id: E2E-0006-SYNC
+    statement: 同時に再生する画面と音のずれは、記録したときの日時で 1 秒以内に収まる
+    tolerance: 1
+    rationale: "人から聞いた：録画と音を同時に見返せる。AI が決めた：録画は 1 秒に 1 枚なので、それより細かくは合わせられない。Windows 11 の実機で確認する"

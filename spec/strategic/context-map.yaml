@@ -1,4 +1,11 @@
 format: sdh/context-map@1
+name: Kenbun
+purpose: PC での作業を自動で記録してサーバーに送り、今日やったことと明日やるべき作業を確認・管理できるようにする
+background: |
+  一日の終わりや後日に、何をやったかを思い出せない。会議や作業の中で出た、次にやることが漏れる。
+  作業で分かったことが残らず、Claude などの AI に毎回一から説明している。各所のフォルダーにある資料から、必要な内容を見つけられない。
+  手作業で記録しなくても作業と資料がサーバーに集まり、解析の結果を本人と AI が使えるようにするために作る。
+  解析とウィキは別のリポジトリのサーバーが担当し、このシステムは Windows 11 で動くアプリと、サーバーとの公開契約を担当する。
 contexts:
   - name: recording
     title: 記録
@@ -15,3 +22,197 @@ contexts:
   - name: upkeep
     title: 導入と更新
     layers: [domain, application, infrastructure, presentation]
+  - name: kenbun-server
+    title: 解析サーバー（別のリポジトリ）
+    external:
+      provider: Kenbun のサーバー側のリポジトリ（公開契約の正本は、このリポジトリで管理する）
+      version: "1.0.0"
+      snapshot: spec/external/kenbun-server/openapi.yaml
+      digest: sha256:56ce7b53c82bba4243fb714307bf40b5072724a64bea4ac50520204578d1d0d2
+      uses:
+        - name: getStatus の応答
+          type: StatusResponse
+          fields:
+            - { name: device_name, type: string }
+            - { name: server_time, type: string }
+        - name: startUpload の要求
+          type: UploadStartRequest
+          fields:
+            - { name: upload_id, type: string }
+            - { name: kind, type: string }
+            - { name: content_type, type: string }
+            - { name: size_bytes, type: integer }
+            - { name: sha256, type: string }
+            - { name: started_at, type: string }
+            - { name: ended_at, type: string }
+            - { name: monitor, type: integer }
+            - { name: source_path, type: string }
+            - { name: modified_at, type: string }
+            - { name: observed_at, type: string }
+        - name: startUpload の応答
+          type: UploadTicketResponse
+          fields:
+            - { name: state, type: string }
+            - { name: upload_url, type: string }
+            - { name: upload_headers, type: object }
+            - { name: expires_at, type: string }
+        - name: completeUpload の応答
+          type: UploadReceiptResponse
+          fields:
+            - { name: upload_id, type: string }
+            - { name: state, type: string }
+            - { name: received_at, type: string }
+        - name: reportMissingDocument の要求
+          type: MissingDocumentRequest
+          fields:
+            - { name: source_path, type: string }
+            - { name: observed_at, type: string }
+        - name: getDay の応答
+          type: DaySummaryResponse
+          fields:
+            - { name: date, type: string }
+            - { name: analysis_state, type: string }
+            - { name: analyzed_until, type: string }
+            - { name: activities, type: array }
+        - name: getDay の応答の行った作業 1 件
+          type: ActivityBody
+          fields:
+            - { name: activity_id, type: string }
+            - { name: started_at, type: string }
+            - { name: ended_at, type: string }
+            - { name: title, type: string }
+            - { name: description, type: string }
+        - name: listTasks の応答
+          type: TaskListResponse
+          fields:
+            - { name: analyzed_until, type: string }
+            - { name: tasks, type: array }
+        - name: listTasks・putTask の応答のやるべき作業 1 件
+          type: TaskBody
+          fields:
+            - { name: task_id, type: string }
+            - { name: change_number, type: integer }
+            - { name: title, type: string }
+            - { name: note, type: string }
+            - { name: planned_date, type: string }
+            - { name: state, type: string }
+            - { name: origin, type: string }
+        - name: putTask の要求
+          type: TaskChangeRequest
+          fields:
+            - { name: change_number, type: integer }
+            - { name: title, type: string }
+            - { name: note, type: string }
+            - { name: planned_date, type: string }
+            - { name: state, type: string }
+        - name: search の要求
+          type: SearchRequest
+          fields:
+            - { name: text, type: string }
+            - { name: limit, type: integer }
+        - name: search の応答
+          type: SearchResponse
+          fields:
+            - { name: hits, type: array }
+        - name: search の応答の 1 件
+          type: SearchHitBody
+          fields:
+            - { name: kind, type: string }
+            - { name: title, type: string }
+            - { name: excerpt, type: string }
+            - { name: started_at, type: string }
+            - { name: ended_at, type: string }
+            - { name: source_path, type: string }
+            - { name: at_source, type: boolean }
+        - name: 失敗の応答
+          type: ErrorResponse
+          fields:
+            - { name: code, type: string }
+            - { name: message, type: string }
+            - { name: retry_after_seconds, type: integer }
+relations:
+  - id: REL-0001-SEGMENT
+    upstream: recording
+    downstream: delivery
+    pattern: customer-supplier
+    carries: [RecordedSegment]
+    rationale: "AI が決めた：記録は、書き終えて閉じたファイルだけを渡す。送信と保管が、書きかけのファイルを送ったり削除したりしないようにするため"
+  - id: REL-0002-FILE
+    upstream: gathering
+    downstream: delivery
+    pattern: customer-supplier
+    carries: [CollectedFile, MissingFile]
+    rationale: "AI が決めた：収集は送る対象を決めるだけにし、送信とやり直しは録画・録音と同じ仕組みで行うため。収集は、集めた時点のファイルをコピーして渡し、送信と保管は、送信済みになるまでコピーを保管してから削除する。送信を待つ間に元のファイルが変わっても、集めた時点の内容を送れるようにするため"
+  - id: REL-0003-UPLOAD
+    upstream: delivery
+    downstream: kenbun-server
+    pattern: published-language
+    carries: [RecordedSegment, CollectedFile, MissingFile, TaskChange, SearchQuery]
+    rationale: "ストーリー STORY-0001-DAYLOG から：録画・録音・資料・やるべき作業の変更をサーバーに送る。形は、このリポジトリが正本を持つ公開契約で決める。逆向きの REL-0004-RESULT とは運ぶものが違うので、分けて書く"
+  - id: REL-0004-RESULT
+    upstream: kenbun-server
+    downstream: delivery
+    pattern: anticorruption-layer
+    carries: [DaySummary, TaskList, Task, SearchResult]
+    rationale: "AI が決めた：解析の結果はサーバーが決める。通信の形がアプリの中に広がらないように、送信と保管で受け取って変換する。やるべき作業の変更を送った応答の Task も、ここで受け取る"
+  - id: REL-0005-VIEW
+    upstream: delivery
+    downstream: retrospect
+    pattern: customer-supplier
+    carries: [RecordedSegment, DaySummary, TaskList, Task, TaskChange, SearchResult]
+    rationale: "AI が決めた：サーバーとの通信と鍵を送信と保管にまとめるため、ふりかえりはここから結果を受け取る。再生する録画と録音もここから借りる。借りる・返すの呼び出しもこの関係に含み、借りている間は削除されない。送信待ちのやるべき作業の変更は送信と保管だけが保存し、変更の番号も付ける。ふりかえりはそれをここから受け取り、一覧に重ねて表示する"
+  - id: REL-0006-REQUEST
+    upstream: retrospect
+    downstream: delivery
+    pattern: customer-supplier
+    carries: [TaskChange, SearchQuery]
+    rationale: "ストーリー STORY-0001-DAYLOG から：利用者がやるべき作業の完了・修正・追加と検索を行う。内容を決めるのはふりかえりで、送るのは送信と保管なので、REL-0005-VIEW と逆向きの関係が要る。同じ作業の変更が複数たまったら、変更の番号の順に送る"
+  - id: REL-0007-CAPACITY
+    upstream: delivery
+    downstream: recording
+    pattern: customer-supplier
+    carries: [StorageLevel]
+    rationale: "人から聞いた：空き容量が 20 GB を下回ったら通知し、7 日たっていなくても送信済みの古い録画から削除する。5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら自動で再開して通知する。本人が一時停止していたときは再開しない。AI が決めた：空き容量を調べて通知・削除するのは送信と保管、記録を停止・再開するのは記録が担当する。そのため、REL-0001-SEGMENT と逆向きの関係が要る"
+  - id: REL-0008-HANDOVER
+    upstream: recording
+    downstream: upkeep
+    pattern: customer-supplier
+    rationale: "AI が決めた：導入と更新は、記録に停止を依頼し、書きかけのファイルが閉じたことを確認してから、アプリを新しいバージョンに置き換える。送信途中のファイルと送信待ちの変更は、送信と保管が保存していて更新の後に続きから送るので、関係は要らない。人から聞いた：一時停止していたときは、更新の後も一時停止のままにする"
+public_contracts:
+  - name: サーバー API の公開契約
+    kind: OpenAPI の文書
+    contexts: [delivery]
+    document: spec/external/kenbun-server/openapi.yaml
+    items:
+      - name: アップロード（startUpload・completeUpload）
+        description: 録画・録音・資料をサーバーに送る
+        data: 種類、ファイルの形式、大きさ（バイト。上限 5,000,000,000）、sha256（16 進数 64 桁）、記録の開始と終了の日時（時差付き、ミリ秒まで）、モニターの番号、資料の絶対パス・更新日時・確認した日時
+        change_risk: 日時の時差の扱いを変えると、エラーにならないまま、作業が違う時刻や違う日に入る。sha256 の計算の対象を変えると、すべてのアップロードが食い違いとして拒否される。録画・録音の形式を変えると、サーバーが解析できない
+      - name: 元の場所に無い資料（reportMissingDocument）
+        description: 資料が PC から削除・移動されたことを伝える
+        data: 資料の絶対パス、無いことを確認した日時
+        change_risk: パスの表記を変えると、サーバーが資料を見つけられず、無い資料が元の場所にあると表示され続ける
+      - name: 今日やったこと（getDay）
+        description: 指定した日に行った作業を受け取る
+        data: 日付（日本時間の午前 0 時で切り替わる）、解析の進み具合、解析が済んだ日時（まだなら null）、行った作業の開始・終了・題名・説明
+        change_risk: 日付の切り替わりや、0 時をまたぐ作業の分け方を変えると、深夜の作業がエラーにならないまま別の日に表示されるか、2 回表示される
+      - name: やるべき作業（listTasks・putTask）
+        description: やるべき作業を受け取り、追加・変更を送る
+        data: 作業の ID（UUID）、変更の番号、題名（200 字まで）、補足（4,000 字まで）、行う日、状態（未完了・完了・不要）、解析が作ったか利用者が追加したか
+        change_risk: 状態の値を増やすと、アプリが知らない状態の作業を変更したときに状態を壊す。変更の番号の規則を変えると、利用者の変更が無視されるか、2 回反映される
+      - name: 検索（search）
+        description: 行った作業と資料を検索する
+        data: 検索の文（500 字まで）、件数の上限（1〜100）、一致した作業の日時、資料の絶対パスと、元の場所にあるか
+        change_risk: 並び順を変えると、関連の弱いものが先に出る。パスの形を変えると、表示した場所に資料が見つからない
+      - name: 接続の確認と認証（getStatus）
+        description: PC ごとの鍵が有効かを確認する
+        data: Authorization ヘッダーに入れる PC ごとの鍵、PC の名前、サーバーの日時
+        change_risk: 認証の方法を変えると、登録済みのすべての PC が送信できなくなり、未送信の記録が PC に増え続ける
+  - name: インストーラー
+    kind: GitHub のリリースに置くファイル
+    contexts: [upkeep]
+    items:
+      - name: インストーラーと署名のファイル
+        description: Windows 11（x64）に、管理者権限なしで Kenbun を入れる。アプリの自動更新も同じファイルを使う
+        data: 実行ファイル、署名、バージョン（v から始まる 3 つの数字のタグ）
+        change_risk: ファイル名・タグの形・署名の鍵を変えると、入っているアプリが新しいバージョンを見つけられないか拒否し、自動更新が停止する
