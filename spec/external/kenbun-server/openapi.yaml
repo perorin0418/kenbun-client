@@ -246,11 +246,11 @@ components:
       required: [analyzed_until, tasks]
       properties:
         analyzed_until: { type: [string, "null"], format: date-time, description: 候補を作るのに使った記録のうち、いちばん遅い終わりの日時。まだなら null }
-        tasks: { type: array, description: planned_date の早い順。同じ日の中では作った順, items: { $ref: "#/components/schemas/Task" } }
+        tasks: { type: array, description: planned_date の早い順。同じ日の中では created_at の早い順、それも同じなら task_id の順, items: { $ref: "#/components/schemas/Task" } }
     Task:
       description: やるべき作業 1 件
       type: object
-      required: [task_id, change_number, title, note, planned_date, state, origin]
+      required: [task_id, change_number, title, note, planned_date, state, origin, created_at]
       properties:
         task_id: { type: string, format: uuid }
         change_number: { type: integer, minimum: 0, description: 最後に反映した利用者の変更の番号。解析が作ったままなら 0 }
@@ -259,16 +259,18 @@ components:
         planned_date: { type: string, format: date, description: 行う予定の日。解析の候補で期日が分からなければ、もとになった記録の翌日 }
         state: { type: string, enum: [open, done, dismissed], description: 未完了・完了・不要 }
         origin: { type: string, enum: [analysis, user], description: 解析が作った候補か、利用者が追加したものか }
+        created_at: { type: string, format: date-time, description: 作った日時。利用者が追加したものは、追加したときにアプリが付けた日時 }
     TaskChange:
       description: 変更した後の内容のすべてを送る
       type: object
-      required: [change_number, title, note, planned_date, state]
+      required: [change_number, title, note, planned_date, state, created_at]
       properties:
         change_number: { type: integer, minimum: 1 }
         title: { type: string, minLength: 1, maxLength: 200, pattern: "\\S", description: 前後の空白はアプリが取り除いて送る }
         note: { type: string, maxLength: 4000 }
         planned_date: { type: string, format: date }
         state: { type: string, enum: [open, done, dismissed] }
+        created_at: { type: string, format: date-time, description: 作った日時。追加するときはアプリが付け、変更するときは、その作業に最初に付いた値をそのまま送る。サーバーは、追加のときだけ保存し、後から変えない }
     SearchQuery:
       type: object
       required: [text, limit]
