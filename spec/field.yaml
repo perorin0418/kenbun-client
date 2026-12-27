@@ -37,18 +37,19 @@ external_contracts:
     contexts: [recording]
     check: Windows 11 の実機で記録し、できたファイルを再生して確認する
     items:
-      - { name: 画面のキャプチャ, description: 接続されているすべてのモニターの画像を、1 秒に 1 枚取得する }
+      - { name: GDI の画面のキャプチャ, description: 接続されているすべてのモニターの画像を、1 秒に 1 枚取得する }
       - { name: WASAPI のループバック録音, description: PC から出ている音を取得する }
       - { name: WASAPI のマイク録音, description: マイクの音を取得する }
+      - { name: マイクの使用の許可, description: 利用者がデスクトップアプリにマイクの使用を許可しているかを、レジストリの設定で調べる。公開された API ではないので、Windows の更新で変わることがある }
       - { name: Media Foundation での圧縮, description: 画像と音を、動画と音声のファイルに圧縮する }
   - name: Windows のセッションと電源の通知
     kind: OS の API
     provider: Microsoft
     version: Windows 11（x64）
-    contexts: [recording]
+    contexts: [recording, upkeep]
     check: Windows 11 の実機で、ロック・スリープ・サインアウトを行って確認する
     items:
-      - { name: ロックとロック解除の通知, description: 画面ロック中に記録を停止し、解除されたら再開する }
+      - { name: ロックとロック解除の通知, description: 画面ロック中に記録を停止し、解除されたら再開する。画面がロックされたら、更新を始める機会にする（24 時間ロックされないときは、予告して更新する）。起動したときにロックされているかも調べる }
       - { name: スリープと復帰の通知, description: スリープの前に書きかけのファイルを閉じ、復帰したら記録を再開する }
       - { name: サインアウトとシャットダウンの通知, description: 終了の前に書きかけのファイルを閉じる }
   - name: Windows の動画と音声の再生
@@ -63,14 +64,44 @@ external_contracts:
     kind: OS の API
     provider: Microsoft
     version: Windows 11（x64）
-    contexts: [recording, gathering, delivery, retrospect]
+    contexts: [recording, gathering, delivery, retrospect, upkeep]
     check: 一時的なフォルダーを使うテストと、Windows 11 の実機での確認
     items:
       - { name: フォルダーの走査と変更の通知, description: 設定したフォルダーから、新しいファイルと変わったファイルを探す }
       - { name: 使用中のファイルの読み取り, description: Office で開いている最中のファイルを読む。読めないときは後でやり直す }
       - { name: オンラインのみのファイルの属性, description: OneDrive などで PC に実体が無いファイルを見分ける }
-      - { name: 録画と録音のファイルの保存・読み取り・削除, description: 記録を保存し、再生のときに読み取り、残す期間を過ぎて送信も済んだものを削除する }
+      - { name: 録画と録音のファイルの保存・読み取り・削除, description: 記録を保存し、再生のときに読み取り、残す期間を過ぎて送信も済んだものを削除する。空き容量が不足したときは、期間の途中でも送信済みの古いものから削除する }
+      - { name: 資料のコピーの作成・読み取り・削除, description: 集めた資料のコピーを作り、送るときに読み取り、送り終えたら削除する }
+      - { name: 状態・鍵・ログの保存, description: 送信の状態や設定、暗号化した鍵、動作のログを、利用者のフォルダーに保存する }
       - { name: 空き容量の取得, description: 空き容量が少なくなったことを調べる }
+      - { name: 実行ファイルの置き換えと削除, description: インストール・更新・アンインストールで、利用者のフォルダーの実行ファイルを置き換えるか削除する }
+  - name: Windows のプロセスの起動
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [upkeep]
+    check: Windows 11 の実機で、インストール・更新・アンインストールを行って確認する
+    items:
+      - { name: インストーラーとアプリの起動, description: 取得したインストーラーを起動し、置き換えた後のアプリを起動して、異常終了しないかを調べる }
+      - { name: コマンドでの実行ファイルの削除, description: 動いている実行ファイルは削除できないので、アンインストールの後に Windows のコマンドで削除する }
+      - { name: 二重起動の防止, description: 同時に動くアプリを 1 つにし、動いているアプリに画面を開くことや終了を頼む }
+  - name: Windows の TLS と証明書の検証
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [delivery, upkeep]
+    check: Windows 11 の実機で、実際のサーバーと GitHub に接続して確認する。証明書を検証できない相手に送らないことは、模擬サーバーを使うテストで確認する
+    items:
+      - { name: HTTPS の接続と証明書の検証, description: Windows が信頼する証明書で相手を検証し、検証できない相手には接続しない }
+  - name: Windows のフォルダーの選択とエクスプローラー
+    kind: OS の API
+    provider: Microsoft
+    version: Windows 11（x64）
+    contexts: [gathering, retrospect]
+    check: Windows 11 の実機で操作して確認する
+    items:
+      - { name: フォルダーを選ぶ画面, description: 資料を集めるフォルダーを利用者が選ぶ }
+      - { name: エクスプローラーでの表示, description: 検索で見つけた資料を選択した状態で、フォルダーを開く }
   - name: Windows のタスクトレイ
     kind: OS の API
     provider: Microsoft
@@ -78,23 +109,24 @@ external_contracts:
     contexts: [recording, retrospect]
     check: Windows 11 の実機で操作して確認する
     items:
-      - { name: アイコンとメニュー, description: 記録中かどうかを示し、一時停止や一覧を開く操作を受け付ける }
+      - { name: アイコンとメニュー, description: 記録中かどうかを示し、一時停止・一覧を開く・終了の操作を受け付ける }
   - name: Windows のデスクトップ通知
     kind: OS の API
     provider: Microsoft
     version: Windows 11（x64）
-    contexts: [recording, delivery, upkeep]
+    contexts: [recording, gathering, delivery, upkeep]
     check: Windows 11 の実機で通知を出して確認する
     items:
-      - { name: 通知の表示, description: 記録の停止・送信の失敗・空き容量の不足・更新の結果を利用者に伝える }
+      - { name: 通知の表示, description: 記録の停止・失敗・再開、マイクが無いこと、見つからないフォルダー、大きすぎる資料、送信の失敗、無効な鍵、受け付けられなかった作業の変更、空き容量の不足、更新の予告と結果を、利用者に伝える }
   - name: Windows の自動起動
     kind: OS の設定
     provider: Microsoft
     version: Windows 11（x64）
     contexts: [upkeep]
-    check: Windows 11 の実機でサインインし直して確認する
+    check: Windows で登録と削除を実行するテストと、Windows 11 の実機でサインインし直しての確認
     items:
       - { name: サインイン時の自動起動の登録, description: サインインしたらアプリを起動する }
+      - { name: アンインストールと通知の送り主の登録, description: Windows の設定からアンインストールできるようにし、通知にアプリの名前を出す }
   - name: Windows のデータ保護（DPAPI）
     kind: OS の API
     provider: Microsoft
@@ -117,12 +149,12 @@ out_of_field:
     reason: 別のリポジトリで作るので、ここにソースが無い。このリポジトリでは、公開契約どおりに答える模擬サーバーで確認し、実際のサーバーとの結合はサーバー側ができてから確認する
   - item: Windows の画面のキャプチャ・録音・圧縮・再生の内部の動作と、機器ごとの違い
     reason: OS とドライバーの内部は観測できない。Windows 11 の実機で記録と再生を行って確認する
-  - item: src/main.rs・src/lib.rs・src/app/（アプリの起動と、コンテキストの構築）
-    reason: すべてのコンテキストを呼び出すエントリーポイントなので、1 つのコンテキストに対応させられない。業務の規則を書いていないことをコードレビューで確認し、動作はアプリを起動して確認する
+  - item: src/main.rs・src/lib.rs・src/app/（アプリの起動と、コンテキストの構築、OS の機能の接続、1 つの画面へのまとめ）と、src/platform/（共通のモジュール）
+    reason: すべてのコンテキストを呼び出すエントリーポイントなので、1 つのコンテキストに対応させられない。共通のモジュールも、業務の規則を持たず、どのコンテキストからも使う。業務の規則は各コンテキストに置き、ここからは呼び出すだけにする。そうなっていることをコードレビューで確認する。動作は、ここを通して動かす tests/ の受入基準のテスト（接続・画面・インストール・更新）と、アプリを起動して確認する
   - item: tests/ のコンテキストの対応
     reason: 受入基準のテストは複数のコンテキストをまたぐので、1 つのコンテキストに対応させない。受入基準との結び付きは検査される
-  - item: インストーラーの定義・CI の設定・アプリのマニフェスト
-    reason: コード解析の対象の言語ではない。CI でのビルドと、Windows 11 の実機でのインストール・更新・アンインストールで確認する
+  - item: ビルドの設定（build.rs）・CI の設定・アプリのマニフェスト
+    reason: build.rs は Rust だが、実行ファイルにアイコン・マニフェスト・バージョンを入れるだけで、アプリの動作を持たない。CI の設定とマニフェストは、コード解析の対象の言語ではない。CI でのビルドと、Windows 11 の実機でのインストール・更新・アンインストールで確認する
   - item: 画面の見た目
     reason: sdh コマンドは見た目を検査しない。スクリーンショットを AI レビュアーが見て確認する
   - item: 外部のライブラリ（クレート）の内部の動作
