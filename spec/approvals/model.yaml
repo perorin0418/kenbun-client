@@ -2,19 +2,19 @@ format: sdh/signoff@1
 kind: approval
 bundle: model
 by: ai-panel
-at: "2026-12-27T08:53:28Z"
+at: "2026-12-27T09:20:33Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 63675053211c2c5ea8e40c5ec1b7ce5813508efb
+      blob: 809ab11d27a39b56c48997f6fb89649f89fc3ba4
     - path: spec/contexts/gathering/model.yaml
-      blob: ae6be6dcd026ea561c9d3a1ed811b1b9c18ae80c
+      blob: 4e1e0324e03618118ef2afefbe40bbc6a9a157ad
     - path: spec/contexts/recording/model.yaml
-      blob: d620a9661ffbe77c5dfb8ff888476a368ef3d68e
+      blob: 6b9af50ce33bf8a6da7540b5555b94e58ded15fa
     - path: spec/contexts/retrospect/model.yaml
       blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
     - path: spec/contexts/upkeep/model.yaml
-      blob: 9d8098f8c2814e9acba92230e8460c95efd92283
+      blob: b0c55ee7b82df4d1852b49e19d0c8675daa84064
     - path: spec/field.yaml
       blob: 1d038eef5dc22347612db4f463a641c028204e37
     - path: spec/flows/FLOW-0001-RECORDING.yaml
@@ -34,10 +34,10 @@ files:
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
     - path: spec/strategic/context-map.yaml
-      blob: 6233da4b170b4554f58516c04f96ed671e38f2b5
+      blob: 95a4fac81d2d3def5fe4fa915ec8fcc98e008fa3
     - path: spec/strategic/glossary.yaml
-      blob: 27bd1cbb14eff1bec944a8323c67d1d14c94f552
+      blob: 6a5cef60479f0f12f0a31a5dcd146ef3f1107509
     - path: spec/strategic/quality.yaml
       blob: cc72073faf3f9e337ce3f68547856db6e0809ec9
-round: 1
+round: 2
 epoch: 0

@@ -1,0 +1,122 @@
+format: sdh/feature@1
+id: FEAT-0009-UPDATE
+title: 自動更新
+purpose: "利用者が手作業で入れ直さなくても、記録を途切れさせずに新しいバージョンを使えるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0009-01-CHECK
+    ears: "起動したときと、起動から 24 時間ごとに、システムは、新しいバージョンがあるかを調べ、今より新しいときだけ取得しなければならない"
+    rationale: "人から聞いた：新しいバージョンは、アプリが自動で入れる"
+    touches:
+      context: upkeep
+      elements: [AppUpdate, INV-0502-NEWER, POL-0501-CHECK]
+      contracts: [GitHub リリース]
+  - id: REQ-0009-02-VERIFY
+    ears: "インストーラーを取得したとき、システムは、配布元の署名を検証し、検証できなければ実行せずに削除して通知しなければならない"
+    rationale: "AI が決めた：すり替えられたファイルを自動で実行しないため"
+    touches:
+      context: upkeep
+      elements: [AppUpdate, INV-0501-SIGNED]
+      contracts: [GitHub リリース, Windows のデスクトップ通知]
+  - id: REQ-0009-03-QUIET
+    ears: "入れる準備ができたとき、システムは、画面がロックされている間に更新し、新しいバージョンを見つけてから 24 時間ロックされなければ、10 分の予告を通知して更新しなければならない"
+    rationale: "AI が決めた：作業中の記録が途切れる時間を減らす"
+    touches:
+      context: upkeep
+      elements: [AppUpdate, POL-0502-QUIET-TIME, INV-0503-FILES-CLOSED, INV-0509-GIVE-UP]
+      contracts: [Windows のセッションと電源の通知, Windows のデスクトップ通知]
+  - id: REQ-0009-04-AFTER
+    ears: "更新が終わったとき、システムは、新しいバージョンで起動し、設定・未送信の記録・一時停止を引き継がなければならない"
+    rationale: "人から聞いた：本人が再開するまで、更新の後も一時停止のままにする"
+    touches:
+      context: upkeep
+      elements: [AppUpdate, INV-0503-FILES-CLOSED, INV-0507-KEEP-DATA]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0009-05-ROLLBACK
+    ears: "更新に失敗したとき、システムは、前のバージョンで起動し直して通知し、同じバージョンの更新は 24 時間以上空けて合わせて 3 回までにしなければならない"
+    rationale: "AI が決めた：更新の失敗で記録が停止したままになることと、停止の繰り返しを防ぐ"
+    touches:
+      context: upkeep
+      elements: [AppUpdate, INV-0504-KEEP-OLD, INV-0508-LIMITED-RETRY]
+      contracts: [Windows のデスクトップ通知]
+acceptance:
+  - id: AC-0009-01-NEWER
+    requirement: REQ-0009-01-CHECK
+    given: "今のバージョンが v1.9.0 で、配布元に v1.10.0 がある"
+    when: "調べる"
+    then: "v1.10.0 のインストーラーを取得する"
+  - id: AC-0009-02-OLDER
+    requirement: REQ-0009-01-CHECK
+    given: "今のバージョンが v1.10.0 で、配布元に v1.9.0 がある"
+    when: "調べる"
+    then: "取得しない"
+  - id: AC-0009-03-DOWN
+    requirement: REQ-0009-01-CHECK
+    given: "配布元に接続できない"
+    when: "調べる"
+    then: "記録は続き、24 時間後にもう一度調べる"
+  - id: AC-0009-04-BAD
+    requirement: REQ-0009-02-VERIFY
+    given: "内容を 1 バイト変えたインストーラーがある"
+    when: "検証する"
+    then: "実行されずに削除され、通知が出る"
+  - id: AC-0009-05-GOOD
+    requirement: REQ-0009-02-VERIFY
+    given: "正しい署名のインストーラーがある"
+    when: "検証する"
+    then: "入れる準備ができた状態になる"
+  - id: AC-0009-06-LOCKED
+    requirement: REQ-0009-03-QUIET
+    given: "入れる準備ができている"
+    when: "画面をロックする"
+    then: "記録のファイルがすべて送信と保管に渡ったことを確認して、インストーラーが起動する"
+  - id: AC-0009-07-BUSY
+    requirement: REQ-0009-03-QUIET
+    given: "新しいバージョンを見つけて入れる準備ができ、画面はロックされていない"
+    when: "見つけてから 24 時間が過ぎる"
+    then: "更新することが通知され、10 分後に更新する"
+  - id: AC-0009-08-NOT-CLOSED
+    requirement: REQ-0009-03-QUIET
+    given: "閉じ終わらない記録のファイルがある"
+    when: "画面をロックする"
+    then: "2 分待ってインストーラーを起動せずに更新を見送り、ロックを解除すると記録が再開する"
+  - id: AC-0009-09-NEXT
+    requirement: REQ-0009-03-QUIET
+    given: "新しいバージョンを見つけてから 24 時間を過ぎていて、更新を 1 回見送った"
+    when: "画面がロックされないまま 23 時間が過ぎる"
+    then: "その間に、更新の予告も記録の停止も起きない"
+  - id: AC-0009-10-KEPT
+    requirement: REQ-0009-04-AFTER
+    given: "一時停止していて、未送信の録画が 2 件ある"
+    when: "更新が終わる"
+    then: "一時停止のままで、2 件の録画・鍵・集めるフォルダーの設定が残っている"
+  - id: AC-0009-11-BACK
+    requirement: REQ-0009-05-ROLLBACK
+    given: "インストーラーが失敗する"
+    when: "更新する"
+    then: "前のバージョンで起動し、停止の理由が無ければ記録が再開し、失敗したことが通知される"
+  - id: AC-0009-12-SUCCESS
+    requirement: REQ-0009-05-ROLLBACK
+    given: "画面がロックされているか、一時停止している"
+    when: "新しいバージョンが起動して 60 秒間、異常終了せずに動く"
+    then: "記録が始まっていなくても、更新は成功とされる"
+  - id: AC-0009-13-CRASH
+    requirement: REQ-0009-05-ROLLBACK
+    given: "新しいバージョンが起動して 30 秒で異常終了する"
+    when: "更新する"
+    then: "前のバージョンで起動し、失敗したことが通知される"
+  - id: AC-0009-14-LIMIT
+    requirement: REQ-0009-05-ROLLBACK
+    given: "同じバージョンの更新が 3 回失敗した"
+    when: "さらに 24 時間が過ぎる"
+    then: "そのバージョンの更新は行わない"
+  - id: AC-0009-15-INTERVAL
+    requirement: REQ-0009-05-ROLLBACK
+    given: "更新が 1 回失敗した"
+    when: "23 時間後に画面をロックする"
+    then: "そのバージョンの更新は行わない"
+  - id: AC-0009-16-SUPERSEDE
+    requirement: REQ-0009-05-ROLLBACK
+    given: "v1.1.0 の更新が 3 回失敗した"
+    when: "v1.2.0 が見つかる"
+    then: "v1.2.0 を取得する"

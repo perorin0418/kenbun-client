@@ -92,7 +92,7 @@ paths:
         - サーバーは資料の内容を残し、検索の結果で at_source を false にする。
         - 同じ source_path の startUpload とこの操作のうち、observed_at がいちばん新しいものに従って at_source を決める。元の場所に戻った資料は、アプリが新しい upload_id で送り直す。
         - 受け取っていない source_path でも 204 を返す。
-        - フォルダーに接続できないときや、集める対象の設定から除いたときは、アプリはこの操作を呼ばない。
+        - フォルダーに接続できないときや、集める対象の設定から除いたときは、アプリはこの操作を呼ばない。ただし、利用者がフォルダーを削除・移動したと答えたときは、その中の資料について呼ぶ。
       requestBody: { required: true, content: { application/json: { schema: { $ref: "#/components/schemas/MissingDocument" } } } }
       responses:
         "204": { description: 反映した }
@@ -164,8 +164,9 @@ components:
   schemas:
     Status:
       type: object
-      required: [device_name, server_time]
+      required: [device_id, device_name, server_time]
       properties:
+        device_id: { type: string, format: uuid, description: PC ごとに異なる、変わらない ID。同じ PC に鍵を再発行しても、PC の名前を変えても、同じ値を返す }
         device_name: { type: string, description: 鍵に登録されている PC の名前 }
         server_time: { type: string, format: date-time }
     UploadStart:

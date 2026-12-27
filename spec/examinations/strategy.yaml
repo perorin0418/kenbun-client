@@ -2,7 +2,7 @@ format: sdh/signoff@1
 kind: examination
 bundle: strategy
 by: ai-panel
-at: "2026-12-27T08:16:56Z"
+at: "2026-12-27T09:20:32Z"
 tool_version: 0.10.0
 files:
     - path: spec/flows/FLOW-0001-RECORDING.yaml
@@ -22,10 +22,10 @@ files:
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
     - path: spec/strategic/context-map.yaml
-      blob: 6233da4b170b4554f58516c04f96ed671e38f2b5
+      blob: 95a4fac81d2d3def5fe4fa915ec8fcc98e008fa3
     - path: spec/strategic/glossary.yaml
-      blob: 27bd1cbb14eff1bec944a8323c67d1d14c94f552
+      blob: 6a5cef60479f0f12f0a31a5dcd146ef3f1107509
     - path: spec/strategic/quality.yaml
       blob: cc72073faf3f9e337ce3f68547856db6e0809ec9
-round: 2
+round: 3
 epoch: 0

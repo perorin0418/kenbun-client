@@ -1,0 +1,239 @@
+format: sdh/feature@1
+id: FEAT-0006-TASK
+title: やるべき作業の管理
+purpose: "次にやることが漏れる利用者が、明日以降の作業まで 1 つの一覧で管理できるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0006-01-SHOW
+    ears: "利用者が日付を選んだとき、システムは、その日に行う作業と、それより前の日から残っている未完了の作業を、行う日の早い順、作った日時の早い順、作業の ID の順に表示しなければならない"
+    rationale: "人から聞いた：終わるか不要にするまで、次の日以降の一覧に出し続ける"
+    touches:
+      context: retrospect
+      elements: [TaskBoard, TaskList, Task, INV-0404-OVERLAY]
+      flows: [FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-02-ADD
+    ears: "利用者が作業を追加したとき、システムは、題名を 1〜200 字、補足を 0〜4,000 字で受け付け、サーバーの応答を待たずに一覧に表示し、サーバーに 1 回だけ反映させなければならない"
+    rationale: "人から聞いた：題名は 200 字で必須、補足は 4,000 字で任意。前後の空白は取り除き、空白だけの題名は受け付けない"
+    touches:
+      context: retrospect
+      elements: [TaskItem, TaskChange, Task, INV-0401-TITLE, INV-0410-CREATED-ONCE]
+      flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-03-EDIT
+    ears: "利用者が未完了の作業の題名・補足・行う日を変えたとき、システムは、サーバーの応答を待たずに一覧に反映し、変えた順にサーバーに反映させなければならない"
+    rationale: "人から聞いた：完了・修正・追加・不要ができる"
+    touches:
+      context: retrospect
+      elements: [TaskItem, TaskChange, TaskChangeQueue, INV-0310-NUMBER]
+      flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-04-CLOSE
+    ears: "利用者が、前の日から残っている作業を完了か不要にしたとき、システムは、行う日をその日に変え、反映された後もその日の一覧で確認できるようにしなければならない"
+    rationale: "人から聞いた：完了にした作業は、その日の一覧に残る"
+    touches:
+      context: retrospect
+      elements: [TaskItem, TaskBoard, INV-0402-CLOSE-TODAY, INV-0405-HIDE-DISMISSED]
+      flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-05-REOPEN
+    ears: "利用者が、完了か不要にした作業を未完了に戻したとき、システムは、未完了の作業として一覧に表示しなければならない"
+    rationale: "人から聞いた：どちらも戻せる"
+    touches:
+      context: retrospect
+      elements: [TaskItem, INV-0403-REOPEN]
+      flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-06-NO-FLICKER
+    ears: "変更がサーバーに反映されたとき、システムは、反映された内容で一覧を更新し、変更の前の内容を表示してはならない"
+    rationale: "AI が決めた：利用者が直した内容が、元に戻って見えないようにする"
+    touches:
+      context: retrospect
+      elements: [TaskBoard, TaskList, ReceivedResults, INV-0404-OVERLAY, INV-0316-LAST-RESULT]
+      flows: [FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+  - id: REQ-0006-07-TASK-REJECTED
+    ears: "サーバーが変更を受け付けなかったとき、システムは、一覧をサーバーの内容で表示し、受け付けられなかった内容を利用者が確認するまで残し、後の変更は続けて送らなければならない"
+    rationale: "AI が決めた：利用者の入力を黙って失わず、後の変更の送信も続けるため"
+    touches:
+      context: delivery
+      elements: [TaskChangeQueue, INV-0311-REJECTED-SHOWN]
+      flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
+      contracts: [kenbun-server, Windows のデスクトップ通知]
+  - id: REQ-0006-08-SAVE
+    ears: "利用者が変更した作業をサーバーに送れないままアプリが終了したとき、システムは、次の起動で変更を失わずに表示し、サーバーに送らなければならない"
+    rationale: "AI が決めた：利用者の入力を失わないため"
+    touches:
+      context: delivery
+      elements: [TaskChangeQueue, INV-0309-SAVE-FIRST]
+      flows: [FLOW-0005-TASK]
+      contracts: [kenbun-server, Windows のファイルシステム]
+  - id: REQ-0006-09-REFRESH
+    ears: "画面を開いている間、システムは、5 分ごとと、利用者が更新を選んだときに、やるべき作業の一覧を受け取り直さなければならない。サーバーに接続できないときは、直近に受け取った一覧を、受け取った日時と一緒に表示しなければならない"
+    rationale: "AI が決めた：解析が候補を追加するのを反映し、オフラインでも確認と変更を続けられるようにする"
+    touches:
+      context: retrospect
+      elements: [TaskBoard, TaskList, INV-0316-LAST-RESULT, POL-0402-OFFLINE]
+      flows: [FLOW-0006-TASKLIST]
+      contracts: [kenbun-server]
+acceptance:
+  - id: AC-0006-01-CARRY
+    requirement: REQ-0006-01-SHOW
+    given: "1 月 5 日の未完了の作業と、1 月 6 日の作業がある"
+    when: "1 月 6 日を表示する"
+    then: "2 件が、1 月 5 日の作業、1 月 6 日の作業の順に表示され、前の日から残っていることが分かる"
+  - id: AC-0006-02-TOMORROW
+    requirement: REQ-0006-01-SHOW
+    given: "1 月 7 日に行う作業がある"
+    when: "1 月 6 日に、1 月 7 日を選ぶ"
+    then: "1 月 7 日の作業が表示される"
+  - id: AC-0006-03-SORT
+    requirement: REQ-0006-01-SHOW
+    given: "同じ日に、作った日時が 10:00 の作業 B と 09:00 の作業 A と、作った日時が同じ 09:00 で ID が A より大きい作業 C がある"
+    when: "その日を表示する"
+    then: "A、C、B の順に表示される"
+  - id: AC-0006-04-ROLLOVER
+    requirement: REQ-0006-01-SHOW
+    given: "接続できない状態で、1 月 6 日の一覧に未完了の作業がある"
+    when: "1 月 7 日になる"
+    then: "1 月 7 日の一覧に、その作業が残っている作業として表示される"
+  - id: AC-0006-05-ADDED
+    requirement: REQ-0006-02-ADD
+    given: "行う日を選ばずに、題名「見積もり」を入力した"
+    when: "今日の画面で追加する"
+    then: "サーバーの応答を待たずに今日の一覧に表示され、サーバーに変更の番号 1 で 1 回反映される"
+  - id: AC-0006-06-TRIM
+    requirement: REQ-0006-02-ADD
+    given: "題名「  見積もり　」を入力した"
+    when: "追加する"
+    then: "題名は「見積もり」になる"
+  - id: AC-0006-07-BLANK
+    requirement: REQ-0006-02-ADD
+    given: "全角の空白だけの題名を入力した"
+    when: "追加する"
+    then: "追加されず、題名が必要なことが示される"
+  - id: AC-0006-08-LIMIT
+    requirement: REQ-0006-02-ADD
+    given: "200 字の題名と 201 字の題名がある"
+    when: "それぞれ追加する"
+    then: "200 字は追加され、201 字は追加されず、200 字までであることが示される"
+  - id: AC-0006-09-NOTE-LIMIT
+    requirement: REQ-0006-02-ADD
+    given: "4,001 字の補足がある"
+    when: "追加する"
+    then: "追加されず、4,000 字までであることが示される"
+  - id: AC-0006-10-EMOJI
+    requirement: REQ-0006-02-ADD
+    given: "絵文字 1 つ（コードポイント 1 つ）を含む 200 字の題名がある"
+    when: "追加する"
+    then: "追加される"
+  - id: AC-0006-11-ORDER
+    requirement: REQ-0006-03-EDIT
+    given: "接続できない間に、同じ作業の題名を A、B の順に変えた"
+    when: "接続できるようになる"
+    then: "サーバーに A、B の順で 1 回ずつ反映され、最後の題名は B である"
+  - id: AC-0006-12-LOST-REPLY
+    requirement: REQ-0006-03-EDIT
+    given: "変更をサーバーが反映したが、応答を受け取れなかった"
+    when: "同じ変更を送り直す"
+    then: "サーバーに反映されるのは 1 回だけである"
+  - id: AC-0006-13-MOVE
+    requirement: REQ-0006-03-EDIT
+    given: "今日の作業がある"
+    when: "行う日を明日に変える"
+    then: "今日の一覧から消え、明日の一覧に表示される"
+  - id: AC-0006-14-KEEP-ORDER
+    requirement: REQ-0006-03-EDIT
+    given: "同じ日に作業 A と B がこの順に並んでいる"
+    when: "A の題名を変え、サーバーに反映される"
+    then: "並び順は A、B のままである"
+  - id: AC-0006-15-DONE-KEPT
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 5 日から残っている作業がある"
+    when: "1 月 6 日に完了にし、サーバーに反映された後に一覧を取り直す"
+    then: "1 月 6 日の一覧に、完了として表示される"
+  - id: AC-0006-16-DISMISS-HIDDEN
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 5 日から残っている作業がある"
+    when: "1 月 6 日に不要にし、サーバーに反映された後に一覧を取り直す"
+    then: "一覧に表示されず、不要にした作業も表示に切り替えると、1 月 6 日の一覧に表示される"
+  - id: AC-0006-17-FUTURE
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 7 日に行う作業がある"
+    when: "1 月 6 日に、1 月 7 日の一覧で完了にする"
+    then: "行う日は変わらず、1 月 7 日の一覧に完了として残る"
+  - id: AC-0006-18-CARRIED-TOMORROW
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 5 日から残っている作業がある"
+    when: "1 月 6 日に、1 月 7 日の一覧で完了にする"
+    then: "行う日は 1 月 6 日になり、1 月 7 日の一覧から消え、今日の一覧に移ったことが示される"
+  - id: AC-0006-19-PAST-DONE
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 5 日に完了にした、行う日が 1 月 5 日の作業がある"
+    when: "1 月 6 日に、1 月 5 日の一覧で不要にする"
+    then: "行う日は変わらない"
+  - id: AC-0006-20-UNDO
+    requirement: REQ-0006-04-CLOSE
+    given: "1 月 5 日から残っている作業を、1 月 6 日に完了にした"
+    when: "元に戻すを選ぶ"
+    then: "未完了に戻り、行う日も 1 月 5 日に戻る"
+  - id: AC-0006-21-UNDO-DISMISS
+    requirement: REQ-0006-04-CLOSE
+    given: "完了にした作業を不要にした"
+    when: "元に戻すを選ぶ"
+    then: "未完了に戻る"
+  - id: AC-0006-22-FROM-DONE
+    requirement: REQ-0006-05-REOPEN
+    given: "完了にした作業がある"
+    when: "未完了に戻す"
+    then: "未完了として表示され、サーバーにも未完了として反映される"
+  - id: AC-0006-23-FROM-DISMISSED
+    requirement: REQ-0006-05-REOPEN
+    given: "不要にした作業を表示している"
+    when: "未完了に戻す"
+    then: "切り替えを元に戻しても、未完了として一覧に表示される"
+  - id: AC-0006-24-APPLIED
+    requirement: REQ-0006-06-NO-FLICKER
+    given: "題名を A から B に変え、サーバーに反映された"
+    when: "一覧を取り直す前に、接続できなくなる"
+    then: "題名は B のまま表示される"
+  - id: AC-0006-25-STALE
+    requirement: REQ-0006-06-NO-FLICKER
+    given: "追加した作業が反映される前に、一覧の取得を始めていた"
+    when: "反映された後に、その古い一覧を受信する"
+    then: "追加した作業は一覧に残っている"
+  - id: AC-0006-26-SHOWN
+    requirement: REQ-0006-07-TASK-REJECTED
+    given: "題名を変えた"
+    when: "サーバーが 400 を返す"
+    then: "通知が出て、受け付けられなかった内容が示され、一覧の題名は変更の前のものになる"
+  - id: AC-0006-27-NEXT
+    requirement: REQ-0006-07-TASK-REJECTED
+    given: "受け付けられなかった変更があり、同じ作業の次の変更が待っている"
+    when: "送信を続ける"
+    then: "次の変更がサーバーに反映される"
+  - id: AC-0006-28-ACK
+    requirement: REQ-0006-07-TASK-REJECTED
+    given: "受け付けられなかった内容が示されている"
+    when: "利用者が確認したことを選ぶ"
+    then: "その内容が画面から消える"
+  - id: AC-0006-29-KILL
+    requirement: REQ-0006-08-SAVE
+    given: "接続できない状態で、作業を完了にした"
+    when: "アプリを強制終了して起動し、接続できるようになる"
+    then: "完了として表示され、サーバーに 1 回反映される"
+  - id: AC-0006-30-AUTO
+    requirement: REQ-0006-09-REFRESH
+    given: "画面を開いている"
+    when: "5 分が過ぎ、サーバーで候補が 1 件増えている"
+    then: "増えた候補が一覧に表示される"
+  - id: AC-0006-31-CACHED
+    requirement: REQ-0006-09-REFRESH
+    given: "今日の一覧を 10:00 に受け取った"
+    when: "アプリを再起動し、接続できない状態で今日を表示する"
+    then: "10:00 に受け取った一覧であることと、その内容が表示され、変更もできる"
+  - id: AC-0006-32-NEVER
+    requirement: REQ-0006-09-REFRESH
+    given: "明日の一覧を受け取ったことが無い"
+    when: "接続できない状態で明日を選ぶ"
+    then: "受け取り済みの一覧にある、明日より前の未完了の作業と、行う日が明日の作業が表示され、最新ではないことが示される"

@@ -1,0 +1,121 @@
+format: sdh/feature@1
+id: FEAT-0005-DAY
+title: 今日やったことの表示
+purpose: "今日 1 日に何をやったかを思い出せない利用者が、日報や振り返りのために確認できるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0005-01-ONE-SCREEN
+    ears: "利用者がタスクトレイのアイコンを押したとき、システムは、今日やったことと、やるべき作業を 1 画面に並べて表示し、検索・再生・設定をその画面から開けるようにしなければならない"
+    rationale: "人から聞いた：アイコンを押すと、今日やったこととやるべき作業が 1 画面に並ぶ。検索・再生・設定はそこから開く。色は Windows のライトとダークの設定に合わせる"
+    touches:
+      context: retrospect
+      elements: [DayReport, TaskBoard]
+      contracts: [Windows のタスクトレイ]
+  - id: REQ-0005-02-LIST
+    ears: "利用者が日付を選んだとき、システムは、その PC の行った作業を、始まりの早い順に、時刻・題名・説明と一緒に表示しなければならない"
+    rationale: "ストーリー STORY-0001-DAYLOG から：今日 1 日に何をやったかを確認する。人から聞いた：アプリに出すのはその PC の分だけ"
+    touches:
+      context: retrospect
+      elements: [DayReport, DaySummary, Activity, INV-0407-READ-ONLY]
+      flows: [FLOW-0003-RESULT]
+      contracts: [kenbun-server]
+  - id: REQ-0005-03-PROGRESS
+    ears: "解析が済んでいないとき、システムは、どこまで解析が済んだかを表示し、サーバーが受け取った記録が無い日は、行った作業が無いとは表示せずにそのことを示さなければならない"
+    rationale: "AI が決めた：作業が無かったのか、まだ解析していないのかを取り違えないようにする"
+    touches:
+      context: retrospect
+      elements: [DayReport, DaySummary, INV-0406-PROGRESS]
+      flows: [FLOW-0003-RESULT]
+      contracts: [kenbun-server]
+  - id: REQ-0005-04-OFFLINE-DAY
+    ears: "サーバーに接続できないとき、システムは、直近に受け取った内容を、受け取った日時と一緒に表示しなければならない"
+    rationale: "AI が決めた：オフラインでも、確認済みの内容を見られるようにする"
+    touches:
+      context: retrospect
+      elements: [DayReport, INV-0316-LAST-RESULT, POL-0402-OFFLINE]
+      flows: [FLOW-0003-RESULT]
+      contracts: [kenbun-server]
+  - id: REQ-0005-05-REFRESH
+    ears: "画面を開いている間、システムは、5 分ごとと、利用者が更新を選んだときに、内容を受け取り直さなければならない"
+    rationale: "AI が決めた：解析は後から進み、一度返した日の結果も変わるため"
+    touches:
+      context: retrospect
+      elements: [DayReport]
+      flows: [FLOW-0003-RESULT]
+      contracts: [kenbun-server]
+acceptance:
+  - id: AC-0005-01-OPEN
+    requirement: REQ-0005-01-ONE-SCREEN
+    given: "今日の行った作業が 2 件、やるべき作業が 3 件ある"
+    when: "アイコンを押す"
+    then: "1 つの画面に、行った作業 2 件とやるべき作業 3 件が表示され、検索・再生・設定を開く操作がある"
+  - id: AC-0005-02-AGAIN
+    requirement: REQ-0005-01-ONE-SCREEN
+    given: "画面を開いてある"
+    when: "アイコンを押す"
+    then: "画面は 1 つのままで、手前に表示される"
+  - id: AC-0005-03-DATES
+    requirement: REQ-0005-01-ONE-SCREEN
+    given: "今日の画面を開いている"
+    when: "やるべき作業の日付だけを明日に変える"
+    then: "行った作業は今日のまま、やるべき作業は明日の一覧になる"
+  - id: AC-0005-04-THEME
+    requirement: REQ-0005-01-ONE-SCREEN
+    given: "Windows の設定がライトである"
+    when: "設定をダークに変える"
+    then: "画面の配色がダークに変わる"
+  - id: AC-0005-05-TODAY
+    requirement: REQ-0005-02-LIST
+    given: "サーバーに今日の行った作業が 3 件ある"
+    when: "画面を開く"
+    then: "今日の 3 件が、サーバーが返した件数・順序・日時・題名・説明のとおりに表示される"
+  - id: AC-0005-06-PAST
+    requirement: REQ-0005-02-LIST
+    given: "前の日の行った作業が 2 件ある"
+    when: "前の日を選ぶ"
+    then: "前の日の 2 件が表示される"
+  - id: AC-0005-07-MIDNIGHT
+    requirement: REQ-0005-02-LIST
+    given: "23:30 から翌日の 00:30 までの行った作業を、サーバーが 2 件に分けて返す"
+    when: "それぞれの日を選ぶ"
+    then: "前の日に 23:30 から 24:00 まで、次の日に 0:00 から 0:30 までと表示される"
+  - id: AC-0005-08-TIMEZONE
+    requirement: REQ-0005-02-LIST
+    given: "PC のタイムゾーンが UTC である"
+    when: "日本時間の 1 月 6 日 00:30 に画面を開く"
+    then: "1 月 6 日が今日として表示され、時刻は日本時間で表示される"
+  - id: AC-0005-09-PARTIAL
+    requirement: REQ-0005-03-PROGRESS
+    given: "解析が 14:20 まで済んでいる"
+    when: "今日を表示する"
+    then: "14:20 までの記録を解析したことが示される"
+  - id: AC-0005-10-NONE-YET
+    requirement: REQ-0005-03-PROGRESS
+    given: "記録を受け取っていて、まだ何も解析していない"
+    when: "今日を表示する"
+    then: "解析の途中であることが示される"
+  - id: AC-0005-11-NO-RECORD
+    requirement: REQ-0005-03-PROGRESS
+    given: "サーバーが記録を受け取っていない日がある"
+    when: "その日を表示する"
+    then: "サーバーが受け取った記録がまだ無いと示される"
+  - id: AC-0005-12-EMPTY
+    requirement: REQ-0005-03-PROGRESS
+    given: "解析がすべて済み、行った作業が 0 件の日がある"
+    when: "その日を表示する"
+    then: "行った作業は無かったと示される"
+  - id: AC-0005-13-CACHED
+    requirement: REQ-0005-04-OFFLINE-DAY
+    given: "今日の内容を 10:00 に受け取った"
+    when: "アプリを再起動し、接続できない状態で今日を表示する"
+    then: "10:00 に受け取った内容であることと、その内容が表示される"
+  - id: AC-0005-14-NEVER
+    requirement: REQ-0005-04-OFFLINE-DAY
+    given: "一度も受け取っていない日がある"
+    when: "接続できない状態でその日を表示する"
+    then: "接続できないため表示できないことが示される"
+  - id: AC-0005-15-AUTO
+    requirement: REQ-0005-05-REFRESH
+    given: "画面を開いている"
+    when: "5 分が過ぎ、サーバーの行った作業が 1 件増えている"
+    then: "増えた 1 件が表示される"

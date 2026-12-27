@@ -1,0 +1,110 @@
+format: sdh/feature@1
+id: FEAT-0010-INSTALL
+title: インストールとアンインストール
+purpose: "管理者権限の無い利用者でも入れられ、やめるときに、記録を黙って失うことも残し続けることも無いようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0010-01-NO-ADMIN
+    ears: "システムは、インストール・更新・アンインストールで管理者権限を求めてはならない"
+    rationale: "人から聞いた：管理者権限なしで入れる"
+    touches:
+      context: upkeep
+      elements: [Installation, INV-0505-NO-ADMIN]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0010-02-AUTOSTART
+    ears: "インストールしたとき、システムは、サインインしたら自動で起動するように登録し、アンインストールしたら登録を削除しなければならない"
+    rationale: "人から聞いた：サインイン中は自動で常に記録する"
+    touches:
+      context: upkeep
+      elements: [Installation, INV-0506-AUTOSTART]
+      contracts: [Windows の自動起動]
+  - id: REQ-0010-03-UNINSTALL
+    ears: "利用者がアンインストールするとき、システムは、記録と資料の収集を停止して送れるものを最長 2 分まで送り、送信済みの録画と録音・鍵・資料のコピーと資料を集めた履歴・保存した結果・設定を削除しなければならない"
+    rationale: "人から聞いた：送信済みの録画・録音と鍵は自動で削除する"
+    touches:
+      context: upkeep
+      elements: [Installation, INV-0507-KEEP-DATA, POL-0308-UNINSTALL, POL-0206-CLEAR-HISTORY, RecordingShipment, DocumentShipment, MissingReport, TaskChangeQueue, ReceivedResults, ServerConnection]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [Windows のファイルシステム, kenbun-server]
+  - id: REQ-0010-04-ASK
+    ears: "アンインストールするときに、送れていない録画・録音か、反映していないやるべき作業の変更が残っていれば、システムは、件数を示し、残すか削除するかを利用者が選ぶまで何も削除してはならない"
+    rationale: "人から聞いた：送れていないものがあるときだけ、残すか削除するかを確認する。やるべき作業の変更も同じ画面で確認する"
+    touches:
+      context: upkeep
+      elements: [Installation, INV-0507-KEEP-DATA, INV-0302-KEEP-UNSENT]
+      flows: [FLOW-0001-RECORDING, FLOW-0005-TASK]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0010-05-REINSTALL
+    ears: "残した記録がある PC に再びインストールして鍵を登録したとき、システムは、残した録画・録音と変更を続きから送り、設定し直したフォルダーの資料を集め直さなければならない"
+    rationale: "人から聞いた：送れていないものは、残すことを選べる。AI が決めた：残したものが送られないままになることと、削除したコピーの資料が抜けることを防ぐ"
+    touches:
+      context: upkeep
+      elements: [Installation, INV-0305-SAME-ID, INV-0320-SAME-DEVICE, INV-0507-KEEP-DATA]
+      flows: [FLOW-0001-RECORDING, FLOW-0002-DOCUMENT, FLOW-0005-TASK]
+      contracts: [kenbun-server, Windows のファイルシステム]
+acceptance:
+  - id: AC-0010-01-MANIFEST
+    requirement: REQ-0010-01-NO-ADMIN
+    given: "配布するアプリとインストーラーがある"
+    when: "実行に必要な権限の指定を調べる"
+    then: "どちらも利用者の権限（asInvoker）で、保存先は利用者のフォルダーの中である"
+  - id: AC-0010-02-ON
+    requirement: REQ-0010-02-AUTOSTART
+    given: "アプリをインストールした"
+    when: "自動起動の登録を調べる"
+    then: "アプリの実行ファイルが、利用者ごとの自動起動に 1 件登録されている"
+  - id: AC-0010-03-OFF
+    requirement: REQ-0010-02-AUTOSTART
+    given: "アプリをアンインストールした"
+    when: "自動起動の登録を調べる"
+    then: "登録が無い"
+  - id: AC-0010-04-ALL-SENT
+    requirement: REQ-0010-03-UNINSTALL
+    given: "記録していて、サーバーに接続できる"
+    when: "アンインストールする"
+    then: "記録していた分も送られ、確認は出ず、録画・録音・鍵・資料のコピーと資料を集めた履歴・保存した結果・設定がすべて削除される"
+  - id: AC-0010-05-NOT-RUNNING
+    requirement: REQ-0010-03-UNINSTALL
+    given: "異常終了で書きかけのファイルが残り、アプリは動いていない"
+    when: "接続できない状態でアンインストールする"
+    then: "書きかけのファイルの再生できるところまでが閉じられ、未送信の件数に入る"
+  - id: AC-0010-06-TIME
+    requirement: REQ-0010-03-UNINSTALL
+    given: "送信に 2 分より長くかかる"
+    when: "アンインストールする"
+    then: "2 分で送信をやめ、残った件数を示して確認する"
+  - id: AC-0010-07-COUNT
+    requirement: REQ-0010-04-ASK
+    given: "未送信の録画 1 件・送信できない録画 1 件・未送信の録音 1 件と、反映していない変更 1 件がある"
+    when: "アンインストールする"
+    then: "録画 2 件・録音 1 件・変更 1 件であることと、残したものは再びインストールして鍵を登録するまで送られないことが示される"
+  - id: AC-0010-08-KEEP
+    requirement: REQ-0010-04-ASK
+    given: "確認が出ている"
+    when: "残すを選ぶ"
+    then: "送れていない 3 件と変更 1 件は残り、送信済みの録画・録音と鍵は削除される"
+  - id: AC-0010-09-DELETE
+    requirement: REQ-0010-04-ASK
+    given: "確認が出ている"
+    when: "削除するを選ぶ"
+    then: "録画・録音・変更・鍵がすべて削除される"
+  - id: AC-0010-10-CANCEL
+    requirement: REQ-0010-04-ASK
+    given: "一時停止していない状態で始め、確認が出ている"
+    when: "アンインストールをやめる"
+    then: "何も削除されず、記録と資料の収集が再開する"
+  - id: AC-0010-11-CONTINUE
+    requirement: REQ-0010-05-REINSTALL
+    given: "PC-A の未送信の録画 2 件と変更 1 件を残してアンインストールした"
+    when: "再びインストールして PC-A の鍵を登録する"
+    then: "2 件が、残したときと同じ upload_id で送られ、変更が 1 回反映される"
+  - id: AC-0010-12-RECOLLECT
+    requirement: REQ-0010-05-REINSTALL
+    given: "送信前の資料があるときに、アンインストールした"
+    when: "再びインストールして、同じフォルダーを設定する"
+    then: "その資料がサーバーに送られる"
+  - id: AC-0010-13-OTHER-KEY
+    requirement: REQ-0010-05-REINSTALL
+    given: "PC-A の未送信の録画を残してアンインストールした"
+    when: "再びインストールして、PC-B の鍵を登録する"
+    then: "登録されず、PC-A の記録が残っていることと、PC-A の鍵を登録するか、アンインストールで削除を選ぶ必要があることが示される"

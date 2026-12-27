@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: STORY-0001-DAYLOG, blob: e809a244ccad285adc801ad7af64c5d98f765493 }
+  - { id: STORY-0001-DAYLOG, blob: c3c4a81648af5d3d47cfcf2eba2899f422f2c628 }
 ---
 # 検査範囲の詳細
 

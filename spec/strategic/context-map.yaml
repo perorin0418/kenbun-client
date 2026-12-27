@@ -28,11 +28,12 @@ contexts:
       provider: Kenbun のサーバー側のリポジトリ（公開契約の正本は、このリポジトリで管理する）
       version: "1.0.0"
       snapshot: spec/external/kenbun-server/openapi.yaml
-      digest: sha256:550d01df888fc1ac2f8088f1fafa643ae7e37ed1698d1c3c103d230b12cece36
+      digest: sha256:a23275dc21cb30b94727ba71e621e966b409ee62eceecfb0ad71baabb56f77c4
       uses:
         - name: getStatus の応答
           type: StatusResponse
           fields:
+            - { name: device_id, type: string }
             - { name: device_name, type: string }
             - { name: server_time, type: string }
         - name: startUpload の要求
@@ -174,7 +175,7 @@ relations:
     downstream: recording
     pattern: customer-supplier
     carries: [StorageLevel]
-    rationale: "人から聞いた：空き容量が 20 GB を下回ったら通知し、7 日たっていなくても送信済みの古い録画から削除する。5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら自動で再開して通知する。本人が一時停止していたときは再開しない。AI が決めた：空き容量を調べて通知・削除するのは送信と保管、記録を停止・再開するのは記録が担当する。そのため、REL-0001-SEGMENT と逆向きの関係が要る"
+    rationale: "人から聞いた：空き容量が 20 GB を下回ったら通知し、7 日たっていなくても送信済みの古い録画から削除する。5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら自動で再開して通知する。本人が一時停止していたときは再開しない。AI が決めた：別の PC の鍵に切り替えるときも、送信と保管が記録に停止と再開を依頼する。空き容量を調べて通知・削除するのは送信と保管、記録を停止・再開するのは記録が担当する。そのため、REL-0001-SEGMENT と逆向きの関係が要る"
   - id: REL-0008-HANDOVER
     upstream: recording
     downstream: upkeep
@@ -213,7 +214,7 @@ public_contracts:
         change_risk: 並び順を変えると、関連の弱いものが先に出る。パスの形を変えると、表示した場所に資料が見つからない
       - name: 接続の確認と認証（getStatus）
         description: PC ごとの鍵が有効かを確認する
-        data: Authorization ヘッダーに入れる PC ごとの鍵、PC の名前、サーバーの日時
+        data: Authorization ヘッダーに入れる PC ごとの鍵、PC の ID と名前、サーバーの日時
         change_risk: 認証の方法を変えると、登録済みのすべての PC が送信できなくなり、未送信の記録が PC に増え続ける
   - name: インストーラー
     kind: GitHub のリリースに置くファイル

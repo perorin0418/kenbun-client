@@ -1,0 +1,255 @@
+format: sdh/feature@1
+id: FEAT-0003-COLLECT
+title: 資料の収集と送信
+purpose: "フォルダーに散らばった資料から必要な内容を見つけられない利用者のために、資料を集めて検索できるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0003-01-FOLDER
+    ears: "利用者が集めるフォルダーを設定したとき、システムは、サブフォルダーも含め、対象の拡張子のファイルを、前からあるものもすべて集めなければならない"
+    rationale: "人から聞いた：全部集める。サブフォルダーも含める。種類は設定で変えられ、初期値は .txt・.md・.csv・.xlsx・.xlsm・.docx・.pptx"
+    touches:
+      context: gathering
+      elements: [CollectionSettings, SourceFile, CollectedFile, INV-0209-SETTINGS-OWN-LIST, INV-0201-DEFAULT-EXT, INV-0202-NO-OVERLAP, POL-0201-INITIAL, POL-0203-SKIP-TEMP]
+      flows: [FLOW-0002-DOCUMENT]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0003-02-CHANGE
+    ears: "設定したフォルダーのファイルが追加・変更されたとき、システムは、内容・更新日時・大きさが一致するコピーを作って送らなければならない"
+    rationale: "ストーリー STORY-0001-DAYLOG から：設定したフォルダーの資料を集めて送る"
+    touches:
+      context: gathering
+      elements: [SourceFile, CollectedFile, INV-0205-SNAPSHOT, INV-0208-COMPLETE, INV-0206-ELIGIBLE, POL-0204-RESCAN]
+      flows: [FLOW-0002-DOCUMENT]
+      contracts: [Windows のファイルシステム, kenbun-server]
+  - id: REQ-0003-03-LATEST
+    ears: "同じファイルが、送信を待つ間に何度も変わったとき、システムは最新の内容だけを送らなければならない"
+    rationale: "AI が決めた：検索に使うのは最新の内容だけで、古い内容を送ると送信が遅れるため"
+    touches:
+      context: delivery
+      elements: [DocumentShipment, CollectedFile, INV-0307-REPLACE-OLD, INV-0319-DOCUMENT-ONCE]
+      flows: [FLOW-0002-DOCUMENT]
+      contracts: [kenbun-server]
+  - id: REQ-0003-04-MISSING
+    ears: "送信済みの資料が元のパスから無くなったとき、システムは、無くなったことを確認した日時と一緒にサーバーに伝えなければならない。フォルダーを開けないときは伝えてはならない"
+    rationale: "人から聞いた：消した・移動した資料は検索に残し、元の場所に無いと表示する"
+    touches:
+      context: gathering
+      elements: [SourceFile, WatchedFolder, MissingFile, MissingReport, INV-0308-REPORT-ALL, INV-0203-REACHABLE, INV-0204-REMOVE-QUIET, INV-0210-MISSING-IF-SENT]
+      flows: [FLOW-0008-MISSING]
+      contracts: [Windows のファイルシステム, kenbun-server]
+  - id: REQ-0003-05-FOLDER-GONE
+    ears: "設定したフォルダーそのものが見つからないとき、システムは、通知して設定の画面に示し、利用者が削除・移動したと答えるまで、中の資料を元の場所に無いと伝えてはならない"
+    rationale: "人から聞いた：設定を直すまで待つ。フォルダーが見つからないと通知して設定の画面に出し、中の資料には、まだ元の場所に無いと付けない"
+    touches:
+      context: gathering
+      elements: [WatchedFolder, MissingFile, INV-0203-REACHABLE, INV-0204-REMOVE-QUIET]
+      flows: [FLOW-0008-MISSING]
+      contracts: [Windows のファイルシステム, Windows のデスクトップ通知, kenbun-server]
+  - id: REQ-0003-06-ORDER-TIME
+    ears: "PC の時計が戻ったとき、システムは、同じパスの確認した日時を、すでに伝えた日時に 1 ミリ秒を加えた日時にしなければならない"
+    rationale: "AI が決めた：サーバーは確認した日時の新しいほうに従うので、逆転すると古い内容が検索に使われるため"
+    touches:
+      context: gathering
+      elements: [SourceFile, INV-0207-OBSERVED-ORDER]
+      flows: [FLOW-0002-DOCUMENT, FLOW-0008-MISSING]
+      contracts: [kenbun-server]
+  - id: REQ-0003-07-CLOUD
+    ears: "クラウドにだけあるファイルが設定したフォルダーにあるとき、システムは、ほかのファイルと同じように開いて集めなければならない"
+    rationale: "人から聞いた：OneDrive の制御に任せる"
+    touches:
+      context: gathering
+      elements: [SourceFile, POL-0202-CLOUD, POL-0205-WAIT-SPACE]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0003-08-YIELD
+    ears: "録画か録音がすぐに送れる状態にあるとき、システムは資料を送り始めてはならない。送信中の資料があっても、録画と録音を並行して送らなければならない"
+    rationale: "人から聞いた：量が多ければ、録画と録音の送信を優先して少しずつ送る"
+    touches:
+      context: delivery
+      elements: [DocumentShipment, RecordingShipment, POL-0303-PRIORITY]
+      flows: [FLOW-0001-RECORDING, FLOW-0002-DOCUMENT]
+      contracts: [kenbun-server]
+  - id: REQ-0003-09-COPY-SPACE
+    ears: "資料のコピーで空き容量が 20 GB を下回るとき、システムは、送信を待つ資料が無いときに 1 件だけ受け取り、5 GB を下回るときは受け取ってはならない"
+    rationale: "AI が決めた：大量の資料のコピーのせいで、録画が早く削除されたり、記録が停止したりするのを防ぐ"
+    touches:
+      context: delivery
+      elements: [DocumentShipment, StorageMonitor, POL-0305-COPY-SPACE]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0003-10-DOC-REJECTED
+    ears: "サーバーが資料か、元の場所に無いという通知を受け付けなかったとき、システムは、やり直さずに、絶対パスと理由を利用者に通知しなければならない"
+    rationale: "AI が決めた：元のファイルは PC にあるので、コピーを残さず、利用者が気づけるようにする"
+    touches:
+      context: delivery
+      elements: [DocumentShipment, MissingReport, INV-0306-COPY-REMOVED, INV-0308-REPORT-ALL]
+      flows: [FLOW-0002-DOCUMENT, FLOW-0008-MISSING]
+      contracts: [kenbun-server, Windows のデスクトップ通知]
+acceptance:
+  - id: AC-0003-01-EXISTING
+    requirement: REQ-0003-01-FOLDER
+    given: "フォルダーに a.txt、サブフォルダーに b.XLSX と c.png がある"
+    when: "フォルダーを設定する"
+    then: "a.txt と b.XLSX が集まり、c.png は集まらない"
+  - id: AC-0003-02-OVERLAP
+    requirement: REQ-0003-01-FOLDER
+    given: "親のフォルダーを設定してある"
+    when: "その中のサブフォルダーも設定する"
+    then: "サブフォルダーのファイルは 1 回だけ集まる"
+  - id: AC-0003-03-EXT
+    requirement: REQ-0003-01-FOLDER
+    given: ".pdf を対象に加えた"
+    when: "フォルダーに d.pdf がある"
+    then: "d.pdf が集まる"
+  - id: AC-0003-04-TEMP
+    requirement: REQ-0003-01-FOLDER
+    given: "フォルダーに ~$report.docx がある"
+    when: "フォルダーを調べる"
+    then: "そのファイルは集まらない"
+  - id: AC-0003-05-UPDATE
+    requirement: REQ-0003-02-CHANGE
+    given: "送信済みの a.txt がある"
+    when: "a.txt の内容を変える"
+    then: "変えた後の内容が送られ、内容・絶対パス・更新日時が元のファイルと一致する"
+  - id: AC-0003-06-BUSY
+    requirement: REQ-0003-02-CHANGE
+    given: "a.xlsx のコピーの途中で、内容が変わる"
+    when: "コピーが終わる"
+    then: "途中のコピーは送られず、変わった後の内容が送られる"
+  - id: AC-0003-07-HANDOVER
+    requirement: REQ-0003-02-CHANGE
+    given: "資料と、元の場所に無いという確認を渡す途中で、アプリが異常終了した"
+    when: "アプリを起動する"
+    then: "どちらも、サーバーに 1 回だけ伝わる"
+  - id: AC-0003-08-STOPPED
+    requirement: REQ-0003-02-CHANGE
+    given: "アプリを終了している間に、a.txt が変わった"
+    when: "アプリを起動する"
+    then: "変わった後の a.txt が送られる"
+  - id: AC-0003-09-EMPTY
+    requirement: REQ-0003-02-CHANGE
+    given: "0 バイトの e.txt がある"
+    when: "フォルダーを調べる"
+    then: "e.txt は送られない"
+  - id: AC-0003-10-LARGE
+    requirement: REQ-0003-02-CHANGE
+    given: "5,000,000,001 バイトの f.csv がある"
+    when: "フォルダーを 2 回調べる"
+    then: "f.csv は送られず、通知は 1 回だけ出る"
+  - id: AC-0003-11-REPLACE
+    requirement: REQ-0003-03-LATEST
+    given: "接続できない間に、a.txt が 3 回変わった"
+    when: "接続できるようになる"
+    then: "サーバーが受け取るのは、最後の内容の 1 件だけである"
+  - id: AC-0003-12-NEW-ID
+    requirement: REQ-0003-03-LATEST
+    given: "a.txt の送信が途中で切れ、その後に a.txt が変わった"
+    when: "送信をやり直す"
+    then: "新しい upload_id で、変わった後の内容が送られる"
+  - id: AC-0003-13-DELETE
+    requirement: REQ-0003-04-MISSING
+    given: "送信済みの a.txt がある"
+    when: "a.txt を削除する"
+    then: "同じ絶対パスで、元の場所に無いことが 1 回伝わる"
+  - id: AC-0003-14-CHANGED-DELETE
+    requirement: REQ-0003-04-MISSING
+    given: "送信済みの a.txt が変わり、送り直す準備ができていない"
+    when: "a.txt を削除する"
+    then: "元の場所に無いことが伝わる"
+  - id: AC-0003-15-DISCONNECT
+    requirement: REQ-0003-04-MISSING
+    given: "ネットワークのフォルダーに送信済みの資料がある"
+    when: "フォルダーに接続できなくなる"
+    then: "元の場所に無いことは伝わらず、開けないフォルダーとして設定の画面に示される"
+  - id: AC-0003-16-REMOVED
+    requirement: REQ-0003-04-MISSING
+    given: "送信済みの資料があるフォルダーを設定してある"
+    when: "フォルダーを設定から除く"
+    then: "元の場所に無いことは伝わらない"
+  - id: AC-0003-17-RETURN
+    requirement: REQ-0003-04-MISSING
+    given: "元の場所に無いと伝えた a.txt がある"
+    when: "同じパスに a.txt が戻る"
+    then: "新しい upload_id で a.txt が送られる"
+  - id: AC-0003-18-OFFLINE
+    requirement: REQ-0003-04-MISSING
+    given: "接続できない間に、送信済みの a.txt を削除した"
+    when: "接続できるようになる"
+    then: "a.txt が元の場所に無いことが、削除を確認した日時で伝わる"
+  - id: AC-0003-19-READD
+    requirement: REQ-0003-04-MISSING
+    given: "設定から除いている間に、送信済みの a.txt を削除した"
+    when: "フォルダーを再び設定する"
+    then: "a.txt が元の場所に無いことが伝わる"
+  - id: AC-0003-20-WAIT
+    requirement: REQ-0003-05-FOLDER-GONE
+    given: "送信済みの資料が 3 件あるフォルダーを設定してある"
+    when: "フォルダーの名前を変える"
+    then: "フォルダーが見つからないという通知が 1 回出て、設定の画面に示され、元の場所に無いことは伝わらない"
+  - id: AC-0003-21-CONFIRM
+    requirement: REQ-0003-05-FOLDER-GONE
+    given: "見つからないフォルダーが、設定の画面に示されている"
+    when: "利用者が、削除・移動したと答える"
+    then: "中の 3 件が元の場所に無いことがそれぞれ 1 回伝わり、フォルダーが設定から除かれる"
+  - id: AC-0003-22-MOVED
+    requirement: REQ-0003-05-FOLDER-GONE
+    given: "送信済みの資料が 3 件あるフォルダーを移動し、見つからないことが設定の画面に示されている"
+    when: "利用者が、移動した先のフォルダーを選び直す"
+    then: "古いパスの 3 件が元の場所に無いことが伝わり、新しいパスの 3 件が、新しい upload_id で送られる"
+  - id: AC-0003-23-BACK
+    requirement: REQ-0003-05-FOLDER-GONE
+    given: "見つからないフォルダーが、設定の画面に示されている"
+    when: "フォルダーの名前を元に戻す"
+    then: "表示が消え、変わっていない資料は送り直されない"
+  - id: AC-0003-24-BACK
+    requirement: REQ-0003-06-ORDER-TIME
+    given: "a.txt を 10:00:00.000 に確認したと伝えた"
+    when: "時計が 09:00 に戻り、a.txt が変わる"
+    then: "確認した日時は 10:00:00.001 として送られる"
+  - id: AC-0003-25-OPEN
+    requirement: REQ-0003-07-CLOUD
+    given: "クラウドにだけある 1 MB の g.docx があり、空き容量は 100 GB ある"
+    when: "フォルダーを調べる"
+    then: "g.docx が開かれ、内容が送られる"
+  - id: AC-0003-26-FAIL
+    requirement: REQ-0003-07-CLOUD
+    given: "クラウドにだけある g.docx を、オフラインで開けない"
+    when: "フォルダーを調べる"
+    then: "ほかのファイルは集まり、g.docx は次に調べるときにやり直す"
+  - id: AC-0003-27-SPACE
+    requirement: REQ-0003-07-CLOUD
+    given: "クラウドにだけある 1 GB の h.pptx があり、空き容量は 6.5 GB である"
+    when: "フォルダーを調べる"
+    then: "ダウンロードとコピーを合わせた 2 GB で判断し、h.pptx は開かれず、空き容量を待っている資料として示される"
+  - id: AC-0003-28-FIRST
+    requirement: REQ-0003-08-YIELD
+    given: "送信待ちの録画 2 件と資料 100 件がある"
+    when: "送信を始める"
+    then: "録画 2 件が先に送り始められ、資料は録画の送信待ちが無くなってから 1 件ずつ送られる"
+  - id: AC-0003-29-PARALLEL
+    requirement: REQ-0003-08-YIELD
+    given: "大きな資料を送信している"
+    when: "録画の区切りを受け取る"
+    then: "資料の完了を待たずに、録画の送信が始まる"
+  - id: AC-0003-30-TASKS
+    requirement: REQ-0003-08-YIELD
+    given: "大きな録画を送信している"
+    when: "やるべき作業を 1 件変更する"
+    then: "録画の完了を待たずに、変更がサーバーに反映される"
+  - id: AC-0003-31-ONE
+    requirement: REQ-0003-09-COPY-SPACE
+    given: "空き容量が 20 GB で、1 GB の資料が 3 件ある"
+    when: "収集が渡そうとする"
+    then: "1 件だけを受け取り、残りは送信が終わるごとに 1 件ずつ受け取る"
+  - id: AC-0003-32-REFUSE
+    requirement: REQ-0003-09-COPY-SPACE
+    given: "空き容量が 5.5 GB で、1 GB の資料がある"
+    when: "収集が渡そうとする"
+    then: "受け取らず、空き容量を待っている資料が 1 件あることが画面に示される"
+  - id: AC-0003-33-DOC
+    requirement: REQ-0003-10-DOC-REJECTED
+    given: "資料を送信している"
+    when: "サーバーが 413 を返す"
+    then: "コピーが削除され、絶対パスと理由が通知される"
+  - id: AC-0003-34-REPORT
+    requirement: REQ-0003-10-DOC-REJECTED
+    given: "元の場所に無いことを伝えている"
+    when: "サーバーが 400 を返す"
+    then: "やり直さず、絶対パスと理由が通知される"

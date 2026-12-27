@@ -1,0 +1,154 @@
+format: sdh/feature@1
+id: FEAT-0004-CONNECT
+title: サーバーとの接続
+purpose: "本人の PC だけが、本人のサーバーに安全に記録を送り、結果を受け取れるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0004-01-REGISTER
+    ears: "利用者がサーバーのホスト名と鍵を登録したとき、システムは、サーバーに問い合わせて有効かを確認し、有効なら PC の名前を示して保存しなければならない"
+    rationale: "人から聞いた：PC ごとに発行した鍵をアプリに 1 回登録する"
+    touches:
+      context: delivery
+      elements: [ServerConnection]
+      contracts: [kenbun-server]
+  - id: REQ-0004-02-SWITCH
+    ears: "利用者が、別の PC の鍵を登録しようとしたとき、システムは、同意を得て、記録を続けながら残っているものを送り、送り終えたら記録と資料の収集を停止して最後の分を送り、保存した結果と資料を集めた履歴を削除して切り替えなければならない。停止して 2 分で送り終えられなければ、切り替えずに記録と収集を再開しなければならない。送信できない記録が残っているか、登録済みの鍵が無効で残りを送れないときは、記録と収集を停止せずに、切り替えを断らなければならない"
+    rationale: "AI が決めた：公開契約では、ほかの PC の upload_id と task_id は存在しないものとして扱われ、途中の送信や変更を続けられないため"
+    touches:
+      context: delivery
+      elements: [ServerConnection, ReceivedResults, Recorder, INV-0320-SAME-DEVICE, POL-0206-CLEAR-HISTORY]
+      contracts: [kenbun-server]
+  - id: REQ-0004-03-SECRET
+    ears: "システムは、鍵を Windows の機能で暗号化して保存し、画面・ログ・通知に出してはならず、アップロード用の URL に送ってはならない"
+    rationale: "人から聞いた：Windows の機能で暗号化して保存する"
+    touches:
+      context: delivery
+      elements: [ServerConnection, INV-0312-KEY-SECRET]
+      contracts: [Windows のデータ保護（DPAPI）, kenbun-server]
+  - id: REQ-0004-04-HTTPS
+    ears: "システムは、HTTPS で証明書を検証できた相手にだけ接続しなければならない"
+    rationale: "AI が決めた：画面と音声には対外秘の情報が入るため"
+    touches:
+      context: delivery
+      elements: [ServerConnection, INV-0313-HTTPS]
+      contracts: [kenbun-server]
+  - id: REQ-0004-05-UNAUTHORIZED
+    ears: "サーバーが鍵を無効と答えたとき、システムは、送信を停止して 1 回通知し、送るものを残し、新しい鍵が登録されたら続きから送らなければならない"
+    rationale: "AI が決めた：公開契約のルールに従い、記録を失わないため"
+    touches:
+      context: delivery
+      elements: [ServerConnection, INV-0314-KEEP-UNAUTHORIZED]
+      contracts: [kenbun-server, Windows のデスクトップ通知]
+  - id: REQ-0004-06-UNREGISTERED
+    ears: "鍵が登録されていない間、システムは、記録を続けながら、登録が必要なことと送信待ちの件数を画面に示し、起動したときに 1 回通知しなければならない"
+    rationale: "AI が決めた：送れていないことに気づかないまま、記録がたまるのを防ぐ"
+    touches:
+      context: delivery
+      elements: [ServerConnection]
+      contracts: [Windows のデスクトップ通知]
+acceptance:
+  - id: AC-0004-01-VALID
+    requirement: REQ-0004-01-REGISTER
+    given: "有効な鍵がある"
+    when: "ホスト名と鍵を登録する"
+    then: "サーバーに登録されている PC の名前が示され、送信が始まる"
+  - id: AC-0004-02-INVALID
+    requirement: REQ-0004-01-REGISTER
+    given: "無効な鍵がある"
+    when: "ホスト名と鍵を登録する"
+    then: "保存されず、鍵が無効であることが示される"
+  - id: AC-0004-03-FORM
+    requirement: REQ-0004-01-REGISTER
+    given: "31 字の鍵がある"
+    when: "登録する"
+    then: "サーバーに問い合わせず、鍵の形が違うことが示される"
+  - id: AC-0004-04-UNREACHABLE
+    requirement: REQ-0004-01-REGISTER
+    given: "サーバーに接続できない"
+    when: "ホスト名と鍵を登録する"
+    then: "保存されず、接続できないことが示され、入力した内容は残っている"
+  - id: AC-0004-05-SEND-FIRST
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵を登録してあり、未送信の録画が 2 件ある"
+    when: "PC-B の鍵を登録し、同意する"
+    then: "2 件が送られるまで記録は続き、その後に記録が停止し、停止するまでに記録した分も PC-A の記録として送られて、PC-B に切り替わり、記録と収集が再開する"
+  - id: AC-0004-06-TIMEOUT
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えに同意し、記録と収集が停止した"
+    when: "オフラインになり、2 分が過ぎる"
+    then: "切り替わらず、残りの件数が示され、記録と収集が再開する"
+  - id: AC-0004-07-CANCEL
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えに同意し、資料 1,000 件を送っている"
+    when: "利用者が切り替えをやめる"
+    then: "PC-A の鍵のまま、送信も記録も続く"
+  - id: AC-0004-08-REASON
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えで、記録が停止している"
+    when: "利用者がアイコンを確認する"
+    then: "停止の理由として、鍵の切り替えの準備が示される"
+  - id: AC-0004-09-BLOCK
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵を登録してあり、送信できない録画が 1 件ある"
+    when: "PC-B の鍵を登録し、同意する"
+    then: "切り替わらず、残っている 1 件を先に送るか削除する必要があることが示され、記録と収集は停止しない"
+  - id: AC-0004-10-OLD-KEY
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵が無効で、未送信の録画が 2 件ある"
+    when: "PC-B の鍵を登録する"
+    then: "切り替わらず、PC-A の鍵を再発行して登録するか、アンインストールで削除を選ぶ必要があることが示される"
+  - id: AC-0004-11-SWITCH
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵を登録してあり、送るものも送信できない記録も無い"
+    when: "PC-B の鍵を登録する"
+    then: "PC-A のときの一覧は表示されず、設定したフォルダーの資料が、すべて新しい upload_id で送られる"
+  - id: AC-0004-12-SAME-NAME
+    requirement: REQ-0004-02-SWITCH
+    given: "名前が PC-A と同じで、ID が違う PC の鍵がある。PC-A の鍵を登録してあり、送信できない録画が 1 件ある"
+    when: "その鍵を登録し、同意する"
+    then: "別の PC の鍵として扱われ、切り替わらない"
+  - id: AC-0004-13-REISSUE
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵を登録してあり、未送信の録画が 2 件ある"
+    when: "PC-A に再発行された鍵を登録する"
+    then: "登録され、2 件が続きから送られる"
+  - id: AC-0004-14-STORED
+    requirement: REQ-0004-03-SECRET
+    given: "鍵を登録した"
+    when: "アプリの保存先のすべてのファイルとログを調べる"
+    then: "鍵の文字列はどこにも含まれない"
+  - id: AC-0004-15-UPLOAD
+    requirement: REQ-0004-03-SECRET
+    given: "録画を送信する"
+    when: "アップロード用の URL への要求を調べる"
+    then: "Authorization のヘッダーが無い"
+  - id: AC-0004-16-MASK
+    requirement: REQ-0004-03-SECRET
+    given: "鍵を登録してある"
+    when: "設定の画面を開く"
+    then: "鍵の文字列は表示されず、登録済みであることと PC の名前が示される"
+  - id: AC-0004-17-BADCERT
+    requirement: REQ-0004-04-HTTPS
+    given: "証明書を検証できないサーバーがある"
+    when: "接続する"
+    then: "内容を送らずに接続をやめ、証明書を検証できないことが示される"
+  - id: AC-0004-18-PLAIN
+    requirement: REQ-0004-04-HTTPS
+    given: "アップロード用の URL が http で始まる"
+    when: "録画を送信する"
+    then: "その URL には送らない"
+  - id: AC-0004-19-STOP
+    requirement: REQ-0004-05-UNAUTHORIZED
+    given: "送信待ちの録画が 3 件ある"
+    when: "サーバーが 401 を返す"
+    then: "通知が 1 回出て送信が停止し、3 件とも残り、記録は続く"
+  - id: AC-0004-20-REPLACE
+    requirement: REQ-0004-05-UNAUTHORIZED
+    given: "鍵が無効で送信が停止している"
+    when: "有効な鍵を登録する"
+    then: "残っていた 3 件が送られる"
+  - id: AC-0004-21-PROMPT
+    requirement: REQ-0004-06-UNREGISTERED
+    given: "鍵を登録していない"
+    when: "アプリを起動する"
+    then: "登録を求める通知が 1 回出て、記録は始まり、画面に登録が必要なことと、送信待ちの件数が示される"

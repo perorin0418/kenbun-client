@@ -1,0 +1,284 @@
+format: sdh/feature@1
+id: FEAT-0001-RECORD
+title: 画面と音の記録
+purpose: "何をやったかを後から思い出せない利用者のために、作業中の画面と音を、操作しなくても残すため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0001-01-ALWAYS
+    ears: "サインインしている間、システムは、接続されているすべてのモニターの画面を 1 秒に 1 枚の動画として、PC から出る音とマイクの音をそれぞれ別の音声として、記録し続けなければならない"
+    rationale: "人から聞いた：サインイン中は自動で常に記録し、全部のモニターを録画する"
+    touches:
+      context: recording
+      elements: [Recorder, SegmentFile, RecordedSegment, INV-0105-ONE-SOURCE]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [Windows の画面と音声のキャプチャ, Windows のファイルシステム]
+  - id: REQ-0001-02-CUT
+    ears: "録画と録音の日時の基準（INV-0108-TRUE-TIME）で求めた分が 0・10・20・30・40・50 のどれかになったとき、システムは、記録しているすべてのファイルを同時に閉じ、続きを新しいファイルに記録しなければならない"
+    rationale: "人から聞いた：10 分ごとに区切って送る。AI が決めた：同時に区切ると再生のときに合わせやすく、日付の切り替わりとも一致する"
+    touches:
+      context: recording
+      elements: [SegmentFile, RecordedSegment, INV-0106-TEN-MINUTES, INV-0109-SAME-CUT, INV-0108-TRUE-TIME]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [Windows の画面と音声のキャプチャ]
+  - id: REQ-0001-03-PAUSE
+    ears: "利用者が一時停止を選んだとき、システムは記録を停止し、利用者が再開を選ぶまで、再起動や更新があっても記録を始めてはならない"
+    rationale: "人から聞いた：一時停止だけで記録を避ける。本人が再開するまで、更新や再起動の後も一時停止のままにする"
+    touches:
+      context: recording
+      elements: [Recorder, INV-0101-ALL-REASONS, INV-0102-PAUSE-KEPT, INV-0103-NO-CAPTURE]
+      contracts: [Windows のタスクトレイ, Windows のファイルシステム]
+  - id: REQ-0001-04-LOCK
+    ears: "画面がロックされるか、PC がスリープに入るとき、システムは記録を停止し、停止の理由がすべて無くなったら自動で再開しなければならない"
+    rationale: "人から聞いた：画面ロック中は停止する。AI が決めた：スリープの間は画面も音も取得できない"
+    touches:
+      context: recording
+      elements: [Recorder, INV-0101-ALL-REASONS, POL-0104-STARTUP, POL-0105-CLOSE-ON-STOP]
+      contracts: [Windows のセッションと電源の通知]
+  - id: REQ-0001-05-ICON
+    ears: "記録の状態が変わったとき、システムは、記録中・一部を記録できていない・停止中のどれかをタスクトレイのアイコンに 1 秒以内に示し、停止と失敗の理由を確認できるようにしなければならない"
+    rationale: "人から聞いた：記録中かどうかはアイコンで分かる"
+    touches:
+      context: recording
+      elements: [Recorder, INV-0104-VISIBLE]
+      contracts: [Windows のタスクトレイ]
+  - id: REQ-0001-06-DEVICES
+    ears: "モニターの構成か、使う録音機器が変わったとき、システムは、変わった機器の記録だけをそこで区切り、新しい構成で記録を続けなければならない"
+    rationale: "人から聞いた：全部のモニターを録画する。AI が決めた：機器が変わっても、同じモニターは同じ番号で見返せるようにする"
+    touches:
+      context: recording
+      elements: [Recorder, RecordedSegment, POL-0102-RECONFIGURE]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [Windows の画面と音声のキャプチャ]
+  - id: REQ-0001-07-RETRY
+    ears: "画面か音の取得に失敗したとき、システムは、ほかの記録を続けながら 10 秒ごとに再開を試み、3 回続けて失敗したら通知しなければならない"
+    rationale: "AI が決めた：1 つの失敗で記録全体を停止せず、記録できていないことに利用者が気づけるようにする"
+    touches:
+      context: recording
+      elements: [Recorder, SegmentFile, POL-0103-CAPTURE-FAILURE]
+      contracts: [Windows の画面と音声のキャプチャ, Windows のデスクトップ通知]
+  - id: REQ-0001-08-TIMELINE
+    ears: "記録している間に音か画像のデータが来ない時間があるとき、システムは、音は無音で、画像は直前の画像で埋め、記録の中の経過時間を実際の経過時間に合わせなければならない"
+    rationale: "AI が決めた：詰めて書くと、再生のときに画面と音がずれるため"
+    touches:
+      context: recording
+      elements: [SegmentFile, INV-0110-REAL-ELAPSED]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows の画面と音声のキャプチャ]
+  - id: REQ-0001-09-RECOVER
+    ears: "起動したとき、システムは、閉じられなかったファイルの再生できるところまでを閉じ、送信と保管に渡し終えていないファイルをすべて渡さなければならない"
+    rationale: "人から聞いた：送れていない記録は送れるまで残す。AI が決めた：電源断や異常終了でも、できるだけ記録を失わないようにする"
+    touches:
+      context: recording
+      elements: [SegmentFile, RecordedSegment, INV-0107-CLOSED-ONLY, POL-0101-RECOVER]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [Windows のファイルシステム]
+  - id: REQ-0001-10-CAPACITY
+    ears: "空き容量が 5 GB を下回ったとき、システムは記録を停止し、5 GB 以上に戻ったら、ほかの停止の理由が無ければ再開して通知しなければならない"
+    rationale: "人から聞いた：5 GB を下回ったら記録を停止し、5 GB 以上に戻ったら自動で再開して通知する。一時停止していたときは再開しない"
+    touches:
+      context: recording
+      elements: [Recorder, POL-0106-CAPACITY]
+      contracts: [Windows のデスクトップ通知]
+  - id: REQ-0001-11-QUIT
+    ears: "利用者がタスクトレイのメニューで終了を選んだとき、システムは、記録が停止することを確認し、同意したときだけ、書いているファイルを閉じて終了しなければならない"
+    rationale: "人から聞いた：終了を置く。記録が停止することを確認し、同意したときだけ終了する"
+    touches:
+      context: recording
+      elements: [Recorder, POL-0105-CLOSE-ON-STOP]
+      contracts: [Windows のタスクトレイ]
+acceptance:
+  - id: AC-0001-01-START
+    requirement: REQ-0001-01-ALWAYS
+    given: "モニターが 2 台あり、停止の理由が無い"
+    when: "アプリが起動する"
+    then: "録画 2 件と、PC の音とマイクの音の録音各 1 件の、合わせて 4 件の記録が始まる"
+  - id: AC-0001-02-RATE
+    requirement: REQ-0001-01-ALWAYS
+    given: "1 台のモニターを記録している"
+    when: "60 秒間記録して閉じる"
+    then: "録画は 60 枚の画像でできていて、長さは 60 秒である"
+  - id: AC-0001-03-TEN
+    requirement: REQ-0001-02-CUT
+    given: "09:03:20.000 に記録を始めた"
+    when: "09:10:00.000 になる"
+    then: "すべての記録が 09:03:20.000 から 09:10:00.000 までの区切りとして閉じ、09:10:00.000 から次の区切りが始まる"
+  - id: AC-0001-04-MIDNIGHT
+    requirement: REQ-0001-02-CUT
+    given: "日本時間の 23:55 から記録している"
+    when: "翌日の 00:05 に一時停止する"
+    then: "23:55 から 00:00 までと、00:00 から 00:05 までの、2 つの区切りになる"
+  - id: AC-0001-05-CLOCK
+    requirement: REQ-0001-02-CUT
+    given: "09:03 から記録している"
+    when: "PC の時計が 5 分進む"
+    then: "時計が変わった時点で区切り、変わる直前までの区切りと、変わった直後からの区切りの日時は、それぞれの時計の値になる。時計の変化は、実際の経過時間との差が 2 秒以上になったときとする"
+  - id: AC-0001-06-CLOCK-SMALL
+    requirement: REQ-0001-02-CUT
+    given: "09:03 から記録している"
+    when: "PC の時計が 1 秒進む"
+    then: "区切らずに記録を続け、09:10:00.000 を終了の日時として区切る"
+  - id: AC-0001-07-SAME-BASE
+    requirement: REQ-0001-02-CUT
+    given: "画面と音を記録していて、途中で PC の時計が 1.5 秒進んだ"
+    when: "マイクが別の機器に変わり、マイクの記録だけが新しいファイルになる"
+    then: "新しいファイルの開始の日時は、録画と同じ基準で求められ、同じ瞬間の録画と録音の日時の差は 0.1 秒以内である"
+  - id: AC-0001-08-CLOCK-BACK
+    requirement: REQ-0001-02-CUT
+    given: "09:00:00.000 から記録している"
+    when: "09:05 に、PC の時計が 1 秒戻る"
+    then: "09:00:00.000 から 09:10:00.000 までの、長さ 10 分の 1 つの区切りになり、次の区切りは 09:10:00.000 から始まる"
+  - id: AC-0001-09-STOP
+    requirement: REQ-0001-03-PAUSE
+    given: "記録している"
+    when: "利用者が一時停止を選ぶ"
+    then: "書いていたすべてのファイルが閉じ、停止している間の画面と音は、どのファイルにも含まれない"
+  - id: AC-0001-10-RESTART
+    requirement: REQ-0001-03-PAUSE
+    given: "利用者が一時停止している"
+    when: "アプリを終了して起動し直す"
+    then: "記録は始まらず、停止の理由は本人の一時停止と表示される"
+  - id: AC-0001-11-RESUME
+    requirement: REQ-0001-03-PAUSE
+    given: "利用者が一時停止している"
+    when: "利用者が再開を選ぶ"
+    then: "ほかの停止の理由が無いので、記録が始まる"
+  - id: AC-0001-12-LOCK
+    requirement: REQ-0001-04-LOCK
+    given: "記録している"
+    when: "画面をロックし、5 分後に解除する"
+    then: "ロックした時点でファイルが閉じ、解除した時点から新しい区切りの記録が始まる"
+  - id: AC-0001-13-PAUSED-LOCK
+    requirement: REQ-0001-04-LOCK
+    given: "利用者が一時停止している"
+    when: "画面をロックして解除する"
+    then: "記録は始まらない"
+  - id: AC-0001-14-SLEEP
+    requirement: REQ-0001-04-LOCK
+    given: "記録している"
+    when: "PC がスリープに入り、30 分後に復帰する"
+    then: "スリープに入る時点でファイルが閉じ、復帰した時点から新しい区切りの記録が始まり、スリープの間の記録は無い"
+  - id: AC-0001-15-BOOT-LOCKED
+    requirement: REQ-0001-04-LOCK
+    given: "画面がロックされている"
+    when: "アプリが起動する"
+    then: "記録は始まらず、ロックを解除すると始まる"
+  - id: AC-0001-16-SHUTDOWN
+    requirement: REQ-0001-04-LOCK
+    given: "記録している"
+    when: "サインアウトかシャットダウンの通知を受ける"
+    then: "書いていたすべてのファイルが閉じて、送信と保管に渡る"
+  - id: AC-0001-17-STATES
+    requirement: REQ-0001-05-ICON
+    given: "記録している"
+    when: "一時停止し、画面もロックする"
+    then: "アイコンは停止中になり、理由として本人の一時停止と画面ロックの 2 つが示される"
+  - id: AC-0001-18-PARTIAL
+    requirement: REQ-0001-05-ICON
+    given: "記録している"
+    when: "1 台のモニターの取得だけが失敗し続ける"
+    then: "アイコンは一部を記録できていない表示になり、失敗しているモニターが示される"
+  - id: AC-0001-19-ALL-FAILED
+    requirement: REQ-0001-05-ICON
+    given: "記録している"
+    when: "すべての取得に失敗している"
+    then: "アイコンは停止中と同じ表示になり、すべての取得に失敗していることが理由として示される"
+  - id: AC-0001-20-NO-MIC
+    requirement: REQ-0001-05-ICON
+    given: "マイクが初めから無い PC である"
+    when: "記録を始める"
+    then: "画面と PC の音の記録が始まり、アイコンは記録中で、マイクが無いことが 1 回だけ通知される"
+  - id: AC-0001-21-ADD
+    requirement: REQ-0001-06-DEVICES
+    given: "モニター 1 台を記録している"
+    when: "2 台目のモニターを接続する"
+    then: "1 台目の記録は区切られずに続き、2 台目の録画が、接続した時点から新しく始まる"
+  - id: AC-0001-22-NUMBER
+    requirement: REQ-0001-06-DEVICES
+    given: "モニター 1 と 2 を記録している"
+    when: "2 の接続を切り、再び接続する"
+    then: "再び接続したモニターの録画の番号は 2 である"
+  - id: AC-0001-23-MIC-CHANGE
+    requirement: REQ-0001-06-DEVICES
+    given: "マイクを記録している"
+    when: "既定のマイクが別の機器に変わる"
+    then: "マイクの記録だけをそこで区切り、続きは新しいマイクの音になる。画面と PC の音は区切られない"
+  - id: AC-0001-24-CONTINUE
+    requirement: REQ-0001-07-RETRY
+    given: "画面と音を記録している"
+    when: "マイクの取得が失敗する"
+    then: "マイクの区切りだけが閉じ、画面と PC の音の記録は途切れずに続く"
+  - id: AC-0001-25-NOTICE
+    requirement: REQ-0001-07-RETRY
+    given: "マイクの取得が失敗している"
+    when: "再開を 3 回続けて試みて、すべて失敗する"
+    then: "通知が 1 回出て、その後も 10 秒ごとに再開を試みる"
+  - id: AC-0001-26-BACK
+    requirement: REQ-0001-07-RETRY
+    given: "マイクの取得が失敗している"
+    when: "再開に成功する"
+    then: "新しい区切りでマイクの記録が始まり、アイコンが記録中になる"
+  - id: AC-0001-27-SILENCE
+    requirement: REQ-0001-08-TIMELINE
+    given: "PC の音を記録している"
+    when: "60 秒のうち、20 秒から 50 秒までデータが来ない"
+    then: "できた録音の長さは 60 秒で、20 秒から 50 秒までは無音である"
+  - id: AC-0001-28-FRAME
+    requirement: REQ-0001-08-TIMELINE
+    given: "画面を記録している"
+    when: "3 秒間、画像の取得がエラーになる"
+    then: "その間は直前の画像が使われ、録画の長さは実際の経過時間と同じである"
+  - id: AC-0001-29-FRAME-LONG
+    requirement: REQ-0001-08-TIMELINE
+    given: "画面を記録している"
+    when: "取得のエラーが 5 秒を超えて続く"
+    then: "取得の失敗として区切り、区切りの終了の日時は、最後に画像を取得できた日時から 5 秒後である"
+  - id: AC-0001-30-STATIC
+    requirement: REQ-0001-08-TIMELINE
+    given: "画面を記録している"
+    when: "画面に変化が無く、エラーも無いまま 60 秒が過ぎる"
+    then: "区切られず、失敗とも表示されず、直前の画像で 60 秒分が記録される"
+  - id: AC-0001-31-CRASH
+    requirement: REQ-0001-09-RECOVER
+    given: "09:01:00 に記録を始め、09:07:00 にアプリが異常終了した"
+    when: "アプリを起動する"
+    then: "終了の直前 10 秒を除く、5 分 50 秒以上の区切りが閉じて、送信と保管に渡る"
+  - id: AC-0001-32-NOT-HANDED
+    requirement: REQ-0001-09-RECOVER
+    given: "閉じたファイルを渡す途中で、アプリが異常終了した"
+    when: "アプリを起動する"
+    then: "そのファイルが 1 件だけ、送信と保管に登録される"
+  - id: AC-0001-33-BROKEN
+    requirement: REQ-0001-09-RECOVER
+    given: "まったく再生できない書きかけのファイルがある"
+    when: "アプリを起動する"
+    then: "ファイルは破棄され、破棄した時間帯がログに残る"
+  - id: AC-0001-34-STOP
+    requirement: REQ-0001-10-CAPACITY
+    given: "記録している"
+    when: "空き容量が 5 GB を 1 バイト下回る"
+    then: "記録が停止し、理由として空き容量の不足が示され、停止したことが通知される"
+  - id: AC-0001-35-RESUME
+    requirement: REQ-0001-10-CAPACITY
+    given: "空き容量の不足だけで停止している"
+    when: "空き容量が 5 GB になる"
+    then: "記録が再開し、再開したことが通知される"
+  - id: AC-0001-36-PAUSED
+    requirement: REQ-0001-10-CAPACITY
+    given: "利用者が一時停止していて、空き容量も不足している"
+    when: "空き容量が 5 GB になる"
+    then: "記録は再開せず、再開の通知も出ない"
+  - id: AC-0001-37-REPEAT
+    requirement: REQ-0001-10-CAPACITY
+    given: "空き容量の不足だけで停止している"
+    when: "10 分の間に、空き容量が 5 GB の上下を 5 回繰り返す"
+    then: "停止と再開はそのたびに行われ、停止の通知と再開の通知は、それぞれ 1 回だけ出る"
+  - id: AC-0001-38-AGREE
+    requirement: REQ-0001-11-QUIT
+    given: "記録している"
+    when: "終了を選び、同意する"
+    then: "書いていたファイルが閉じて送信と保管に渡り、アプリが終了する"
+  - id: AC-0001-39-CANCEL
+    requirement: REQ-0001-11-QUIT
+    given: "記録している"
+    when: "終了を選び、同意しない"
+    then: "記録は途切れずに続く"

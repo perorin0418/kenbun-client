@@ -1,0 +1,59 @@
+format: sdh/review@1
+bundle: feature
+round: 1
+at: "2026-12-27T09:17:27Z"
+tool_version: 0.10.0
+files:
+    - path: spec/contexts/delivery/model.yaml
+      blob: 809ab11d27a39b56c48997f6fb89649f89fc3ba4
+    - path: spec/contexts/gathering/model.yaml
+      blob: 4e1e0324e03618118ef2afefbe40bbc6a9a157ad
+    - path: spec/contexts/recording/model.yaml
+      blob: 6b9af50ce33bf8a6da7540b5555b94e58ded15fa
+    - path: spec/contexts/retrospect/model.yaml
+      blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
+    - path: spec/contexts/upkeep/model.yaml
+      blob: b0c55ee7b82df4d1852b49e19d0c8675daa84064
+    - path: spec/features/FEAT-0001-RECORD.yaml
+      blob: e46cccde812dbfd2a2458055d343b5f5d9fcd26e
+    - path: spec/features/FEAT-0002-KEEP.yaml
+      blob: 4f805765c643d9e58b6860cc037164fd0bafcfa5
+    - path: spec/features/FEAT-0003-COLLECT.yaml
+      blob: 88b942a8bedeade8708127c3fb8a89ee05addeb0
+    - path: spec/features/FEAT-0004-CONNECT.yaml
+      blob: 5f47703dfb7f9d2d12719adf91c88ba0983ecd3d
+    - path: spec/features/FEAT-0005-DAY.yaml
+      blob: 9f0194a76a14cdb8ba9cb71319bc7fbc40dd4d12
+    - path: spec/features/FEAT-0006-TASK.yaml
+      blob: f622269e43ad65019625fdf9e15a6e9786d711c2
+    - path: spec/features/FEAT-0007-SEARCH.yaml
+      blob: 84622cec31ed5eae833978113e1643745f26b1fa
+    - path: spec/features/FEAT-0008-PLAYBACK.yaml
+      blob: 161b9751e2d2fba0a7c504676664f41d35bf4b53
+    - path: spec/features/FEAT-0009-UPDATE.yaml
+      blob: e95889b18910bc77a51e6a3d45857526bca08150
+    - path: spec/features/FEAT-0010-INSTALL.yaml
+      blob: 0ebedb247b8cc8406d17c6d8c551343868623c51
+    - path: spec/flows/FLOW-0001-RECORDING.yaml
+      blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
+    - path: spec/flows/FLOW-0002-DOCUMENT.yaml
+      blob: b9d9f57eeeeda27f3e1ab19abaf64a33d6c9d586
+    - path: spec/flows/FLOW-0003-RESULT.yaml
+      blob: 83aead86acddca19525fe5b6d341a01ebca06d63
+    - path: spec/flows/FLOW-0004-PLAYBACK.yaml
+      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+    - path: spec/flows/FLOW-0005-TASK.yaml
+      blob: 19d457f56bd96641510f69e2607e907f8442fb59
+    - path: spec/flows/FLOW-0006-TASKLIST.yaml
+      blob: 2e516ca546fffb1668ba9a2f0fcb3aa88428238d
+    - path: spec/flows/FLOW-0007-SEARCH.yaml
+      blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
+    - path: spec/flows/FLOW-0008-MISSING.yaml
+      blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+reviews:
+    - reviewer: spec-reviewer
+      findings: []
+    - reviewer: domain-reviewer
+      findings: []
+    - reviewer: flow-reviewer
+      findings: []

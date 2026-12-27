@@ -1,0 +1,120 @@
+format: sdh/feature@1
+id: FEAT-0008-PLAYBACK
+title: 録画と録音の再生
+purpose: "一覧や検索の内容だけでは思い出せない利用者が、そのときの画面と音を見返せるようにするため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0008-01-PLAY
+    ears: "利用者が日時を選んで 1 倍の速さで再生するとき、システムは、その日時の録画と、PC の音とマイクの音を同時に、ずれ 1 秒以内で再生しなければならない"
+    rationale: "人から聞いた：アプリの中で、録画と音を同時に再生する"
+    touches:
+      context: retrospect
+      elements: [Playback, RecordedSegment, INV-0408-SYNC]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows の動画と音声の再生, Windows のファイルシステム]
+  - id: REQ-0008-02-MONITOR
+    ears: "同じ日時に複数のモニターの録画があるとき、システムは、どのモニターを見るかを選べるようにしなければならない"
+    rationale: "人から聞いた：全部のモニターを録画する"
+    touches:
+      context: retrospect
+      elements: [Playback]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows の動画と音声の再生]
+  - id: REQ-0008-03-GAP
+    ears: "選んだ日時に録画か録音の一方が無いとき、システムは、ある方だけを再生し、無いことを示さなければならない"
+    rationale: "AI が決めた：一時停止や機器の失敗で、片方だけが無いことがあるため"
+    touches:
+      context: retrospect
+      elements: [Playback, INV-0408-SYNC]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows の動画と音声の再生]
+  - id: REQ-0008-04-SPEED
+    ears: "利用者が再生の速さを 2 倍・4 倍・8 倍に変えたとき、システムは、音を出さずに画面だけをその速さで再生しなければならない。1 倍のときは、PC の音とマイクの音をそれぞれ消音できなければならない"
+    rationale: "AI が決めた：長い記録から見たい場面を探せるようにする。録画は 1 秒に 1 枚なので、速くしても画面は確認できる"
+    touches:
+      context: retrospect
+      elements: [Playback]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows の動画と音声の再生]
+  - id: REQ-0008-05-FROM-ACTIVITY
+    ears: "利用者が行った作業から再生を選んだとき、システムは、その作業の始まりの日時から再生しなければならない"
+    rationale: "ストーリー STORY-0001-DAYLOG から：何をやったかを思い出す。AI が決めた：一覧から直接見返せるようにする"
+    touches:
+      context: retrospect
+      elements: [Playback, Activity]
+      flows: [FLOW-0003-RESULT, FLOW-0004-PLAYBACK]
+      contracts: [Windows の動画と音声の再生]
+  - id: REQ-0008-06-LEASE
+    ears: "再生している間、システムは、その録画と録音を削除してはならず、再生を閉じたら削除できる状態に戻さなければならない"
+    rationale: "AI が決めた：再生の途中でファイルが無くなるのを防ぐ"
+    touches:
+      context: retrospect
+      elements: [Playback, INV-0409-LEASE, INV-0304-LENT]
+      flows: [FLOW-0004-PLAYBACK]
+      contracts: [Windows のファイルシステム]
+acceptance:
+  - id: AC-0008-01-SYNC
+    requirement: REQ-0008-01-PLAY
+    given: "09:00 から 09:10 までの録画と、PC の音とマイクの音がある"
+    when: "09:03 から 60 秒間再生する"
+    then: "再生している画像の日時と音の日時の差は、いつも 1 秒以内である"
+  - id: AC-0008-02-SAME-FILE
+    requirement: REQ-0008-01-PLAY
+    given: "記録した録画と録音がある"
+    when: "再生する"
+    then: "再生に使うファイルの内容は、記録したものと一致する"
+  - id: AC-0008-03-SEEK
+    requirement: REQ-0008-01-PLAY
+    given: "09:03 を再生している"
+    when: "09:07 を選ぶ"
+    then: "画面も音も 09:07 から再生される"
+  - id: AC-0008-04-NEXT
+    requirement: REQ-0008-01-PLAY
+    given: "09:09:50 から再生している"
+    when: "09:10:00 を過ぎる"
+    then: "次の区切りに続けて再生される"
+  - id: AC-0008-05-SWITCH
+    requirement: REQ-0008-02-MONITOR
+    given: "モニター 1 と 2 の録画がある"
+    when: "再生しながらモニター 2 を選ぶ"
+    then: "同じ日時のモニター 2 の録画に変わり、音は途切れない"
+  - id: AC-0008-06-NO-MIC
+    requirement: REQ-0008-03-GAP
+    given: "録画と PC の音があり、マイクの音が無い"
+    when: "再生する"
+    then: "録画と PC の音が再生され、マイクの音が無いことが示される"
+  - id: AC-0008-07-NONE
+    requirement: REQ-0008-03-GAP
+    given: "どの記録も無い日時がある"
+    when: "その日時を選ぶ"
+    then: "記録が残っていないことと、いちばん近い記録の日時が示される"
+  - id: AC-0008-08-SKIP
+    requirement: REQ-0008-03-GAP
+    given: "09:10 で途切れ、09:40 から次の記録がある"
+    when: "09:09 から再生し、09:10 を過ぎる"
+    then: "09:40 からの記録に進み、30 分の記録が無いことが示される"
+  - id: AC-0008-09-FAST
+    requirement: REQ-0008-04-SPEED
+    given: "09:00 から再生している"
+    when: "4 倍に変え、15 秒が過ぎる"
+    then: "画面は 60 秒進み、音は出ない"
+  - id: AC-0008-10-MUTE
+    requirement: REQ-0008-04-SPEED
+    given: "PC の音とマイクの音を再生している"
+    when: "マイクの音を消音する"
+    then: "PC の音だけが再生される"
+  - id: AC-0008-11-JUMP
+    requirement: REQ-0008-05-FROM-ACTIVITY
+    given: "始まりが 14:05 の行った作業があり、その日時の録画が残っている"
+    when: "作業から再生を選ぶ"
+    then: "14:05 から再生される"
+  - id: AC-0008-12-EXPIRED
+    requirement: REQ-0008-05-FROM-ACTIVITY
+    given: "8 日前の行った作業があり、録画は削除されている"
+    when: "その作業を表示する"
+    then: "再生は選べず、録画が残っていないことが示される"
+  - id: AC-0008-13-CRASH
+    requirement: REQ-0008-06-LEASE
+    given: "再生している間にアプリが異常終了した"
+    when: "アプリを起動する"
+    then: "貸し出し中の記録は 0 件で、期間が過ぎた記録は削除される"

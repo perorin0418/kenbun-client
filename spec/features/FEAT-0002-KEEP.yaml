@@ -1,0 +1,196 @@
+format: sdh/feature@1
+id: FEAT-0002-KEEP
+title: 録画と録音の送信と保管
+purpose: "記録した画面と音を、失わずにサーバーの解析に渡し、すぐに見返せるように PC にも一定の期間残すため"
+stories: [STORY-0001-DAYLOG]
+requirements:
+  - id: REQ-0002-01-SEND
+    ears: "記録から区切りを受け取ったとき、システムは、内容・種類・日時・モニターの番号を変えずにサーバーに送り、サーバーが受け取ったと答えたときだけ送信済みにしなければならない"
+    rationale: "ストーリー STORY-0001-DAYLOG から：画面と音をサーバーに送って解析する。人から聞いた：送れていない記録は送れるまで残す"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, RecordedSegment, DeliveryState, INV-0301-CONFIRMED, INV-0317-ACCEPT-ONCE, INV-0318-HASH-ONCE]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [kenbun-server, Windows のファイルシステム]
+  - id: REQ-0002-02-RESUME
+    ears: "送信の途中でアプリの終了か通信の切断があったとき、システムは、同じ upload_id で送り直し、サーバーで重複させてはならない"
+    rationale: "AI が決めた：公開契約のルールに従い、抜けも重複も無くすため"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, INV-0305-SAME-ID, POL-0304-RETRY]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [kenbun-server]
+  - id: REQ-0002-03-OFFLINE
+    ears: "サーバーに接続できない間、システムは、録画と録音を期間に関係なく残し、接続できたら記録の終わりが古いものから送らなければならない"
+    rationale: "人から聞いた：未送信のものは送れるまで残す"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, INV-0302-KEEP-UNSENT, POL-0303-PRIORITY]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [kenbun-server]
+  - id: REQ-0002-04-REJECTED
+    ears: "サーバーが録画か録音を受け付けなかったとき、システムは、通知して一覧に示し、利用者が「もう一度送る」か「削除する」を選ぶまで残さなければならない"
+    rationale: "人から聞いた：通知して本人が決める。一覧に出し、選ぶまで PC に残す"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, INV-0303-REJECTED-BY-OWNER, INV-0304-LENT, POL-0304-RETRY]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [kenbun-server, Windows のデスクトップ通知]
+  - id: REQ-0002-05-RETAIN
+    ears: "記録の終わりから 168 時間が過ぎたとき、システムは送信済みの録画と録音を削除しなければならない。期間は、直近に受け取ったサーバーの日時で数える"
+    rationale: "人から聞いた：録画と録音は 7 日間残す。AI が決めた：PC の時計が大きく進んだだけで、まとめて削除されるのを防ぐ"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, POL-0301-RETENTION]
+      contracts: [kenbun-server, Windows のファイルシステム]
+  - id: REQ-0002-06-SPACE
+    ears: "空き容量が 20 GB を下回ったとき、システムは通知し、20 GB 以上に戻るまで、送信済みの録画と録音を、記録の終わりが古いものから削除しなければならない"
+    rationale: "人から聞いた：20 GB を下回ったら通知し、7 日たっていなくても、送信済みの古いものから削除する"
+    touches:
+      context: delivery
+      elements: [StorageMonitor, RecordingShipment, INV-0315-LEVEL, POL-0302-FREE-SPACE, POL-0307-LOW-NOTICE]
+      contracts: [Windows のファイルシステム, Windows のデスクトップ通知]
+  - id: REQ-0002-07-DELAY
+    ears: "サーバーに接続できているのに、区切りの記録の開始から 15 分を過ぎても送信待ちか送信中のとき、システムは、送信が遅れていることを画面に示さなければならない。送信できないものは数えない"
+    rationale: "人から聞いた：オンラインなのに 15 分を超えたら遅れているとみなす"
+    touches:
+      context: delivery
+      elements: [RecordingShipment, DeliveryState]
+      flows: [FLOW-0001-RECORDING]
+      contracts: [kenbun-server]
+acceptance:
+  - id: AC-0002-01-MATCH
+    requirement: REQ-0002-01-SEND
+    given: "録画 1 件と録音 2 件を受け取った"
+    when: "送信が終わる"
+    then: "サーバーが受け取った 3 件の、内容・種類・開始と終了の日時（ミリ秒まで）・モニターの番号が、記録したものと一致する"
+  - id: AC-0002-02-NOT-CONFIRMED
+    requirement: REQ-0002-01-SEND
+    given: "内容を送り終えた"
+    when: "サーバーが受け取りの確認に、内容が送られていないと答える"
+    then: "送信済みにならず、始めから送り直す"
+  - id: AC-0002-03-DUPLICATE
+    requirement: REQ-0002-01-SEND
+    given: "記録が同じ区切りを 2 回渡した"
+    when: "送信が終わる"
+    then: "サーバーが受け取るのは 1 件である"
+  - id: AC-0002-04-RESTART
+    requirement: REQ-0002-02-RESUME
+    given: "送信の途中でアプリが終了した"
+    when: "アプリを起動する"
+    then: "同じ upload_id で送信が始まり、サーバーが受け取るのは 1 件である"
+  - id: AC-0002-05-BACKOFF
+    requirement: REQ-0002-02-RESUME
+    given: "サーバーが 500 を返し続ける"
+    when: "送信をやり直す"
+    then: "待ち時間は 10 秒・20 秒・40 秒と 2 倍ずつ延び、600 秒を超えない"
+  - id: AC-0002-06-RETRY-AFTER
+    requirement: REQ-0002-02-RESUME
+    given: "サーバーが 429 と retry_after_seconds 30 を返す"
+    when: "送信をやり直す"
+    then: "30 秒待ってから送る"
+  - id: AC-0002-07-CONFLICT
+    requirement: REQ-0002-02-RESUME
+    given: "サーバーが upload_conflict を返す"
+    when: "送信をやり直す"
+    then: "新しい upload_id で送り、サーバーが受け取るのは 1 件である"
+  - id: AC-0002-08-KEEP
+    requirement: REQ-0002-03-OFFLINE
+    given: "10 日前の未送信の録画がある"
+    when: "残す期間による削除が行われる"
+    then: "その録画は残っている"
+  - id: AC-0002-09-ORDER
+    requirement: REQ-0002-03-OFFLINE
+    given: "未送信の区切りが 3 件ある"
+    when: "接続できるようになる"
+    then: "記録の終わりが古いものから送り始める"
+  - id: AC-0002-10-SKIP
+    requirement: REQ-0002-03-OFFLINE
+    given: "1 件がやり直しの待ち時間に入っている"
+    when: "ほかに送信待ちの区切りがある"
+    then: "待っている 1 件を飛ばして、次の区切りを送る"
+  - id: AC-0002-11-LIST
+    requirement: REQ-0002-04-REJECTED
+    given: "送信中の録画がある"
+    when: "サーバーが 400 を返す"
+    then: "通知が出て、送信できない記録の一覧に、日時・種類・理由と一緒に載る"
+  - id: AC-0002-12-THREE
+    requirement: REQ-0002-04-REJECTED
+    given: "送信中の録画がある"
+    when: "内容が一致しないか、アップロード用の URL が 4xx を返すことが、合わせて 3 回続く（期限が過ぎた後の 4xx と、408・429 を除く）"
+    then: "送信できない記録として一覧に載り、自動では送り直さない"
+  - id: AC-0002-13-EXPIRED
+    requirement: REQ-0002-04-REJECTED
+    given: "送信中の録画がある"
+    when: "アップロード用の URL の期限が過ぎた後の 403 が 4 回続く"
+    then: "送信できない記録にはならず、新しい URL で送り直す"
+  - id: AC-0002-14-AGAIN
+    requirement: REQ-0002-04-REJECTED
+    given: "送信できない録画が一覧にある"
+    when: "利用者がもう一度送るを選ぶ"
+    then: "失敗の回数が 0 に戻り、送信待ちになる"
+  - id: AC-0002-15-DELETE
+    requirement: REQ-0002-04-REJECTED
+    given: "送信できない録画が一覧にある"
+    when: "利用者が削除するを選んで確認に同意する"
+    then: "録画のファイルが削除され、一覧から消える"
+  - id: AC-0002-16-LENT
+    requirement: REQ-0002-04-REJECTED
+    given: "送信できない録画を再生している"
+    when: "利用者が削除するを選ぶ"
+    then: "再生を閉じるまで削除できないことが示され、録画は残っている"
+  - id: AC-0002-17-EXPIRE
+    requirement: REQ-0002-05-RETAIN
+    given: "記録の終わりから 168 時間が過ぎた、送信済みの録画がある"
+    when: "削除の確認が行われる"
+    then: "録画のファイルが削除される"
+  - id: AC-0002-18-WITHIN
+    requirement: REQ-0002-05-RETAIN
+    given: "記録の終わりから 167 時間 59 分の、送信済みの録画がある"
+    when: "削除の確認が行われる"
+    then: "録画は残っている"
+  - id: AC-0002-19-CLOCK-JUMP
+    requirement: REQ-0002-05-RETAIN
+    given: "送信済みの録画があり、サーバーの日時では記録から 1 日しか過ぎていない"
+    when: "PC の時計が 30 日進む"
+    then: "録画は残っている"
+  - id: AC-0002-20-LENT
+    requirement: REQ-0002-05-RETAIN
+    given: "期間が過ぎた録画を再生している"
+    when: "削除の確認が行われる"
+    then: "再生を閉じるまで残り、閉じた後の確認で削除される"
+  - id: AC-0002-21-OLDEST
+    requirement: REQ-0002-06-SPACE
+    given: "空き容量が 19 GB で、送信済みの 1 GB の記録が 3 件ある"
+    when: "削除の確認が行われる"
+    then: "いちばん古い 1 件だけが削除され、空き容量は 20 GB になる"
+  - id: AC-0002-22-UNSENT
+    requirement: REQ-0002-06-SPACE
+    given: "空き容量が 19 GB で、残っているのは未送信の録画だけである"
+    when: "削除の確認が行われる"
+    then: "どれも削除されない"
+  - id: AC-0002-23-NOTICE
+    requirement: REQ-0002-06-SPACE
+    given: "空き容量が 20 GB 以上ある"
+    when: "空き容量が 20 GB を下回り、10 分の間に上下を 5 回繰り返す"
+    then: "不足の通知は 1 回だけ出る"
+  - id: AC-0002-24-SHOW
+    requirement: REQ-0002-07-DELAY
+    given: "接続できていて、開始から 15 分を過ぎた未送信の区切りが 2 件ある"
+    when: "利用者が画面を開く"
+    then: "送信が遅れていることと、2 件であることが示される"
+  - id: AC-0002-25-OFFLINE
+    requirement: REQ-0002-07-DELAY
+    given: "接続できず、開始から 15 分を過ぎた未送信の区切りがある"
+    when: "利用者が画面を開く"
+    then: "遅れではなく、接続できないことと、送信待ちの件数が示される"
+  - id: AC-0002-26-KEY
+    requirement: REQ-0002-07-DELAY
+    given: "鍵が無効で送信が停止していて、開始から 15 分を過ぎた未送信の区切りがある"
+    when: "利用者が画面を開く"
+    then: "遅れではなく、鍵が無効なことと、送信待ちの件数が示される"
+  - id: AC-0002-27-REJECTED
+    requirement: REQ-0002-07-DELAY
+    given: "送信できない録画が 1 件だけある"
+    when: "利用者が画面を開く"
+    then: "遅れとは示されない"
