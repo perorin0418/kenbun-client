@@ -1,0 +1,4755 @@
+{
+  "format": "sdh/attest@1",
+  "commit": "e1fbd2cd547d6a116931c2f530d8e6f8f716f1d0",
+  "dirty": false,
+  "command": [
+    "sh",
+    "-c",
+    "dohyo cargo clippy --message-format=json \u003e clippy.json; dohyo cargo llvm-cov --lcov --output-path lcov.info -- --show-output"
+  ],
+  "exit_code": 0,
+  "at": "2026-12-28T06:04:41Z",
+  "tool_version": "0.10.0",
+  "reader": "cargo-test",
+  "results": {
+    "AC-0001-01-START": "pass",
+    "AC-0001-02-RATE": "pass",
+    "AC-0001-03-TEN": "pass",
+    "AC-0001-04-MIDNIGHT": "pass",
+    "AC-0001-05-CLOCK": "pass",
+    "AC-0001-06-CLOCK-SMALL": "pass",
+    "AC-0001-07-SAME-BASE": "pass",
+    "AC-0001-08-CLOCK-BACK": "pass",
+    "AC-0001-09-STOP": "pass",
+    "AC-0001-10-RESTART": "pass",
+    "AC-0001-11-RESUME": "pass",
+    "AC-0001-12-LOCK": "pass",
+    "AC-0001-13-PAUSED-LOCK": "pass",
+    "AC-0001-14-SLEEP": "pass",
+    "AC-0001-15-BOOT-LOCKED": "pass",
+    "AC-0001-16-SHUTDOWN": "pass",
+    "AC-0001-17-STATES": "pass",
+    "AC-0001-18-PARTIAL": "pass",
+    "AC-0001-19-ALL-FAILED": "pass",
+    "AC-0001-20-NO-MIC": "pass",
+    "AC-0001-21-ADD": "pass",
+    "AC-0001-22-NUMBER": "pass",
+    "AC-0001-23-MIC-CHANGE": "pass",
+    "AC-0001-24-CONTINUE": "pass",
+    "AC-0001-25-NOTICE": "pass",
+    "AC-0001-26-BACK": "pass",
+    "AC-0001-27-SILENCE": "pass",
+    "AC-0001-28-FRAME": "pass",
+    "AC-0001-29-FRAME-LONG": "pass",
+    "AC-0001-30-STATIC": "pass",
+    "AC-0001-31-CRASH": "pass",
+    "AC-0001-32-NOT-HANDED": "pass",
+    "AC-0001-33-BROKEN": "pass",
+    "AC-0001-34-STOP": "pass",
+    "AC-0001-35-RESUME": "pass",
+    "AC-0001-36-PAUSED": "pass",
+    "AC-0001-37-REPEAT": "pass",
+    "AC-0001-38-AGREE": "pass",
+    "AC-0001-39-CANCEL": "pass",
+    "AC-0001-40-TRAY": "pass",
+    "AC-0001-41-LOST": "pass",
+    "AC-0001-42-SUSPENDED": "pass",
+    "AC-0001-43-HELD": "pass",
+    "AC-0001-44-UNSTABLE": "pass",
+    "AC-0001-45-REMOVED": "pass",
+    "AC-0002-01-MATCH": "pass",
+    "AC-0002-02-NOT-CONFIRMED": "pass",
+    "AC-0002-03-DUPLICATE": "pass",
+    "AC-0002-04-RESTART": "pass",
+    "AC-0002-05-BACKOFF": "pass",
+    "AC-0002-06-RETRY-AFTER": "pass",
+    "AC-0002-07-CONFLICT": "pass",
+    "AC-0002-08-KEEP": "pass",
+    "AC-0002-09-ORDER": "pass",
+    "AC-0002-10-SKIP": "pass",
+    "AC-0002-11-LIST": "pass",
+    "AC-0002-12-THREE": "pass",
+    "AC-0002-13-EXPIRED": "pass",
+    "AC-0002-14-AGAIN": "pass",
+    "AC-0002-15-DELETE": "pass",
+    "AC-0002-16-LENT": "pass",
+    "AC-0002-17-EXPIRE": "pass",
+    "AC-0002-18-WITHIN": "pass",
+    "AC-0002-19-CLOCK-JUMP": "pass",
+    "AC-0002-20-LENT": "pass",
+    "AC-0002-21-OLDEST": "pass",
+    "AC-0002-22-UNSENT": "pass",
+    "AC-0002-23-NOTICE": "pass",
+    "AC-0002-24-SHOW": "pass",
+    "AC-0002-25-OFFLINE": "pass",
+    "AC-0002-26-KEY": "pass",
+    "AC-0002-27-REJECTED": "pass",
+    "AC-0003-01-EXISTING": "pass",
+    "AC-0003-02-OVERLAP": "pass",
+    "AC-0003-03-EXT": "pass",
+    "AC-0003-04-TEMP": "pass",
+    "AC-0003-05-UPDATE": "pass",
+    "AC-0003-06-BUSY": "pass",
+    "AC-0003-07-HANDOVER": "pass",
+    "AC-0003-08-STOPPED": "pass",
+    "AC-0003-09-EMPTY": "pass",
+    "AC-0003-10-LARGE": "pass",
+    "AC-0003-11-REPLACE": "pass",
+    "AC-0003-12-NEW-ID": "pass",
+    "AC-0003-13-DELETE": "pass",
+    "AC-0003-14-CHANGED-DELETE": "pass",
+    "AC-0003-15-DISCONNECT": "pass",
+    "AC-0003-16-REMOVED": "pass",
+    "AC-0003-17-RETURN": "pass",
+    "AC-0003-18-OFFLINE": "pass",
+    "AC-0003-19-READD": "pass",
+    "AC-0003-20-WAIT": "pass",
+    "AC-0003-21-CONFIRM": "pass",
+    "AC-0003-22-MOVED": "pass",
+    "AC-0003-23-BACK": "pass",
+    "AC-0003-24-BACK": "pass",
+    "AC-0003-25-OPEN": "pass",
+    "AC-0003-26-FAIL": "pass",
+    "AC-0003-27-SPACE": "pass",
+    "AC-0003-28-FIRST": "pass",
+    "AC-0003-29-PARALLEL": "pass",
+    "AC-0003-30-TASKS": "pass",
+    "AC-0003-31-ONE": "pass",
+    "AC-0003-32-REFUSE": "pass",
+    "AC-0003-33-DOC": "pass",
+    "AC-0003-34-REPORT": "pass",
+    "AC-0003-35-EXT-OFF": "pass",
+    "AC-0003-36-RENAME-CASE": "pass",
+    "AC-0003-37-SAME-AGAIN": "pass",
+    "AC-0003-38-CHANGED-AGAIN": "pass",
+    "AC-0003-39-DISCONNECTED": "pass",
+    "AC-0003-40-RETURN-ANSWERED": "pass",
+    "AC-0003-41-LINK": "pass",
+    "AC-0004-01-VALID": "pass",
+    "AC-0004-02-INVALID": "pass",
+    "AC-0004-03-FORM": "pass",
+    "AC-0004-04-UNREACHABLE": "pass",
+    "AC-0004-05-SEND-FIRST": "pass",
+    "AC-0004-06-TIMEOUT": "pass",
+    "AC-0004-07-CANCEL": "pass",
+    "AC-0004-08-REASON": "pass",
+    "AC-0004-09-BLOCK": "pass",
+    "AC-0004-10-OLD-KEY": "pass",
+    "AC-0004-11-SWITCH": "pass",
+    "AC-0004-12-SAME-NAME": "pass",
+    "AC-0004-13-REISSUE": "pass",
+    "AC-0004-14-STORED": "pass",
+    "AC-0004-15-UPLOAD": "pass",
+    "AC-0004-16-MASK": "pass",
+    "AC-0004-17-BADCERT": "pass",
+    "AC-0004-18-PLAIN": "pass",
+    "AC-0004-19-STOP": "pass",
+    "AC-0004-20-REPLACE": "pass",
+    "AC-0004-21-PROMPT": "pass",
+    "AC-0004-22-LAST-REJECTED": "pass",
+    "AC-0004-23-LAST-UNAUTHORIZED": "pass",
+    "AC-0004-24-CRASH-BEFORE": "pass",
+    "AC-0004-25-CRASH-AFTER": "pass",
+    "AC-0004-26-REFUSED-RECORDING": "pass",
+    "AC-0004-27-REJECTED-CHANGE": "pass",
+    "AC-0005-01-OPEN": "pass",
+    "AC-0005-02-AGAIN": "pass",
+    "AC-0005-03-DATES": "pass",
+    "AC-0005-04-THEME": "pass",
+    "AC-0005-05-TODAY": "pass",
+    "AC-0005-06-PAST": "pass",
+    "AC-0005-07-MIDNIGHT": "pass",
+    "AC-0005-08-TIMEZONE": "pass",
+    "AC-0005-09-PARTIAL": "pass",
+    "AC-0005-10-NONE-YET": "pass",
+    "AC-0005-11-NO-RECORD": "pass",
+    "AC-0005-12-EMPTY": "pass",
+    "AC-0005-13-CACHED": "pass",
+    "AC-0005-14-NEVER": "pass",
+    "AC-0005-15-AUTO": "pass",
+    "AC-0006-01-CARRY": "pass",
+    "AC-0006-02-TOMORROW": "pass",
+    "AC-0006-03-SORT": "pass",
+    "AC-0006-04-ROLLOVER": "pass",
+    "AC-0006-05-ADDED": "pass",
+    "AC-0006-06-TRIM": "pass",
+    "AC-0006-07-BLANK": "pass",
+    "AC-0006-08-LIMIT": "pass",
+    "AC-0006-09-NOTE-LIMIT": "pass",
+    "AC-0006-10-EMOJI": "pass",
+    "AC-0006-11-ORDER": "pass",
+    "AC-0006-12-LOST-REPLY": "pass",
+    "AC-0006-13-MOVE": "pass",
+    "AC-0006-14-KEEP-ORDER": "pass",
+    "AC-0006-15-DONE-KEPT": "pass",
+    "AC-0006-16-DISMISS-HIDDEN": "pass",
+    "AC-0006-17-FUTURE": "pass",
+    "AC-0006-18-CARRIED-TOMORROW": "pass",
+    "AC-0006-19-PAST-DONE": "pass",
+    "AC-0006-20-UNDO": "pass",
+    "AC-0006-21-UNDO-DISMISS": "pass",
+    "AC-0006-22-FROM-DONE": "pass",
+    "AC-0006-23-FROM-DISMISSED": "pass",
+    "AC-0006-24-APPLIED": "pass",
+    "AC-0006-25-STALE": "pass",
+    "AC-0006-26-SHOWN": "pass",
+    "AC-0006-27-NEXT": "pass",
+    "AC-0006-28-ACK": "pass",
+    "AC-0006-29-KILL": "pass",
+    "AC-0006-30-AUTO": "pass",
+    "AC-0006-31-CACHED": "pass",
+    "AC-0006-32-NEVER": "pass",
+    "AC-0007-01-RESULT": "pass",
+    "AC-0007-02-SENT-TEXT": "pass",
+    "AC-0007-03-ZERO": "pass",
+    "AC-0007-04-UNKNOWN": "pass",
+    "AC-0007-05-BLANK": "pass",
+    "AC-0007-06-LONG": "pass",
+    "AC-0007-07-GONE": "pass",
+    "AC-0007-08-OPEN": "pass",
+    "AC-0007-09-OFFLINE": "pass",
+    "AC-0008-01-SYNC": "pass",
+    "AC-0008-02-SAME-FILE": "pass",
+    "AC-0008-03-SEEK": "pass",
+    "AC-0008-04-NEXT": "pass",
+    "AC-0008-05-SWITCH": "pass",
+    "AC-0008-06-NO-MIC": "pass",
+    "AC-0008-07-NONE": "pass",
+    "AC-0008-08-SKIP": "pass",
+    "AC-0008-09-FAST": "pass",
+    "AC-0008-10-MUTE": "pass",
+    "AC-0008-11-JUMP": "pass",
+    "AC-0008-12-EXPIRED": "pass",
+    "AC-0008-13-CRASH": "pass",
+    "AC-0008-14-LATE": "pass",
+    "AC-0009-01-NEWER": "pass",
+    "AC-0009-02-OLDER": "pass",
+    "AC-0009-03-DOWN": "pass",
+    "AC-0009-04-BAD": "pass",
+    "AC-0009-05-GOOD": "pass",
+    "AC-0009-06-LOCKED": "pass",
+    "AC-0009-07-BUSY": "pass",
+    "AC-0009-08-NOT-CLOSED": "pass",
+    "AC-0009-09-NEXT": "pass",
+    "AC-0009-10-KEPT": "pass",
+    "AC-0009-11-BACK": "pass",
+    "AC-0009-12-SUCCESS": "pass",
+    "AC-0009-13-CRASH": "pass",
+    "AC-0009-14-LIMIT": "pass",
+    "AC-0009-15-INTERVAL": "pass",
+    "AC-0009-16-SUPERSEDE": "pass",
+    "AC-0009-17-TAMPERED": "pass",
+    "AC-0010-01-MANIFEST": "pass",
+    "AC-0010-02-ON": "pass",
+    "AC-0010-03-OFF": "pass",
+    "AC-0010-04-ALL-SENT": "pass",
+    "AC-0010-05-NOT-RUNNING": "pass",
+    "AC-0010-06-TIME": "pass",
+    "AC-0010-07-COUNT": "pass",
+    "AC-0010-08-KEEP": "pass",
+    "AC-0010-09-DELETE": "pass",
+    "AC-0010-10-CANCEL": "pass",
+    "AC-0010-11-CONTINUE": "pass",
+    "AC-0010-12-RECOLLECT": "pass",
+    "AC-0010-13-OTHER-KEY": "pass",
+    "AC-0010-14-REJECTED-CHANGE": "pass"
+  },
+  "tests": {
+    "ac_0001_38_quit_agreed": "pass",
+    "ac_0001_39_quit_cancelled": "pass",
+    "ac_0001_40_pause_from_tray": "pass",
+    "ac_0002_24_delay_offline_and_key_are_told_apart": "pass",
+    "ac_0002_27_rejected_is_not_shown_as_delay": "pass",
+    "ac_0004_04_input_is_kept": "pass",
+    "ac_0004_08_tray_shows_key_switch": "pass",
+    "ac_0004_11_switch_sends_all_documents_again": "pass",
+    "ac_0004_14_key_is_not_stored_in_plain_text": "pass",
+    "ac_0004_15_upload_has_no_authorization": "pass",
+    "ac_0004_16_key_is_never_shown": "pass",
+    "ac_0004_17_unverifiable_certificate": "pass",
+    "ac_0004_19_task_changes_stop_too": "pass",
+    "ac_0004_21_unregistered_prompt_is_shown": "pass",
+    "ac_0004_24_previous_device_continues_after_a_crash": "pass",
+    "ac_0004_25_switch_is_finished_after_a_crash": "pass",
+    "ac_0004_26_recording_continues_when_the_switch_is_refused": "pass",
+    "ac_0005_01_one_screen": "pass",
+    "ac_0005_02_single_window_comes_to_front": "pass",
+    "ac_0005_04_theme_follows_windows": "pass",
+    "ac_0006_07_blank_title_is_explained": "pass",
+    "ac_0007_04_unknown_kind_is_skipped": "pass",
+    "ac_0007_07_missing_source": "pass",
+    "ac_0007_08_reveal_in_folder": "pass",
+    "ac_0007_09_input_is_kept_when_offline": "pass",
+    "ac_0009_10_settings_survive_update": "pass",
+    "ac_0010_01_no_admin_rights": "pass",
+    "ac_0010_02_autostart_after_install": "pass",
+    "ac_0010_03_no_autostart_after_uninstall": "pass",
+    "ac_0010_04_everything_is_sent_then_deleted": "pass",
+    "ac_0010_05_unfinished_file_is_counted": "pass",
+    "ac_0010_06_gives_up_after_two_minutes": "pass",
+    "ac_0010_07_counts_are_shown": "pass",
+    "ac_0010_08_keep": "pass",
+    "ac_0010_09_delete": "pass",
+    "ac_0010_10_cancel": "pass",
+    "ac_0010_11_continue_after_reinstall": "pass",
+    "ac_0010_12_documents_are_collected_again": "pass",
+    "ac_0010_13_other_key_is_refused": "pass",
+    "ac_0010_14_rejected_change_is_asked": "pass",
+    "activity_without_recording_cannot_be_played": "pass",
+    "app::stop_requests::tests::upkeep_waits_for_both_recording_and_collection": "pass",
+    "broken_picture_is_explained": "pass",
+    "busy_day": "pass",
+    "changed_files_are_not_sent": "pass",
+    "conflicts_are_told_apart_by_code": "pass",
+    "data_saved_by_a_newer_version_can_be_read": "pass",
+    "delivery::application::connection_tests::ac_0004_01_valid_key": "pass",
+    "delivery::application::connection_tests::ac_0004_02_invalid_key": "pass",
+    "delivery::application::connection_tests::ac_0004_03_short_key": "pass",
+    "delivery::application::connection_tests::ac_0004_04_unreachable": "pass",
+    "delivery::application::connection_tests::ac_0004_05_send_first_then_switch": "pass",
+    "delivery::application::connection_tests::ac_0004_06_gives_up_after_two_minutes": "pass",
+    "delivery::application::connection_tests::ac_0004_07_cancel": "pass",
+    "delivery::application::connection_tests::ac_0004_09_rejected_recording_blocks": "pass",
+    "delivery::application::connection_tests::ac_0004_10_old_key_is_invalid": "pass",
+    "delivery::application::connection_tests::ac_0004_11_switch_clears_results": "pass",
+    "delivery::application::connection_tests::ac_0004_12_same_name_other_device": "pass",
+    "delivery::application::connection_tests::ac_0004_13_reissued_key": "pass",
+    "delivery::application::connection_tests::ac_0004_18_plain_http_url": "pass",
+    "delivery::application::connection_tests::ac_0004_19_unauthorized_stops": "pass",
+    "delivery::application::connection_tests::ac_0004_20_replaced_key_continues": "pass",
+    "delivery::application::connection_tests::ac_0004_21_unregistered_prompt": "pass",
+    "delivery::application::connection_tests::ac_0004_22_last_video_is_rejected": "pass",
+    "delivery::application::connection_tests::ac_0004_23_key_is_rejected_after_stopping": "pass",
+    "delivery::application::connection_tests::ac_0004_24_key_and_device_never_disagree": "pass",
+    "delivery::application::connection_tests::ac_0004_25_switch_continues_after_a_crash": "pass",
+    "delivery::application::connection_tests::ac_0004_27_rejected_change_is_not_lost": "pass",
+    "delivery::application::connection_tests::another_device_can_be_registered_when_nothing_is_left": "pass",
+    "delivery::application::connection_tests::change_rejected_after_stopping_resumes_at_once": "pass",
+    "delivery::application::connection_tests::failed_deletion_is_tried_again_at_the_next_start": "pass",
+    "delivery::application::connection_tests::key_is_masked_in_debug": "pass",
+    "delivery::application::connection_tests::late_answer_for_the_old_key_does_not_reject_the_new_one": "pass",
+    "delivery::application::connection_tests::late_fetch_for_the_old_device_is_dropped": "pass",
+    "delivery::application::connection_tests::nothing_is_sent_with_a_rejected_key": "pass",
+    "delivery::application::connection_tests::recording_is_not_stopped_only_to_refuse_the_switch": "pass",
+    "delivery::application::connection_tests::rejected_change_is_not_given_up_for_a_switch_that_cannot_happen": "pass",
+    "delivery::application::connection_tests::switch_tells_that_sources_did_not_stop": "pass",
+    "delivery::application::connection_tests::unreadable_key_with_unsent_records_refuses_another_device": "pass",
+    "delivery::application::delivery_schedule::tests::each_work_has_its_own_interval": "pass",
+    "delivery::application::shipping_tests::ac_0002_01_server_receives_same_content": "pass",
+    "delivery::application::shipping_tests::ac_0002_02_not_confirmed_is_not_sent": "pass",
+    "delivery::application::shipping_tests::ac_0002_03_duplicate_segment": "pass",
+    "delivery::application::shipping_tests::ac_0002_04_restart_uses_same_upload_id": "pass",
+    "delivery::application::shipping_tests::ac_0002_05_backoff_doubles": "pass",
+    "delivery::application::shipping_tests::ac_0002_06_retry_after": "pass",
+    "delivery::application::shipping_tests::ac_0002_07_conflict_uses_new_id": "pass",
+    "delivery::application::shipping_tests::ac_0002_08_unsent_is_kept": "pass",
+    "delivery::application::shipping_tests::ac_0002_09_oldest_first": "pass",
+    "delivery::application::shipping_tests::ac_0002_10_skips_waiting_one": "pass",
+    "delivery::application::shipping_tests::ac_0002_11_rejected_is_listed": "pass",
+    "delivery::application::shipping_tests::ac_0002_12_three_content_failures": "pass",
+    "delivery::application::shipping_tests::ac_0002_13_expired_url_is_not_counted": "pass",
+    "delivery::application::shipping_tests::ac_0002_14_resend": "pass",
+    "delivery::application::shipping_tests::ac_0002_15_discard": "pass",
+    "delivery::application::shipping_tests::ac_0002_16_discard_while_playing": "pass",
+    "delivery::application::shipping_tests::ac_0002_17_18_retention_boundary": "pass",
+    "delivery::application::shipping_tests::ac_0002_19_pc_clock_jump": "pass",
+    "delivery::application::shipping_tests::ac_0002_20_expired_while_playing": "pass",
+    "delivery::application::shipping_tests::ac_0002_21_deletes_oldest_until_enough": "pass",
+    "delivery::application::shipping_tests::ac_0002_22_unsent_is_not_deleted_for_space": "pass",
+    "delivery::application::shipping_tests::ac_0002_23_low_space_notice_once": "pass",
+    "delivery::application::shipping_tests::ac_0002_24_delay_is_shown": "pass",
+    "delivery::application::shipping_tests::ac_0002_25_offline_is_not_delay": "pass",
+    "delivery::application::shipping_tests::ac_0002_26_key_rejected_is_not_delay": "pass",
+    "delivery::application::shipping_tests::ac_0002_27_rejected_is_not_delay": "pass",
+    "delivery::application::shipping_tests::clean_up_goes_on_past_a_file_that_cannot_be_deleted": "pass",
+    "delivery::application::shipping_tests::failures_are_remembered_across_reconnections": "pass",
+    "delivery::application::shipping_tests::latest_server_time_is_used_even_if_it_went_back": "pass",
+    "delivery::application::shipping_tests::older_content_is_dropped_at_startup": "pass",
+    "delivery::application::shipping_tests::oldest_goes_first_after_a_long_offline": "pass",
+    "delivery::application::shipping_tests::recording_without_its_file_cannot_be_sent": "pass",
+    "delivery::application::shipping_tests::unreachable_storage_backs_off": "pass",
+    "documents_are_sent_before_deleting": "pass",
+    "downloads_and_verifies_the_latest": "pass",
+    "failed_download_is_an_error": "pass",
+    "gathering::application::collection_tests::ac_0003_01_existing_files": "pass",
+    "gathering::application::collection_tests::ac_0003_02_overlapping_folders": "pass",
+    "gathering::application::collection_tests::ac_0003_03_added_extension": "pass",
+    "gathering::application::collection_tests::ac_0003_04_office_temporary": "pass",
+    "gathering::application::collection_tests::ac_0003_05_updated_file": "pass",
+    "gathering::application::collection_tests::ac_0003_06_changed_while_copying": "pass",
+    "gathering::application::collection_tests::ac_0003_07_crash_after_handing_over": "pass",
+    "gathering::application::collection_tests::ac_0003_07_crash_before_handing_over": "pass",
+    "gathering::application::collection_tests::ac_0003_08_changed_while_stopped": "pass",
+    "gathering::application::collection_tests::ac_0003_09_empty_file": "pass",
+    "gathering::application::collection_tests::ac_0003_10_too_large": "pass",
+    "gathering::application::collection_tests::ac_0003_11_only_latest_is_sent": "pass",
+    "gathering::application::collection_tests::ac_0003_12_new_upload_id_for_new_content": "pass",
+    "gathering::application::collection_tests::ac_0003_13_deleted": "pass",
+    "gathering::application::collection_tests::ac_0003_14_changed_then_deleted": "pass",
+    "gathering::application::collection_tests::ac_0003_15_disconnected": "pass",
+    "gathering::application::collection_tests::ac_0003_16_removed_from_settings": "pass",
+    "gathering::application::collection_tests::ac_0003_17_returned": "pass",
+    "gathering::application::collection_tests::ac_0003_18_deleted_while_offline": "pass",
+    "gathering::application::collection_tests::ac_0003_19_added_again": "pass",
+    "gathering::application::collection_tests::ac_0003_20_folder_not_found_waits": "pass",
+    "gathering::application::collection_tests::ac_0003_21_confirmed_gone": "pass",
+    "gathering::application::collection_tests::ac_0003_22_relocated": "pass",
+    "gathering::application::collection_tests::ac_0003_23_renamed_back": "pass",
+    "gathering::application::collection_tests::ac_0003_24_clock_goes_back": "pass",
+    "gathering::application::collection_tests::ac_0003_25_cloud_file": "pass",
+    "gathering::application::collection_tests::ac_0003_26_cloud_file_cannot_open": "pass",
+    "gathering::application::collection_tests::ac_0003_27_cloud_file_waits_for_space": "pass",
+    "gathering::application::collection_tests::ac_0003_28_recordings_first": "pass",
+    "gathering::application::collection_tests::ac_0003_29_recording_starts_during_document": "pass",
+    "gathering::application::collection_tests::ac_0003_30_task_change_is_not_blocked": "pass",
+    "gathering::application::collection_tests::ac_0003_31_one_copy_at_a_time": "pass",
+    "gathering::application::collection_tests::ac_0003_32_refused_when_nearly_full": "pass",
+    "gathering::application::collection_tests::ac_0003_33_document_refused": "pass",
+    "gathering::application::collection_tests::ac_0003_34_report_refused": "pass",
+    "gathering::application::collection_tests::ac_0003_35_removed_extension": "pass",
+    "gathering::application::collection_tests::ac_0003_36_paths_that_differ_only_in_case_are_the_same_file": "pass",
+    "gathering::application::collection_tests::ac_0003_37_same_content_is_not_sent_again": "pass",
+    "gathering::application::collection_tests::ac_0003_38_changed_while_removed": "pass",
+    "gathering::application::collection_tests::ac_0003_39_disconnected_folder_does_not_accept_the_answer": "pass",
+    "gathering::application::collection_tests::ac_0003_40_returned_after_the_answer": "pass",
+    "gathering::application::collection_tests::access_change_is_noticed_both_ways": "pass",
+    "gathering::application::collection_tests::answer_can_be_given_again_after_a_crash": "pass",
+    "gathering::application::collection_tests::collecting_waiting_documents_can_be_paused": "pass",
+    "gathering::application::collection_tests::copies_do_not_pile_up_while_handing_over_fails": "pass",
+    "gathering::application::collection_tests::failed_missing_report_is_handed_over_before_the_next_scan": "pass",
+    "gathering::application::collection_tests::folder_added_just_before_quitting_is_collected": "pass",
+    "gathering::application::collection_tests::history_deletion_can_fail_and_be_tried_again": "pass",
+    "gathering::application::collection_tests::missing_child_folder_waits_for_the_answer": "pass",
+    "gathering::application::collection_tests::missing_is_told_once_even_if_the_folder_is_added_again": "pass",
+    "gathering::application::collection_tests::relocating_to_the_same_place_keeps_the_folder": "pass",
+    "gathering::application::collection_tests::relocation_can_be_done_again_after_a_crash": "pass",
+    "gathering::application::collection_tests::removed_document_is_not_sent_after_a_crash": "pass",
+    "gathering::application::collection_tests::scan_can_be_interrupted": "pass",
+    "gathering::application::collection_tests::unreadable_files_are_not_reported_as_missing": "pass",
+    "gathering::application::collection_tests::unsent_document_is_dropped_when_it_is_no_longer_collected": "pass",
+    "gathering::application::collection_tests::unused_copies_are_deleted_at_startup": "pass",
+    "gathering::application::scan_schedule::tests::checks_access_every_minute": "pass",
+    "gathering::application::scan_schedule::tests::scans_every_hour_and_soon_after_a_change": "pass",
+    "gathering::infrastructure::folder_disk::tests::ac_0003_41_links_are_neither_collected_nor_missing": "pass",
+    "gathering::infrastructure::folder_disk::tests::change_while_copying_is_noticed": "pass",
+    "gathering::infrastructure::folder_disk::tests::lists_and_copies_files_in_subfolders": "pass",
+    "gathering::infrastructure::folder_disk::tests::missing_folder_is_told_apart_from_an_unreadable_one": "pass",
+    "gathering::infrastructure::folder_disk::tests::unreadable_subfolder_is_reported": "pass",
+    "gathering::infrastructure::folder_watcher::tests::notices_changes_except_in_its_own_folder": "pass",
+    "gathering::infrastructure::folder_watcher::tests::watches_a_recreated_folder_again": "pass",
+    "platform::japan_time::tests::date_changes_at_midnight_in_japan": "pass",
+    "player_and_settings_pages": "pass",
+    "player_explains_missing_recordings": "pass",
+    "read_failure_is_not_a_connection_failure": "pass",
+    "recording::application::tests::ac_0001_01_start_records_all_sources": "pass",
+    "recording::application::tests::ac_0001_02_rate_is_one_frame_per_second": "pass",
+    "recording::application::tests::ac_0001_03_ten_minute_cut": "pass",
+    "recording::application::tests::ac_0001_04_midnight_cut": "pass",
+    "recording::application::tests::ac_0001_05_clock_change_cuts": "pass",
+    "recording::application::tests::ac_0001_06_small_clock_change_does_not_cut": "pass",
+    "recording::application::tests::ac_0001_07_same_base_for_new_file": "pass",
+    "recording::application::tests::ac_0001_08_clock_back_keeps_ten_minutes": "pass",
+    "recording::application::tests::ac_0001_09_pause_closes_and_captures_nothing": "pass",
+    "recording::application::tests::ac_0001_10_pause_survives_restart": "pass",
+    "recording::application::tests::ac_0001_11_resume_starts": "pass",
+    "recording::application::tests::ac_0001_12_lock_and_unlock": "pass",
+    "recording::application::tests::ac_0001_13_unlock_while_paused": "pass",
+    "recording::application::tests::ac_0001_14_sleep_and_wake": "pass",
+    "recording::application::tests::ac_0001_15_boot_while_locked": "pass",
+    "recording::application::tests::ac_0001_16_shutdown_hands_over": "pass",
+    "recording::application::tests::ac_0001_17_shows_every_reason": "pass",
+    "recording::application::tests::ac_0001_18_partial_failure": "pass",
+    "recording::application::tests::ac_0001_19_all_failed": "pass",
+    "recording::application::tests::ac_0001_20_no_microphone": "pass",
+    "recording::application::tests::ac_0001_21_added_monitor": "pass",
+    "recording::application::tests::ac_0001_22_monitor_number_is_kept": "pass",
+    "recording::application::tests::ac_0001_23_microphone_change": "pass",
+    "recording::application::tests::ac_0001_24_other_sources_continue": "pass",
+    "recording::application::tests::ac_0001_25_notice_after_three_attempts": "pass",
+    "recording::application::tests::ac_0001_26_recovers": "pass",
+    "recording::application::tests::ac_0001_27_silence_is_filled": "pass",
+    "recording::application::tests::ac_0001_28_short_frame_error": "pass",
+    "recording::application::tests::ac_0001_29_long_frame_error": "pass",
+    "recording::application::tests::ac_0001_30_static_screen": "pass",
+    "recording::application::tests::ac_0001_31_recovers_after_crash": "pass",
+    "recording::application::tests::ac_0001_32_handed_over_once": "pass",
+    "recording::application::tests::ac_0001_33_discards_unplayable": "pass",
+    "recording::application::tests::ac_0001_34_storage_stop": "pass",
+    "recording::application::tests::ac_0001_35_storage_resume": "pass",
+    "recording::application::tests::ac_0001_36_storage_resume_while_paused": "pass",
+    "recording::application::tests::ac_0001_37_storage_repeats": "pass",
+    "recording::application::tests::ac_0001_41_lost_file_is_discarded_instead_of_retried_forever": "pass",
+    "recording::application::tests::ac_0001_42_sleep_without_a_notice_is_not_recorded": "pass",
+    "recording::application::tests::ac_0001_43_held_file_is_recovered_later": "pass",
+    "recording::application::tests::ac_0001_44_failing_right_after_opening_is_noticed": "pass",
+    "recording::application::tests::ac_0001_45_microphone_is_removed": "pass",
+    "recording::application::tests::failing_microphone_moves_to_the_new_device_at_once": "pass",
+    "recording::application::tests::missing_microphone_is_counted_only_while_it_is_seen": "pass",
+    "recording::application::tests::nothing_to_record_is_shown_as_stopped": "pass",
+    "recording::application::tests::pause_is_saved_again_until_it_succeeds": "pass",
+    "recording::application::tests::preparation_waits_for_hand_over": "pass",
+    "recording::application::tests::recording_started_right_after_a_cut_is_kept": "pass",
+    "recording::application::tests::renamed_monitor_is_reopened": "pass",
+    "recording::application::tests::separate_lost_recordings_are_not_joined": "pass",
+    "recording::application::tests::stop_right_after_a_cut_does_not_make_a_longer_file": "pass",
+    "recording::application::tests::unknown_audio_device_keeps_recording_and_is_shown": "pass",
+    "recording::application::tests::unknown_monitors_keep_recording_and_are_shown": "pass",
+    "recording::infrastructure::fragmented_mp4::tests::duration_written_only_in_the_header": "pass",
+    "recording::infrastructure::fragmented_mp4::tests::durations_written_per_sample": "pass",
+    "recording::infrastructure::fragmented_mp4::tests::keeps_complete_fragments_only": "pass",
+    "recording::infrastructure::fragmented_mp4::tests::nothing_playable": "pass",
+    "recording::infrastructure::monitor_id::tests::monitor_without_an_id_is_known_by_its_name": "pass",
+    "recording::infrastructure::monitor_id::tests::short_failure_is_not_taken_for_another_monitor": "pass",
+    "recording::infrastructure::picture_size::tests::keeps_ordinary_monitors_and_shrinks_large_ones": "pass",
+    "recording::infrastructure::picture_size::tests::resizes": "pass",
+    "recording::infrastructure::segment_disk::tests::unreadable_is_not_unplayable": "pass",
+    "recording::presentation::notices::tests::lost_ranges_are_listed_with_their_dates": "pass",
+    "recording_and_collection_resume_when_the_switch_fails": "pass",
+    "recording_that_cannot_be_handed_over_is_counted": "pass",
+    "refresh_button_receives_again": "pass",
+    "refused_change_is_shown_until_confirmed": "pass",
+    "rejects_what_the_publisher_did_not_sign": "pass",
+    "reopening_starts_from_today": "pass",
+    "retired_program_is_apart_from_a_new_one": "pass",
+    "retrospect::application::player_tests::ac_0008_01_in_sync": "pass",
+    "retrospect::application::player_tests::ac_0008_02_same_segment": "pass",
+    "retrospect::application::player_tests::ac_0008_03_seek": "pass",
+    "retrospect::application::player_tests::ac_0008_04_next_segment": "pass",
+    "retrospect::application::player_tests::ac_0008_05_switch_monitor": "pass",
+    "retrospect::application::player_tests::ac_0008_06_no_microphone": "pass",
+    "retrospect::application::player_tests::ac_0008_07_none": "pass",
+    "retrospect::application::player_tests::ac_0008_08_skip_gap": "pass",
+    "retrospect::application::player_tests::ac_0008_09_fast": "pass",
+    "retrospect::application::player_tests::ac_0008_10_mute": "pass",
+    "retrospect::application::player_tests::ac_0008_11_from_activity": "pass",
+    "retrospect::application::player_tests::ac_0008_12_expired_activity": "pass",
+    "retrospect::application::player_tests::ac_0008_13_crash_while_lent": "pass",
+    "retrospect::application::player_tests::ac_0008_14_late_recording": "pass",
+    "retrospect::application::player_tests::close_gives_everything_back_and_finish_returns_to_start": "pass",
+    "retrospect::application::player_tests::retry_does_not_stop_the_picture": "pass",
+    "retrospect::application::player_tests::slow_devices_start_together": "pass",
+    "retrospect::application::player_tests::unplugged_device_is_shown_and_retried": "pass",
+    "retrospect::application::player_tests::very_slow_device_is_waited_for": "pass",
+    "retrospect::application::today_tests::ac_0005_03_dates_are_separate": "pass",
+    "retrospect::application::today_tests::ac_0005_05_today_matches_server": "pass",
+    "retrospect::application::today_tests::ac_0005_06_previous_day": "pass",
+    "retrospect::application::today_tests::ac_0005_07_midnight_split": "pass",
+    "retrospect::application::today_tests::ac_0005_08_japan_time_everywhere": "pass",
+    "retrospect::application::today_tests::ac_0005_09_partial": "pass",
+    "retrospect::application::today_tests::ac_0005_10_nothing_yet": "pass",
+    "retrospect::application::today_tests::ac_0005_11_no_recordings": "pass",
+    "retrospect::application::today_tests::ac_0005_12_empty_day": "pass",
+    "retrospect::application::today_tests::ac_0005_13_cached_after_restart": "pass",
+    "retrospect::application::today_tests::ac_0005_14_never_received": "pass",
+    "retrospect::application::today_tests::ac_0005_15_refreshes_every_five_minutes": "pass",
+    "retrospect::application::today_tests::ac_0006_01_carried_over": "pass",
+    "retrospect::application::today_tests::ac_0006_02_tomorrow": "pass",
+    "retrospect::application::today_tests::ac_0006_03_sort": "pass",
+    "retrospect::application::today_tests::ac_0006_04_rollover_offline": "pass",
+    "retrospect::application::today_tests::ac_0006_05_add": "pass",
+    "retrospect::application::today_tests::ac_0006_06_trim": "pass",
+    "retrospect::application::today_tests::ac_0006_07_blank": "pass",
+    "retrospect::application::today_tests::ac_0006_08_title_limit": "pass",
+    "retrospect::application::today_tests::ac_0006_09_note_limit": "pass",
+    "retrospect::application::today_tests::ac_0006_10_emoji": "pass",
+    "retrospect::application::today_tests::ac_0006_11_order": "pass",
+    "retrospect::application::today_tests::ac_0006_12_lost_reply": "pass",
+    "retrospect::application::today_tests::ac_0006_13_move_to_tomorrow": "pass",
+    "retrospect::application::today_tests::ac_0006_14_keeps_order": "pass",
+    "retrospect::application::today_tests::ac_0006_15_done_is_kept": "pass",
+    "retrospect::application::today_tests::ac_0006_16_dismissed_is_hidden": "pass",
+    "retrospect::application::today_tests::ac_0006_17_future_done": "pass",
+    "retrospect::application::today_tests::ac_0006_18_carried_done_on_tomorrow_list": "pass",
+    "retrospect::application::today_tests::ac_0006_19_past_done_dismissed": "pass",
+    "retrospect::application::today_tests::ac_0006_20_undo_restores_date": "pass",
+    "retrospect::application::today_tests::ac_0006_21_undo_dismiss_of_done": "pass",
+    "retrospect::application::today_tests::ac_0006_22_reopen_done": "pass",
+    "retrospect::application::today_tests::ac_0006_23_reopen_dismissed": "pass",
+    "retrospect::application::today_tests::ac_0006_24_applied_is_kept": "pass",
+    "retrospect::application::today_tests::ac_0006_25_stale_list": "pass",
+    "retrospect::application::today_tests::ac_0006_26_refused_is_shown": "pass",
+    "retrospect::application::today_tests::ac_0006_27_next_change_is_sent": "pass",
+    "retrospect::application::today_tests::ac_0006_28_acknowledge": "pass",
+    "retrospect::application::today_tests::ac_0006_29_survives_kill": "pass",
+    "retrospect::application::today_tests::ac_0006_30_new_candidate_appears": "pass",
+    "retrospect::application::today_tests::ac_0006_31_cached_list": "pass",
+    "retrospect::application::today_tests::ac_0006_32_never_received_list": "pass",
+    "retrospect::application::today_tests::ac_0007_01_results_in_order": "pass",
+    "retrospect::application::today_tests::ac_0007_02_trimmed_text": "pass",
+    "retrospect::application::today_tests::ac_0007_03_zero": "pass",
+    "retrospect::application::today_tests::ac_0007_05_blank": "pass",
+    "retrospect::application::today_tests::ac_0007_06_long": "pass",
+    "retrospect::application::today_tests::ac_0007_09_offline": "pass",
+    "retrospect::application::today_tests::change_applied_while_reading_is_not_lost": "pass",
+    "retrospect::application::today_tests::refreshes_as_soon_as_it_is_online_again": "pass",
+    "retrospect::application::today_tests::refreshes_when_the_date_changes": "pass",
+    "retrospect::application::today_tests::refused_addition_is_added_by_next_change": "pass",
+    "retrospect::application::today_tests::selected_day_becomes_today": "pass",
+    "retrospect::application::today_tests::undo_can_be_retried_when_it_was_not_saved": "pass",
+    "retrospect::application::today_tests::undo_is_offered_only_for_a_while": "pass",
+    "sent_content_is_the_recorded_file": "pass",
+    "setup_pages": "pass",
+    "tasks_can_be_completed_and_undone": "pass",
+    "too_many_requests_is_followed": "pass",
+    "upkeep::application::uninstall_tests::data_folder_is_kept_or_retried": "pass",
+    "upkeep::application::uninstall_tests::failed_deletion_is_explained": "pass",
+    "upkeep::application::uninstall_tests::failed_uninstall_can_be_done_again": "pass",
+    "upkeep::application::update_tests::ac_0009_01_newer": "pass",
+    "upkeep::application::update_tests::ac_0009_02_older": "pass",
+    "upkeep::application::update_tests::ac_0009_03_unreachable": "pass",
+    "upkeep::application::update_tests::ac_0009_04_bad_signature": "pass",
+    "upkeep::application::update_tests::ac_0009_05_good_signature": "pass",
+    "upkeep::application::update_tests::ac_0009_06_locked": "pass",
+    "upkeep::application::update_tests::ac_0009_07_not_locked_for_a_day": "pass",
+    "upkeep::application::update_tests::ac_0009_08_not_closed": "pass",
+    "upkeep::application::update_tests::ac_0009_09_waits_a_day_after_giving_up": "pass",
+    "upkeep::application::update_tests::ac_0009_11_installer_fails": "pass",
+    "upkeep::application::update_tests::ac_0009_12_runs_for_a_minute": "pass",
+    "upkeep::application::update_tests::ac_0009_13_new_version_crashes": "pass",
+    "upkeep::application::update_tests::ac_0009_14_three_failures": "pass",
+    "upkeep::application::update_tests::ac_0009_15_retry_interval": "pass",
+    "upkeep::application::update_tests::ac_0009_16_superseded": "pass",
+    "upkeep::application::update_tests::ac_0009_17_installer_changed_after_download_is_not_started": "pass",
+    "upkeep::application::update_tests::installed_by_hand_is_not_replaced_by_older": "pass",
+    "upkeep::application::update_tests::installer_changed_while_preparing_is_not_started": "pass",
+    "upkeep::application::update_tests::next_update_waits_until_the_last_one_is_confirmed": "pass",
+    "upkeep::application::update_tests::something_is_started_even_if_restoring_fails": "pass",
+    "upkeep::application::update_tests::tries_again_after_a_day_in_the_same_lock": "pass",
+    "upkeep::application::update_tests::unlocking_stops_the_preparation": "pass",
+    "upkeep::application::update_tests::update_does_not_start_while_the_lock_is_unknown": "pass",
+    "upkeep::application::update_tests::versions_are_compared_as_numbers": "pass"
+  },
+  "env": "linux/x86_64",
+  "evidence": {
+    "ac_0001_38_quit_agreed": "2026-12-28 06:04:03.586 通知：サーバーを登録してください\n2026-12-28 06:04:03.646 通知：マイクの音を記録できません\n2026-12-28 06:04:03.852 終了しました\n実際: 終了する=true、終了した=true、渡した録画=1",
+    "ac_0001_39_quit_cancelled": "2026-12-28 06:04:03.586 通知：サーバーを登録してください\n2026-12-28 06:04:03.646 通知：マイクの音を記録できません\n実際: 終了する=false、途中で閉じた録画=0、1 つの録画の長さ=20 秒",
+    "ac_0001_40_pause_from_tray": "2026-12-28 06:04:03.586 通知：サーバーを登録してください\n実際: 停止中か、メニューの項目=[(true, \"記録を再開する\"), (false, \"記録を一時停止する\")]",
+    "ac_0002_24_delay_offline_and_key_are_told_apart": "2026-12-28 06:04:03.593 通知：サーバーを登録してください\n2026-12-28 06:04:03.744 通知：マイクの音を記録できません\n実際: 接続できている=送信が遅れています。15 分を過ぎた記録が 2 件あります。\n実際: 接続できない=サーバーに接続できません（送信待ち 2 件）。接続できたら、自動で送ります。\n2026-12-28 06:04:04.111 通知：鍵が無効になりました\n実際: 鍵が無効=鍵が無効になったため、送信を停止しています（送信待ち 2 件）。／鍵が無効になったため、送信を停止しています（送信待ち 2 件）。",
+    "ac_0002_27_rejected_is_not_shown_as_delay": "2026-12-28 06:04:03.593 通知：サーバーを登録してください\n2026-12-28 06:04:03.725 通知：マイクの音を記録できません\n2026-12-28 06:04:03.769 通知：送信できない記録があります\n実際: 送信できない記録が 1 件あります。",
+    "ac_0004_04_input_is_kept": "2026-12-28 06:04:03.593 通知：サーバーを登録してください\n実際: 登録=Unregistered、残っている文字の数=[15, 41]",
+    "ac_0004_08_tray_shows_key_switch": "2026-12-28 06:04:03.919 通知：サーバーを登録してください\n実際: アイコンの説明=\"Kenbun：停止中\\n鍵の切り替えの準備をしています\"",
+    "ac_0004_11_switch_sends_all_documents_again": "実際: 前の一覧が消えた=true、切り替える前=[(\"b2cab462-e74c-4618-8b56-1285aa7f6395\", \"/tmp/.tmp3I05my/work/a.txt\"), (\"2b7304c4-7470-4602-bea0-805bd97aa342\", \"/tmp/.tmp3I05my/work/b.txt\")]、後=[(\"0a64af04-a1ff-4ddc-b35c-8dd6e0be079a\", \"/tmp/.tmp3I05my/work/a.txt\"), (\"f93be854-ad47-427b-a654-c028280bb398\", \"/tmp/.tmp3I05my/work/b.txt\")]",
+    "ac_0004_14_key_is_not_stored_in_plain_text": "実際: 調べたファイル=8、ログを含む=true、鍵を含むファイル=[]",
+    "ac_0004_15_upload_has_no_authorization": "実際: アップロードの要求=1、Authorization のある要求=0",
+    "ac_0004_16_key_is_never_shown": "2026-12-28 06:04:03.953 通知：サーバーを登録してください\n2026-12-28 06:04:04.022 通知：マイクの音を記録できません\n実際: 登録済みと PC の名前の表示=true、鍵の表示=false",
+    "ac_0004_17_unverifiable_certificate": "実際: 結果=Refused(\"サーバーの証明書を検証できないため、接続をやめました\")、サーバーに届いた要求=0",
+    "ac_0004_19_task_changes_stop_too": "実際: 無効になった後の要求=0、残っている変更=1",
+    "ac_0004_21_unregistered_prompt_is_shown": "2026-12-28 06:04:03.953 通知：サーバーを登録してください\n2026-12-28 06:04:04.014 通知：マイクの音を記録できません\n実際: Kenbun は、画面・PC の音・マイクの音を記録します（いつでも一時停止できます）。サーバーを登録すると、送信して解析します。送信待ち 1 件。／登録する／Kenbun は、画面・PC の音・マイクの音を記録します（いつでも一時停止できます）。サーバーを登録すると、送信して解析します。送信待ち 1 件。／サーバーを登録すると表示されます／上の欄から、今すぐ追加できます。\nサーバーを登録すると、解析で見つかった候補も並びます。、記録=Recording",
+    "ac_0004_24_previous_device_continues_after_a_crash": "実際: PC=PC-A、記録=RecordingState { stop_reasons: {}, failing: [], active: 1 }、資料=[(\"65309c4f-d463-455a-bbb0-9e79a3bf8bbe\", \"/tmp/.tmpeMXLVz/work/a.txt\"), (\"ef2034c4-fff4-42ed-aab8-05d55a0005dc\", \"/tmp/.tmpeMXLVz/work/b.txt\")]",
+    "ac_0004_25_switch_is_finished_after_a_crash": "実際: PC=PC-B、前の結果の削除=true、資料=[(\"36c89839-c44c-469a-8eb2-4ed048980f80\", \"/tmp/.tmpRutc0S/work/a.txt\"), (\"bdd44650-15da-4c21-b4f2-da15c338366d\", \"/tmp/.tmpRutc0S/work/a.txt\")]",
+    "ac_0004_26_recording_continues_when_the_switch_is_refused": "実際: Refused(\"今の PC の鍵が無効で、送れていないものが 1 件残っているため、切り替えられません。今の PC の鍵を再発行して登録するか、アンインストールして残りの削除を選んでください\")、記録=RecordingState { stop_reasons: {}, failing: [], active: 1 }、送るもの=0",
+    "ac_0005_01_one_screen": "2026-12-28 06:04:03.995 通知：サーバーを登録してください\n2026-12-28 06:04:04.071 通知：マイクの音を記録できません\n実際: 行った作業=2 件、やるべき作業=3 件、開く操作=[\"検索する\", \"録画を見る\", \"設定\"]",
+    "ac_0005_02_single_window_comes_to_front": "2026-12-28 06:04:04.011 通知：サーバーを登録してください\n実際: 1 回目：画面の数=1、手前に表示=true\n実際: 2 回目：画面の数=1、手前に表示=true",
+    "ac_0005_04_theme_follows_windows": "2026-12-28 06:04:04.031 通知：サーバーを登録してください\n実際: 背景の色 ライト=#F4_F6_F7_FF、変えた後=#15_19_1C_FF",
+    "ac_0006_07_blank_title_is_explained": "2026-12-28 06:04:04.290 通知：サーバーを登録してください\n2026-12-28 06:04:04.368 通知：マイクの音を記録できません\n実際: 説明の表示=true、変更の数=0\n実際: 追加した作業=[(\"電話する\", \"午後に\")]",
+    "ac_0007_04_unknown_kind_is_skipped": "実際: 表示する結果=[\"見積もり\", \"見積書.xlsx\"]",
+    "ac_0007_07_missing_source": "2026-12-28 06:04:04.293 通知：サーバーを登録してください\n2026-12-28 06:04:04.368 通知：マイクの音を記録できません\n実際: 元の場所に無いの表示=true、開く操作が選べない（資料ごと）=[false, true]\n実際: 表示された内容=[\"見積書の作成\", \"3 社分の見積もりを比べた。\", \"1 月 15 日（金） 17:00 〜 17:20\", \"見積書.xlsx\", \"保守費用 120,000 円\", \"C:\\\\仕事\\\\見積書.xlsx\"]",
+    "ac_0007_08_reveal_in_folder": "2026-12-28 06:04:04.365 通知：サーバーを登録してください\n2026-12-28 06:04:04.436 通知：マイクの音を記録できません\n実際: 選択して開いた資料=[\"C:\\\\仕事\\\\見積書.xlsx\"]",
+    "ac_0007_09_input_is_kept_when_offline": "2026-12-28 06:04:04.504 通知：サーバーを登録してください\n2026-12-28 06:04:04.550 通知：マイクの音を記録できません\n実際: 説明=\"サーバーに接続できないため、検索できません\"、入力欄=Some(\"見積\")",
+    "ac_0009_10_settings_survive_update": "2026-12-28 06:04:34.768 通知：サーバーを登録してください\n2026-12-28 06:04:34.941 終了しました\n実際: 成功した更新：停止の理由={PausedByUser}、未送信の録画=2、フォルダー=1、登録済みの PC=PC-A、前のバージョン=true\n2026-12-28 06:04:35.650 通知：サーバーを登録してください\n2026-12-28 06:04:35.746 終了しました\n実際: 失敗して前のバージョンに戻った更新：停止の理由={PausedByUser}、未送信の録画=2、フォルダー=1、登録済みの PC=PC-A、前のバージョン=true",
+    "ac_0010_01_no_admin_rights": "実際: 権限=asInvoker、保存先が利用者のフォルダーの中=true",
+    "ac_0010_02_autostart_after_install": "実際: 自動起動の登録=[\"\\\"/tmp/.tmpJZLZp7/Programs/Kenbun/kenbun.exe\\\" --background\"]",
+    "ac_0010_03_no_autostart_after_uninstall": "2026-12-28 06:03:51.072 通知：サーバーを登録してください\n実際: 自動起動の登録=[]、残っている登録=0",
+    "ac_0010_04_everything_is_sent_then_deleted": "2026-12-28 06:03:51.072 通知：サーバーを登録してください\n2026-12-28 06:03:51.222 通知：マイクの音を記録できません\n実際: 結果=Uninstalled、送られたもの=[\"document\", \"screen_video\"]、残ったファイル=[]\n2026-12-28 06:03:51.414 通知：サーバーを登録してください",
+    "ac_0010_05_unfinished_file_is_counted": "2026-12-28 06:03:51.075 通知：サーバーを登録してください\n2026-12-28 06:03:51.183 通知：マイクの音を記録できません\n実際: 残り=Remaining { videos: 1, audios: 0, task_changes: 0, rejected_changes: 0 }、閉じた録画の長さ=13 秒、大きさ=927（書けていた分 927）",
+    "ac_0010_06_gives_up_after_two_minutes": "2026-12-28 06:03:51.075 通知：サーバーを登録してください\n実際: かかった時間=120 秒、残り=録画 1 件",
+    "ac_0010_07_counts_are_shown": "2026-12-28 06:03:51.075 通知：サーバーを登録してください\n2026-12-28 06:03:51.255 通知：マイクの音を記録できません\n2026-12-28 06:03:51.332 通知：送信できない記録があります\n実際: 残り=Remaining { videos: 2, audios: 1, task_changes: 1, rejected_changes: 0 }、文=サーバーに反映されていないものが残っています：録画 2 件・録音 1 件・やるべき作業の変更 1 件。\n残すと、もう一度インストールして同じ PC の鍵を登録するまで送られません。\n保存先：/tmp/.tmp8k82di/Kenbun",
+    "ac_0010_08_keep": "2026-12-28 06:03:51.077 通知：サーバーを登録してください\n2026-12-28 06:03:51.255 通知：マイクの音を記録できません\n2026-12-28 06:03:51.327 通知：送信できない記録があります\n実際: 残り=Remaining { videos: 2, audios: 1, task_changes: 1, rejected_changes: 0 }、録画と録音のファイル=4→3、鍵のファイル=false",
+    "ac_0010_09_delete": "2026-12-28 06:03:51.338 通知：サーバーを登録してください\n2026-12-28 06:03:51.484 通知：マイクの音を記録できません\n2026-12-28 06:03:51.578 通知：送信できない記録があります\n実際: 録画と録音のファイル=0、鍵のファイル=false、反映していない変更=0",
+    "ac_0010_10_cancel": "2026-12-28 06:03:51.451 通知：サーバーを登録してください\n2026-12-28 06:03:51.614 通知：マイクの音を記録できません\n2026-12-28 06:03:51.689 通知：送信できない記録があります\n実際: 確認の間の停止=true、やめた後の停止の理由={}、記録しているもの=1、ファイル=4→5、鍵=true\n2026-12-28 06:03:51.759 終了しました\n実際: 開き直した後の停止の理由={}、記録しているもの=1",
+    "ac_0010_11_continue_after_reinstall": "2026-12-28 06:03:51.506 通知：サーバーを登録してください\n2026-12-28 06:03:51.831 通知：サーバーを登録してください\n実際: 送られた upload_id が同じ=true、変更の要求=1 回、題名=\"見積書を直す\"",
+    "ac_0010_12_documents_are_collected_again": "2026-12-28 06:03:51.566 通知：サーバーを登録してください\n2026-12-28 06:03:51.837 通知：サーバーを登録してください\n実際: 送られた資料=1、内容=打ち合わせ",
+    "ac_0010_13_other_key_is_refused": "2026-12-28 06:03:51.625 通知：サーバーを登録してください\n2026-12-28 06:03:51.870 通知：サーバーを登録してください\n実際: 結果=Refused(\"PC-A の記録が 1 件残っているため、登録できません。PC-A の鍵を登録するか、アンインストールして残りの削除を選んでください\")、登録=false",
+    "ac_0010_14_rejected_change_is_asked": "2026-12-28 06:03:51.911 通知：サーバーを登録してください\n2026-12-28 06:03:52.008 通知：やるべき作業の変更を反映できませんでした\n2026-12-28 06:03:52.299 通知：サーバーを登録してください\n実際: 残り=Remaining { videos: 0, audios: 0, task_changes: 0, rejected_changes: 1 }、残した後=1、削除した後=0",
+    "activity_without_recording_cannot_be_played": "2026-12-28 06:04:04.884 通知：サーバーを登録してください\n2026-12-28 06:04:04.934 通知：マイクの音を記録できません\n実際: 再生のボタン=false、「録画なし」の表示=true",
+    "delivery::application::connection_tests::ac_0004_01_valid_key": "実際: 結果=Registered { device_name: \"PC-A\" }、送った件数=1",
+    "delivery::application::connection_tests::ac_0004_02_invalid_key": "実際: 結果=Refused(\"この鍵は無効です。サーバーで発行した鍵か確認してください\")、保存した鍵=false",
+    "delivery::application::connection_tests::ac_0004_03_short_key": "実際: 結果=Refused(\"鍵の形が違います。英数字と - _ の、32〜256 字です\")、保存した鍵=false",
+    "delivery::application::connection_tests::ac_0004_04_unreachable": "実際: 結果=Refused(\"サーバーに接続できません。ホスト名とネットワークを確認してください\")、保存した鍵=false",
+    "delivery::application::connection_tests::ac_0004_05_send_first_then_switch": "実際: SendingFirst { unsent: 2 } → SendingLast { unsent: 0 } → SendingLast { unsent: 1 } → Done { device_name: \"PC-B\" }、送り元=[\"PC-A\", \"PC-A\", \"PC-A\"]、操作=[\"停止\", \"履歴の削除\", \"再開\"]",
+    "delivery::application::connection_tests::ac_0004_06_gives_up_after_two_minutes": "実際: 直前=SendingLast { unsent: 1 }、2 分=NotSwitched(\"2 分以内に送り終えられなかったため、切り替えませんでした。残りは 1 件です\")、鍵=PC-A、操作=[\"停止\", \"再開\"]",
+    "delivery::application::connection_tests::ac_0004_07_cancel": "実際: 鍵=PC-A、操作=[]、送った件数=10 → 11",
+    "delivery::application::connection_tests::ac_0004_09_rejected_recording_blocks": "実際: NotSwitched(\"送信できない記録が 1 件あります。先に、もう一度送るか削除してください\")、鍵=PC-A、操作=[]",
+    "delivery::application::connection_tests::ac_0004_10_old_key_is_invalid": "実際: Refused(\"今の PC の鍵が無効で、送れていないものが 2 件残っているため、切り替えられません。今の PC の鍵を再発行して登録するか、アンインストールして残りの削除を選んでください\")、鍵=PC-A",
+    "delivery::application::connection_tests::ac_0004_11_switch_clears_results": "実際: Some(Done { device_name: \"PC-B\" })、一覧=None、操作=[\"停止\", \"履歴の削除\", \"再開\"]",
+    "delivery::application::connection_tests::ac_0004_12_same_name_other_device": "実際: Some(NotSwitched(\"送信できない記録が 1 件あります。先に、もう一度送るか削除してください\"))",
+    "delivery::application::connection_tests::ac_0004_13_reissued_key": "実際: Registered { device_name: \"PC-A\" }、送った upload_id=[\"abf5d6d1-8da5-42e0-9b50-c5da38911933\", \"a10c025e-6784-4ccb-92cc-6efafb00cb52\"]",
+    "delivery::application::connection_tests::ac_0004_18_plain_http_url": "実際: 呼び出し=[\"start\"]",
+    "delivery::application::connection_tests::ac_0004_19_unauthorized_stops": "実際: 通知=[KeyRejected]、残り=3、記録と収集への操作=[]",
+    "delivery::application::connection_tests::ac_0004_20_replaced_key_continues": "実際: 送った件数=3、残り=0",
+    "delivery::application::connection_tests::ac_0004_21_unregistered_prompt": "実際: 通知=[RegistrationNeeded]、状態=Unregistered、送信待ち=1",
+    "delivery::application::connection_tests::ac_0004_22_last_video_is_rejected": "実際: NotSwitched(\"送信できない記録が 1 件あります。先に、もう一度送るか削除してください\")、鍵=PC-A、操作=[\"停止\", \"再開\"]",
+    "delivery::application::connection_tests::ac_0004_23_key_is_rejected_after_stopping": "実際: NotSwitched(\"今の PC の鍵が無効で、送れていないものが 1 件残っているため、切り替えられません。今の PC の鍵を再発行して登録するか、アンインストールして残りの削除を選んでください\")、鍵=PC-A、残り=1、操作=[\"停止\", \"再開\"]",
+    "delivery::application::connection_tests::ac_0004_24_key_and_device_never_disagree": "実際: 保存できた回数=0：NotSwitched(\"鍵を保存できませんでした。書き込めません\")、PC=PC-A\n実際: 保存できた回数=1：NotSwitched(\"鍵を保存できませんでした。書き込めません\")、PC=PC-A\n実際: 保存できた回数=2：Done { device_name: \"PC-B\" }、PC=PC-B",
+    "delivery::application::connection_tests::ac_0004_25_switch_continues_after_a_crash": "実際: PC=PC-B、依頼=[\"履歴の削除\"]",
+    "delivery::application::connection_tests::ac_0004_27_rejected_change_is_not_lost": "実際: 反映されなかったやるべき作業の変更が 1 件あり、まだ確認していません。先に、やるべき作業の一覧で内容を見て「確認した」を押してください、残っている変更=1",
+    "delivery::application::shipping_tests::ac_0002_01_server_receives_same_content": "実際: 受け取った数=3\n実際: v=Recording { kind: ScreenVideo, started_at: 2026-01-05T00:03:20.123Z, ended_at: 2026-01-05T00:09:20.123Z, monitor_number: Some(1) }\n実際: s=Recording { kind: SystemAudio, started_at: 2026-01-05T00:03:20.123Z, ended_at: 2026-01-05T00:09:20.123Z, monitor_number: None }\n実際: m=Recording { kind: MicrophoneAudio, started_at: 2026-01-05T00:03:20.456Z, ended_at: 2026-01-05T00:09:20.456Z, monitor_number: None }",
+    "delivery::application::shipping_tests::ac_0002_02_not_confirmed_is_not_sent": "実際: 答えの後の状態=Waiting、呼び出し=[\"start\", \"put\", \"complete\", \"start\", \"put\", \"complete\"]、最後の状態=Sent",
+    "delivery::application::shipping_tests::ac_0002_03_duplicate_segment": "実際: 受け取った数=1",
+    "delivery::application::shipping_tests::ac_0002_04_restart_uses_same_upload_id": "実際: upload_id=[\"c8910dad-f22b-4894-9551-7e16320f2fc3\", \"c8910dad-f22b-4894-9551-7e16320f2fc3\"]、受け取った数=1",
+    "delivery::application::shipping_tests::ac_0002_05_backoff_doubles": "実際: 待ち時間（秒）=[10, 20, 40, 80, 160, 320, 600, 600, 600, 600]",
+    "delivery::application::shipping_tests::ac_0002_06_retry_after": "実際: 送った時点（ms）=[0, 30000]",
+    "delivery::application::shipping_tests::ac_0002_07_conflict_uses_new_id": "実際: upload_id=[(\"bd05066e-4ed4-46b3-b2ef-db41f15f356f\", 0), (\"eda24514-e86a-47ba-8156-e27b0e11e8aa\", 0)]、受け取った数=1",
+    "delivery::application::shipping_tests::ac_0002_08_unsent_is_kept": "実際: 残っている録画=[\"old\"]",
+    "delivery::application::shipping_tests::ac_0002_09_oldest_first": "実際: 受け取った順=[\"a の内容\", \"b の内容\", \"c の内容\"]",
+    "delivery::application::shipping_tests::ac_0002_10_skips_waiting_one": "実際: a=Waiting、b=Sent",
+    "delivery::application::shipping_tests::ac_0002_11_rejected_is_listed": "実際: 通知=[RecordingRejected { kind: ScreenVideo, started_at: 2026-01-05T00:00:00Z, reason: \"サーバーが受け付けませんでした（400）：だめ\" }]、一覧=日時 2026-01-05 00:00:00 UTC・種類 ScreenVideo・理由 サーバーが受け付けませんでした（400）：だめ",
+    "delivery::application::shipping_tests::ac_0002_12_three_content_failures": "実際: 1 回目=Waiting、70 秒後=Waiting、1 時間後の一覧=1、始めた回数=5",
+    "delivery::application::shipping_tests::ac_0002_13_expired_url_is_not_counted": "実際: 始めた回数=5、状態=Sent",
+    "delivery::application::shipping_tests::ac_0002_14_resend": "実際: 選んだ直後=Waiting、その後=Sent",
+    "delivery::application::shipping_tests::ac_0002_15_discard": "実際: 結果=Ok(())、ファイル=0、一覧=0",
+    "delivery::application::shipping_tests::ac_0002_16_discard_while_playing": "実際: 再生中=Err(Playing)、残っているファイル=1、閉じた後=Ok(())",
+    "delivery::application::shipping_tests::ac_0002_17_18_retention_boundary": "実際: サーバーの日時=2026-01-12T09:09:59.999+09:00、残っている数=1\n実際: サーバーの日時=2026-01-12T09:09:00+09:00、残っている数=1\n実際: サーバーの日時=2026-01-12T09:10:00+09:00、残っている数=0",
+    "delivery::application::shipping_tests::ac_0002_19_pc_clock_jump": "実際: 残っている録画=[\"v\"]",
+    "delivery::application::shipping_tests::ac_0002_20_expired_while_playing": "実際: 再生中=1、閉じた後=0",
+    "delivery::application::shipping_tests::ac_0002_21_deletes_oldest_until_enough": "実際: 残っている録画=[\"b\", \"c\"]、空き=20 GB",
+    "delivery::application::shipping_tests::ac_0002_22_unsent_is_not_deleted_for_space": "実際: 残っている録画=[\"v\"]",
+    "delivery::application::shipping_tests::ac_0002_23_low_space_notice_once": "実際: 通知=[LowSpace]",
+    "delivery::application::shipping_tests::ac_0002_24_delay_is_shown": "実際: 接続=Online、遅れ=2 件",
+    "delivery::application::shipping_tests::ac_0002_25_offline_is_not_delay": "実際: 接続=Offline、遅れ=0、送信待ち=3",
+    "delivery::application::shipping_tests::ac_0002_26_key_rejected_is_not_delay": "実際: 接続=KeyRejected、遅れ=0、送信待ち=3",
+    "delivery::application::shipping_tests::ac_0002_27_rejected_is_not_delay": "実際: 遅れ=0、送信できない=1",
+    "gathering::application::collection_tests::ac_0003_01_existing_files": "実際: 集めた資料=[(\"C:\\\\work\\\\a.txt\", \"a\"), (\"C:\\\\work\\\\sub\\\\b.XLSX\", \"b\")]",
+    "gathering::application::collection_tests::ac_0003_02_overlapping_folders": "実際: 集めた資料=[(\"C:\\\\work\\\\sub\\\\b.txt\", \"b\")]",
+    "gathering::application::collection_tests::ac_0003_03_added_extension": "実際: 加える前=0、加えた後=[(\"C:\\\\work\\\\d.pdf\", \"d\")]",
+    "gathering::application::collection_tests::ac_0003_04_office_temporary": "実際: 集めた資料=[]",
+    "gathering::application::collection_tests::ac_0003_05_updated_file": "実際: Received { request: UploadRequest { upload_id: \"d028fc7d-f2e4-4e8f-933b-e6c6725914fe\", size_bytes: 3, sha256: \"sha256(後)\", subject: Document { source_path: \"C:\\\\work\\\\a.txt\", modified_at: 2026-01-05T01:00:02Z, observed_at: 2026-01-05T01:00:03Z }, file: \"copy-2\" }, content: \"後\" }",
+    "gathering::application::collection_tests::ac_0003_06_changed_while_copying": "実際: [(\"C:\\\\work\\\\a.xlsx\", \"変わった後\")]",
+    "gathering::application::collection_tests::ac_0003_07_crash_after_handing_over": "実際: 資料=[(\"C:\\\\work\\\\b.txt\", \"b\"), (\"C:\\\\work\\\\a.txt\", \"a\")]、無くなったもの=[\"C:\\\\work\\\\b.txt\"]",
+    "gathering::application::collection_tests::ac_0003_07_crash_before_handing_over": "実際: 資料=[(\"C:\\\\work\\\\b.txt\", \"b\"), (\"C:\\\\work\\\\a.txt\", \"a\")]、無くなったもの=[\"C:\\\\work\\\\b.txt\"]",
+    "gathering::application::collection_tests::ac_0003_08_changed_while_stopped": "実際: [(\"C:\\\\work\\\\a.txt\", \"前\"), (\"C:\\\\work\\\\a.txt\", \"後\")]",
+    "gathering::application::collection_tests::ac_0003_09_empty_file": "実際: []",
+    "gathering::application::collection_tests::ac_0003_10_too_large": "実際: 資料=[]、通知=[TooLarge { path: \"C:\\\\work\\\\f.csv\" }]",
+    "gathering::application::collection_tests::ac_0003_11_only_latest_is_sent": "実際: [(\"C:\\\\work\\\\a.txt\", \"4\")]",
+    "gathering::application::collection_tests::ac_0003_12_new_upload_id_for_new_content": "実際: 送った upload_id=[(\"205ed91b-3db7-4830-8ac2-34ba0ece0214\", 2000), (\"3dbf4dcc-c4c9-4b5e-a222-339178e2ebcd\", 602000)]、資料=[(\"C:\\\\work\\\\a.txt\", \"後\")]",
+    "gathering::application::collection_tests::ac_0003_13_deleted": "実際: [\"C:\\\\work\\\\a.txt\"]",
+    "gathering::application::collection_tests::ac_0003_14_changed_then_deleted": "実際: 資料=[(\"C:\\\\work\\\\a.txt\", \"a\")]、無くなったもの=[\"C:\\\\work\\\\a.txt\"]",
+    "gathering::application::collection_tests::ac_0003_15_disconnected": "実際: 無くなったもの=[]、表示=Some(\"開けません。接続できるようになったら、続きを集めます\")、通知=[]",
+    "gathering::application::collection_tests::ac_0003_16_removed_from_settings": "実際: 無くなったもの=[]、フォルダー=0",
+    "gathering::application::collection_tests::ac_0003_17_returned": "実際: 資料=[(\"C:\\\\work\\\\a.txt\", \"a\"), (\"C:\\\\work\\\\a.txt\", \"a\")]、upload_id=[(\"41355286-9072-4849-9ff6-9c4e1721b733\", 1000), (\"31555b45-9328-4f30-900e-219c8255e6a2\", 3000)]",
+    "gathering::application::collection_tests::ac_0003_18_deleted_while_offline": "実際: [(\"C:\\\\work\\\\a.txt\", 2026-01-05T01:00:02Z)]、確認した日時=2026-01-05 01:00:02 UTC",
+    "gathering::application::collection_tests::ac_0003_19_added_again": "実際: 除いている間=0、再び設定した後=[\"C:\\\\work\\\\a.txt\"]",
+    "gathering::application::collection_tests::ac_0003_20_folder_not_found_waits": "実際: 通知=[FolderNotFound { path: \"C:\\\\work\" }]、表示=Some(\"見つかりません。移動か削除をしたときは、下から選んでください\")、無くなったもの=[]",
+    "gathering::application::collection_tests::ac_0003_21_confirmed_gone": "実際: 無くなったもの=[\"C:\\\\work\\\\a.txt\", \"C:\\\\work\\\\b.txt\", \"C:\\\\work\\\\c.txt\"]、フォルダー=0",
+    "gathering::application::collection_tests::ac_0003_22_relocated": "実際: 無くなったもの=[\"C:\\\\work\\\\a.txt\", \"C:\\\\work\\\\b.txt\", \"C:\\\\work\\\\c.txt\"]、資料=[(\"C:\\\\work\\\\a.txt\", \"a\"), (\"C:\\\\work\\\\b.txt\", \"b\"), (\"C:\\\\work\\\\c.txt\", \"c\"), (\"C:\\\\moved\\\\a.txt\", \"a\"), (\"C:\\\\moved\\\\b.txt\", \"b\"), (\"C:\\\\moved\\\\c.txt\", \"c\")]、upload_id の数=6",
+    "gathering::application::collection_tests::ac_0003_23_renamed_back": "実際: 表示=None、資料=3",
+    "gathering::application::collection_tests::ac_0003_24_clock_goes_back": "実際: Document { source_path: \"C:\\\\work\\\\a.txt\", modified_at: 2026-01-05T00:00:01Z, observed_at: 2026-01-05T01:00:00.001Z }",
+    "gathering::application::collection_tests::ac_0003_25_cloud_file": "実際: 開いた=[\"C:\\\\work\\\\g.docx\"]、資料=[(\"C:\\\\work\\\\g.docx\", \"g\")]",
+    "gathering::application::collection_tests::ac_0003_26_cloud_file_cannot_open": "実際: 1 回目=[(\"C:\\\\work\\\\a.txt\", \"a\")]、次=[(\"C:\\\\work\\\\a.txt\", \"a\"), (\"C:\\\\work\\\\g.docx\", \"g\")]",
+    "gathering::application::collection_tests::ac_0003_27_cloud_file_waits_for_space": "実際: 開いた=[]、待っている資料=1",
+    "gathering::application::collection_tests::ac_0003_28_recordings_first": "実際: 始めた順の先頭=[\"Recording\", \"Recording\", \"Document \"]、同時に送った資料の最大=1、資料=100",
+    "gathering::application::collection_tests::ac_0003_29_recording_starts_during_document": "実際: 先に始めた=Document { source_path: \"C:\\\\work\\\\a.txt\", observed_at: 2026-01-05T01:00:01Z }、続けて始めた=Recording(\"v\")",
+    "gathering::application::collection_tests::ac_0003_30_task_change_is_not_blocked": "実際: 送信中の録画=1、反映した変更=1",
+    "gathering::application::collection_tests::ac_0003_31_one_copy_at_a_time": "実際: 待っている資料の数=[2, 1, 0]、資料=3",
+    "gathering::application::collection_tests::ac_0003_32_refused_when_nearly_full": "実際: 資料=0、待っている資料=1",
+    "gathering::application::collection_tests::ac_0003_33_document_refused": "実際: コピー=0、通知=[DocumentRejected { source_path: \"C:\\\\work\\\\a.txt\", reason: \"大きさが上限（5,000,000,000 バイト）を超えています\" }]",
+    "gathering::application::collection_tests::ac_0003_34_report_refused": "実際: 伝えた回数=1、通知=[MissingReportRejected { source_path: \"C:\\\\work\\\\a.txt\", reason: \"サーバーが受け付けませんでした（400）：だめ\" }]",
+    "gathering::application::collection_tests::ac_0003_35_removed_extension": "実際: 初期値で集めた数=7、除いた後に送られた資料の合計=7、無いという通知=0",
+    "gathering::application::collection_tests::ac_0003_36_paths_that_differ_only_in_case_are_the_same_file": "実際: 送った数=1、無いと伝えたパス=[\"C:\\\\work\\\\a.txt\"]",
+    "gathering::application::collection_tests::ac_0003_37_same_content_is_not_sent_again": "実際: 資料=[(\"C:\\\\work\\\\a.txt\", \"a\")]、無くなったもの=[]",
+    "gathering::application::collection_tests::ac_0003_38_changed_while_removed": "実際: 除いている間=1 件、再び設定した後=[(\"C:\\\\work\\\\a.txt\", \"前\"), (\"C:\\\\work\\\\a.txt\", \"変えた後\")]",
+    "gathering::application::collection_tests::ac_0003_39_disconnected_folder_does_not_accept_the_answer": "実際: 無くなったもの=[]、フォルダー=1",
+    "gathering::application::collection_tests::ac_0003_40_returned_after_the_answer": "実際: 無くなったもの=3、資料=6、upload_id の数=6",
+    "gathering::application::collection_tests::answer_can_be_given_again_after_a_crash": "\nthread 'gathering::application::collection_tests::answer_can_be_given_again_after_a_crash' (250937) panicked at src/gathering/application/collection_tests.rs:246:13:\n途中で終了しました\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace\n実際: 伝わった資料=[\"C:\\\\work\\\\a.txt\", \"C:\\\\work\\\\b.txt\", \"C:\\\\work\\\\c.txt\"]",
+    "gathering::application::collection_tests::relocation_can_be_done_again_after_a_crash": "\nthread 'gathering::application::collection_tests::relocation_can_be_done_again_after_a_crash' (250946) panicked at src/gathering/application/collection_tests.rs:246:13:\n途中で終了しました",
+    "gathering::infrastructure::folder_disk::tests::ac_0003_41_links_are_neither_collected_nor_missing": "実際: 集める資料=1、調べられない=[\"/tmp/.tmpw3jvWG/work/sub\"]",
+    "gathering::infrastructure::folder_disk::tests::change_while_copying_is_noticed": "実際: 追記=Err(Changed)、置き換え=Err(Changed)、残ったコピー=0",
+    "player_explains_missing_recordings": "2026-12-28 06:04:09.687 通知：サーバーを登録してください\n2026-12-28 06:04:09.739 通知：マイクの音を記録できません\n実際: 作業の始まりの時刻から始まり、マイクの録音が無いと示す=true\n実際: 飛ばした長さを示して、次の記録から続ける=true\n実際: いちばん近い記録の日時=true\n実際: 残っているところから始め、無い時間を示す=true",
+    "recording::application::tests::ac_0001_01_start_records_all_sources": "実際: 記録=[(ScreenVideo, Some(1)), (ScreenVideo, Some(2)), (SystemAudio, None), (MicrophoneAudio, None)]",
+    "recording::application::tests::ac_0001_02_rate_is_one_frame_per_second": "実際: 画像=60 枚、長さ=Some(60000) ms",
+    "recording::application::tests::ac_0001_03_ten_minute_cut": "実際: ScreenVideo=[\"05T09:03:20.000〜05T09:10:00.000\"]\n実際: SystemAudio=[\"05T09:03:20.000〜05T09:10:00.000\"]\n実際: MicrophoneAudio=[\"05T09:03:20.000〜05T09:10:00.000\"]\n実際: 次の区切りの開始=[\"05T09:10:00.000\", \"05T09:10:00.000\", \"05T09:10:00.000\"]",
+    "recording::application::tests::ac_0001_04_midnight_cut": "実際: 区切り=[\"05T23:55:00.000〜06T00:00:00.000\", \"06T00:00:00.000〜06T00:05:00.000\"]",
+    "recording::application::tests::ac_0001_05_clock_change_cuts": "実際: ScreenVideo=[\"05T09:03:00.000〜05T09:06:00.000\", \"05T09:11:00.000〜05T09:11:30.000\"]\n実際: SystemAudio=[\"05T09:03:00.000〜05T09:06:00.000\", \"05T09:11:00.000〜05T09:11:30.000\"]\n実際: MicrophoneAudio=[\"05T09:03:00.000〜05T09:06:00.000\", \"05T09:11:00.000〜05T09:11:30.000\"]\n実際: ずれ 1999 ms の区切り=1\n実際: ずれ 2000 ms の区切り=2",
+    "recording::application::tests::ac_0001_06_small_clock_change_does_not_cut": "実際: 区切り=[\"05T09:03:00.000〜05T09:10:00.000\"]",
+    "recording::application::tests::ac_0001_07_same_base_for_new_file": "実際: 新しい録音の開始=05T09:05:00.000、録画の基準との差=0 ms",
+    "recording::application::tests::ac_0001_08_clock_back_keeps_ten_minutes": "実際: 区切り=[\"05T09:00:00.000〜05T09:10:00.000\"]、長さ=Some(600000) ms、次の開始=05T09:10:00.000",
+    "recording::application::tests::ac_0001_09_pause_closes_and_captures_nothing": "実際: 書きかけ=0、停止した時点のファイル=3、1 分後のファイル=3",
+    "recording::application::tests::ac_0001_10_pause_survives_restart": "実際: 書きかけ=0、理由=[\"一時停止しています\"]",
+    "recording::application::tests::ac_0001_11_resume_starts": "実際: 書きかけ=3、アイコン=Recording",
+    "recording::application::tests::ac_0001_12_lock_and_unlock": "実際: 閉じた区切り=[\"05T09:01:00.000〜05T09:02:00.000\"]、ロック中の書きかけ=0、再開=05T09:07:00.000",
+    "recording::application::tests::ac_0001_13_unlock_while_paused": "実際: 書きかけ=0、理由={PausedByUser}",
+    "recording::application::tests::ac_0001_14_sleep_and_wake": "実際: 区切り=[\"05T09:01:00.000〜05T09:02:00.000\", \"05T09:32:00.000〜05T09:32:10.000\"]",
+    "recording::application::tests::ac_0001_15_boot_while_locked": "実際: ロック中の書きかけ=0、開いた機器=0、解除した後=3",
+    "recording::application::tests::ac_0001_16_shutdown_hands_over": "実際: 書きかけ=0、渡した数=3",
+    "recording::application::tests::ac_0001_17_shows_every_reason": "実際: アイコン=Stopped、理由=[\"一時停止しています\", \"画面がロックされています\"]",
+    "recording::application::tests::ac_0001_18_partial_failure": "実際: アイコン=PartiallyRecording、説明=[\"モニター 2を記録できていません\"]",
+    "recording::application::tests::ac_0001_19_all_failed": "実際: アイコン=Stopped、説明=[\"画面と音のすべてを記録できていません\", \"モニター 1を記録できていません\", \"PC の音を記録できていません\", \"マイクの音を記録できていません\"]",
+    "recording::application::tests::ac_0001_20_no_microphone": "実際: 記録=[SystemAudio, ScreenVideo]、アイコン=Recording、通知=[MicrophoneMissing]",
+    "recording::application::tests::ac_0001_21_added_monitor": "実際: 録画=[(Some(1), \"05T09:01:00.000\"), (Some(2), \"05T09:02:00.000\")]、閉じた録画=0",
+    "recording::application::tests::ac_0001_22_monitor_number_is_kept": "実際: 再び接続した録画の番号=[Some(2)]",
+    "recording::application::tests::ac_0001_23_microphone_change": "実際: マイク=[\"05T09:01:00.000〜05T09:01:20.000\"]、続きの機器=MIC2、閉じた録画=0、閉じた PC の音=0",
+    "recording::application::tests::ac_0001_24_other_sources_continue": "実際: 閉じたマイク=1、録画=40 枚、PC の音=40000 ms、無音=[(39900, 40000)]",
+    "recording::application::tests::ac_0001_25_notice_after_three_attempts": "実際: 2 回目までの通知=0、通知=[CaptureFailing { name: \"マイクの音\" }]、試みた間隔=[10000, 10000, 10000, 10000, 10000]",
+    "recording::application::tests::ac_0001_26_recovers": "実際: 書いているマイク=1、アイコン=Recording",
+    "recording::application::tests::ac_0001_27_silence_is_filled": "実際: 長さ=60000 ms、無音=[(20000, 50000)]",
+    "recording::application::tests::ac_0001_28_short_frame_error": "実際: 区切り=1、画像=[247, 248, 249, 250, 0, 1, 2, 3, 4, 5, 5, 5, 5, 9, 10, 11, 12, 13, 14, 15]、長さ=Some(20000)",
+    "recording::application::tests::ac_0001_29_long_frame_error": "実際: 区切り=[\"05T09:01:00.000〜05T09:01:14.000\"]、記録できていないもの=[\"モニター 1\"]",
+    "recording::application::tests::ac_0001_30_static_screen": "実際: 途中の区切り=0、失敗=[]、画像=60 枚",
+    "recording::application::tests::ac_0001_31_recovers_after_crash": "実際: ScreenVideo=[\"05T09:01:00.000〜05T09:07:00.000\"]、長さ=360000 ms\n実際: SystemAudio=[\"05T09:01:00.000〜05T09:06:50.000\"]、長さ=350000 ms\n実際: MicrophoneAudio=[\"05T09:01:00.000〜05T09:06:50.000\"]、長さ=350000 ms",
+    "recording::application::tests::ac_0001_32_handed_over_once": "実際: 終了した時点で渡し終えていない数=3、登録された録画=1、渡し終えた数=3",
+    "recording::application::tests::ac_0001_33_discards_unplayable": "実際: 残っている=false、ログ=再生できない記録を破棄しました。種類：screen_video、開始：2026-01-05T00:01:00+00:00、終了：2026-01-05T00:01:30+00:00",
+    "recording::application::tests::ac_0001_34_storage_stop": "実際: 5 GB=Recording、1 バイト下=Stopped、理由=[\"空き容量が不足しています\"]、通知=[StoppedByStorage]",
+    "recording::application::tests::ac_0001_35_storage_resume": "実際: 書きかけ=3、通知=[StoppedByStorage, ResumedByStorage]",
+    "recording::application::tests::ac_0001_36_storage_resume_while_paused": "実際: 書きかけ=0、通知=[StoppedByStorage]",
+    "recording::application::tests::ac_0001_37_storage_repeats": "実際: 状態=[Stopped, Recording, Stopped, Recording, Stopped, Recording, Stopped, Recording, Stopped, Recording]、通知=[StoppedByStorage, ResumedByStorage]",
+    "recording::application::tests::ac_0001_41_lost_file_is_discarded_instead_of_retried_forever": "実際: 通知=[RecordingLost { ranges: [(2026-01-05T00:00:00Z, 2026-01-05T00:00:20Z)] }]",
+    "recording::application::tests::ac_0001_42_sleep_without_a_notice_is_not_recorded": "実際: ScreenVideo=[\"05T09:01:00.000〜05T09:02:00.000\", \"05T09:03:30.000〜05T09:03:40.000\"]\n実際: SystemAudio=[\"05T09:01:00.000〜05T09:02:00.000\", \"05T09:03:30.000〜05T09:03:40.000\"]\n実際: ScreenVideo=[\"05T09:01:00.000〜05T09:02:00.000\", \"05T09:32:00.000〜05T09:32:10.000\"]\n実際: SystemAudio=[\"05T09:01:00.000〜05T09:02:00.000\", \"05T09:32:00.000〜05T09:32:10.000\"]",
+    "recording::application::tests::ac_0001_43_held_file_is_recovered_later": "実際: 残り=NotHandedOver { videos: 1, audios: 2 }、準備の完了=false",
+    "recording::application::tests::ac_0001_44_failing_right_after_opening_is_noticed": "実際: 読めない：通知=[CaptureFailing { name: \"マイクの音\" }]、アイコン=PartiallyRecording\n実際: 書けない：通知=[CaptureFailing { name: \"マイクの音\" }]、アイコン=PartiallyRecording",
+    "recording::application::tests::ac_0001_45_microphone_is_removed": "実際: 外した後の（書いているもの、アイコン、通知の数）=[(2, Recording, 1), (2, Recording, 2)]、付け直した後=3",
+    "recording_and_collection_resume_when_the_switch_fails": "実際: Some(NotSwitched(\"送信できない記録が 1 件あります。先に、もう一度送るか削除してください\"))、記録=RecordingState { stop_reasons: {}, failing: [], active: 1 }、PC=PC-A",
+    "refused_change_is_shown_until_confirmed": "2026-12-28 06:04:12.791 通知：サーバーを登録してください\n2026-12-28 06:04:12.843 通知：マイクの音を記録できません\n2026-12-28 06:04:13.166 通知：やるべき作業の変更を反映できませんでした\n実際: 題名・行う日と状態・補足の表示=[true, true, true]、確認した後=[false, false, false]",
+    "retrospect::application::player_tests::ac_0008_01_in_sync": "実際: 機器の速さ=[970, 970]、差の最大=0 ミリ秒、音の数=2\n実際: 機器の速さ=[1000, 850]、差の最大=795 ミリ秒、音の数=2\n実際: 機器の速さ=[1000, 1150]、差の最大=795 ミリ秒、音の数=2",
+    "retrospect::application::player_tests::ac_0008_02_same_segment": "実際: 再生に使うファイル=RecordedSegment { segment_id: \"screen_video-Some(1)-09:00:00\", kind: ScreenVideo, monitor_number: Some(1), started_at: 2026-01-05T00:00:00Z, ended_at: 2026-01-05T00:10:00Z, path: \"screen_video-Some(1)-09:00:00.mp4\" }、内容=Some((1, \"screen_video-Some(1)-09:00:00\"))",
+    "retrospect::application::player_tests::ac_0008_03_seek": "実際: 画面=2026-01-05 00:07:00 UTC、音={SystemAudio: 2026-01-05T00:07:00Z, MicrophoneAudio: 2026-01-05T00:07:00Z}",
+    "retrospect::application::player_tests::ac_0008_04_next_segment": "実際: 位置=2026-01-05 00:10:05 UTC、音={SystemAudio: 2026-01-05T00:10:05Z, MicrophoneAudio: 2026-01-05T00:10:05Z}、途切れ=None",
+    "retrospect::application::player_tests::ac_0008_05_switch_monitor": "実際: モニター=Some(Picture { segment: RecordedSegment { segment_id: \"screen_video-Some(2)-09:00:00\", kind: ScreenVideo, monitor_number: Some(2), started_at: 2026-01-05T00:00:00Z, ended_at: 2026-01-05T00:10:00Z, path: \"screen_video-Some(2)-09:00:00.mp4\" }, offset_ms: 185100 })、位置=2026-01-05 00:03:05.100 UTC",
+    "retrospect::application::player_tests::ac_0008_06_no_microphone": "実際: 聞こえる音=[SystemAudio]、無いもの=[MicrophoneAudio]",
+    "retrospect::application::player_tests::ac_0008_07_none": "実際: いちばん近い記録=Some(2026-01-05T00:40:00Z)",
+    "retrospect::application::player_tests::ac_0008_08_skip_gap": "実際: 位置=2026-01-05 00:40:01 UTC、途切れ=Some(30) 分",
+    "retrospect::application::player_tests::ac_0008_09_fast": "実際: 位置=2026-01-05 00:01:00 UTC、音={}",
+    "retrospect::application::player_tests::ac_0008_10_mute": "実際: 聞こえる音=[SystemAudio] → [SystemAudio]",
+    "retrospect::application::player_tests::ac_0008_11_from_activity": "実際: 再生を始める日時=Some(PlayStart { at: 2026-01-05T05:05:00Z, missing_from: None })、位置=2026-01-05 05:05:00 UTC",
+    "retrospect::application::player_tests::ac_0008_12_expired_activity": "実際: 再生を始める日時=None",
+    "retrospect::application::player_tests::ac_0008_13_crash_while_lent": "実際: 再生中の件数=3、貸し出し中=0、残り=0",
+    "retrospect::application::player_tests::ac_0008_14_late_recording": "実際: 再生の始まり=Some(PlayStart { at: 2026-01-05T05:40:00Z, missing_from: Some(2026-01-05T05:05:00Z) })",
+    "retrospect::application::player_tests::slow_devices_start_together": "実際: 待つ間の位置=2026-01-05 00:03:00 UTC、位置=2026-01-05 00:03:19.900 UTC、音={SystemAudio: 2026-01-05T00:03:19.900Z, MicrophoneAudio: 2026-01-05T00:03:19.900Z}、準備=[SystemAudio, MicrophoneAudio]",
+    "retrospect::application::today_tests::ac_0005_03_dates_are_separate": "実際: 行った作業の日=2026-01-05、作業の日=2026-01-06、作業=[\"作業 t\"]",
+    "retrospect::application::today_tests::ac_0005_05_today_matches_server": "実際: [\"9:00 〜 10:00\", \"10:00 〜 11:30\", \"13:00 〜 13:05\"]、[Activity { activity_id: \"2026-01-05-0\", started_at: 2026-01-05T00:00:00Z, ended_at: 2026-01-05T01:00:00Z, title: \"題名 0\", description: \"説明 0\" }, Activity { activity_id: \"2026-01-05-1\", started_at: 2026-01-05T01:00:00Z, ended_at: 2026-01-05T02:30:00Z, title: \"題名 1\", description: \"説明 1\" }, Activity { activity_id: \"2026-01-05-2\", started_at: 2026-01-05T04:00:00Z, ended_at: 2026-01-05T04:05:00Z, title: \"題名 2\", description: \"説明 2\" }]",
+    "retrospect::application::today_tests::ac_0005_06_previous_day": "実際: 2026-01-05 の作業=2 件",
+    "retrospect::application::today_tests::ac_0005_07_midnight_split": "実際: [\"23:30 〜 24:00\", \"0:00 〜 0:30\"]",
+    "retrospect::application::today_tests::ac_0005_08_japan_time_everywhere": "実際: 今日=1 月 6 日（火）、時刻=0:00 〜 0:20",
+    "retrospect::application::today_tests::ac_0005_09_partial": "実際: 表示=14:20 までの記録を解析しました。続きを解析しています",
+    "retrospect::application::today_tests::ac_0005_10_nothing_yet": "実際: 表示=記録を解析しています",
+    "retrospect::application::today_tests::ac_0005_11_no_recordings": "実際: 表示=サーバーが受け取った記録は、まだありません",
+    "retrospect::application::today_tests::ac_0005_12_empty_day": "実際: 表示=行った作業はありませんでした",
+    "retrospect::application::today_tests::ac_0005_13_cached_after_restart": "実際: 件数=1、説明=Some(\"接続できません。10:00 に受け取った内容です\")",
+    "retrospect::application::today_tests::ac_0005_14_never_received": "実際: Unavailable",
+    "retrospect::application::today_tests::ac_0005_15_refreshes_every_five_minutes": "実際: 5 分になる直前と、5 分の件数=[1, 2]",
+    "retrospect::application::today_tests::ac_0006_01_carried_over": "実際: [(\"x\", true), (\"y\", false)]",
+    "retrospect::application::today_tests::ac_0006_02_tomorrow": "実際: 今日=[]、明日=[\"作業 z\"]",
+    "retrospect::application::today_tests::ac_0006_03_sort": "実際: [\"作業 a\", \"作業 c\", \"作業 b\"]",
+    "retrospect::application::today_tests::ac_0006_04_rollover_offline": "実際: 日付=2026-01-07、一覧=[BoardItem { task: Task { task_id: \"t\", change_number: 0, title: \"作業 t\", note: \"\", planned_date: 2026-01-06, state: Open, origin: Analysis, created_at: 2026-01-06T00:00:00Z }, carried_over: true }]",
+    "retrospect::application::today_tests::ac_0006_05_add": "実際: 応答の前の一覧=[\"見積もり\"]、反映=[TaskChange { task_id: \"7f935864-83e2-41a7-9b3c-5500754a66a2\", change_number: 1, title: \"見積もり\", note: \"\", planned_date: 2026-01-06, state: Open, created_at: 2026-01-06T01:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_06_trim": "実際: 結果=Ok(())、一覧の件数=1",
+    "retrospect::application::today_tests::ac_0006_07_blank": "実際: 結果=Err(\"題名を入力してください\")、一覧の件数=0",
+    "retrospect::application::today_tests::ac_0006_08_title_limit": "実際: 結果=Ok(())、一覧の件数=1\n実際: 結果=Err(\"題名は 200 字までです\")、一覧の件数=0",
+    "retrospect::application::today_tests::ac_0006_09_note_limit": "実際: 結果=Ok(())、一覧の件数=1\n実際: 結果=Err(\"補足は 4,000 字までです\")、一覧の件数=0",
+    "retrospect::application::today_tests::ac_0006_10_emoji": "実際: 結果=Ok(())、一覧の件数=1",
+    "retrospect::application::today_tests::ac_0006_11_order": "実際: 反映した順=[(\"A\", 1), (\"B\", 2)]、一覧=[\"B\"]",
+    "retrospect::application::today_tests::ac_0006_12_lost_reply": "実際: 送った回数=2、反映した回数=1",
+    "retrospect::application::today_tests::ac_0006_13_move_to_tomorrow": "実際: 今日=[]、明日=[\"見積もり\"]",
+    "retrospect::application::today_tests::ac_0006_14_keeps_order": "実際: [\"新しい題名\", \"作業 b\"]",
+    "retrospect::application::today_tests::ac_0006_15_done_is_kept": "実際: [Task { task_id: \"x\", change_number: 1, title: \"作業 x\", note: \"\", planned_date: 2026-01-06, state: Done, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_16_dismissed_is_hidden": "実際: 切り替える前=[]、切り替えた後=[Task { task_id: \"x\", change_number: 1, title: \"作業 x\", note: \"\", planned_date: 2026-01-06, state: Dismissed, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_17_future_done": "実際: [Task { task_id: \"z\", change_number: 1, title: \"作業 z\", note: \"\", planned_date: 2026-01-07, state: Done, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_18_carried_done_on_tomorrow_list": "実際: 明日=[]、説明=「作業 x」を完了にしました。今日の一覧に移りました、今日=[Task { task_id: \"x\", change_number: 1, title: \"作業 x\", note: \"\", planned_date: 2026-01-06, state: Done, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_19_past_done_dismissed": "実際: 行う日=2026-01-05",
+    "retrospect::application::today_tests::ac_0006_20_undo_restores_date": "実際: 状態=Open、行う日=2026-01-05",
+    "retrospect::application::today_tests::ac_0006_21_undo_dismiss_of_done": "実際: [Task { task_id: \"x\", change_number: 3, title: \"作業 x\", note: \"\", planned_date: 2026-01-06, state: Open, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_22_reopen_done": "実際: 画面=Open、サーバー=Open",
+    "retrospect::application::today_tests::ac_0006_23_reopen_dismissed": "実際: [Task { task_id: \"x\", change_number: 2, title: \"作業 x\", note: \"\", planned_date: 2026-01-06, state: Open, origin: Analysis, created_at: 2026-01-05T00:00:00Z }]",
+    "retrospect::application::today_tests::ac_0006_24_applied_is_kept": "実際: [\"B\"]",
+    "retrospect::application::today_tests::ac_0006_25_stale_list": "実際: [\"見積もり\"]",
+    "retrospect::application::today_tests::ac_0006_26_refused_is_shown": "実際: 通知=[TaskChangeRejected { title: \"だめな題名\", reason: \"サーバーが受け付けませんでした（400）：だめ\" }]、内容=[RejectedChange { change: TaskChange { task_id: \"x\", change_number: 1, title: \"だめな題名\", note: \"\", planned_date: 2026-01-05, state: Open, created_at: 2026-01-05T00:00:00Z }, reason: \"サーバーが受け付けませんでした（400）：だめ\" }]、一覧=[\"作業 x\"]",
+    "retrospect::application::today_tests::ac_0006_27_next_change_is_sent": "実際: 反映=[\"よい題名\"]",
+    "retrospect::application::today_tests::ac_0006_28_acknowledge": "実際: 残っている内容=[]",
+    "retrospect::application::today_tests::ac_0006_29_survives_kill": "実際: 起動した後=Done、反映した回数=1",
+    "retrospect::application::today_tests::ac_0006_30_new_candidate_appears": "実際: [\"作業 x\", \"作業 new\"]",
+    "retrospect::application::today_tests::ac_0006_31_cached_list": "実際: 件数=1、説明=Some(\"接続できません。10:00 に受け取った内容です\")、変更=Ok(())",
+    "retrospect::application::today_tests::ac_0006_32_never_received_list": "実際: 一覧=[\"作業 x\", \"明日の作業\"]、説明=Some(\"この日の一覧を受け取っていないため、最新ではありません\")",
+    "retrospect::application::today_tests::ac_0007_01_results_in_order": "実際: Found([Activity { title: \"見積もりの作成\", excerpt: \"A 社の見積もり\", started_at: 2026-01-05T00:00:00Z, ended_at: 2026-01-05T01:00:00Z }, Document { title: \"見積書\", excerpt: \"合計\", source_path: \"C:\\\\work\\\\見積書.xlsx\", at_source: true }])",
+    "retrospect::application::today_tests::ac_0007_02_trimmed_text": "実際: 送った文=[\"A社\\u{3000}見積もり\"]",
+    "retrospect::application::today_tests::ac_0007_03_zero": "実際: Message(\"見つかりませんでした\")",
+    "retrospect::application::today_tests::ac_0007_05_blank": "実際: Message(\"検索する文を入力してください\")、問い合わせ=0",
+    "retrospect::application::today_tests::ac_0007_06_long": "実際: Message(\"検索する文は 500 字までです\")、問い合わせ=0",
+    "retrospect::application::today_tests::ac_0007_09_offline": "実際: Message(\"サーバーに接続できないため、検索できません\")",
+    "retrospect::application::today_tests::refreshes_as_soon_as_it_is_online_again": "実際: 件数=2、説明=None",
+    "retrospect::application::today_tests::refreshes_when_the_date_changes": "実際: 新しい日の一覧を受け取った日時=Some(2026-01-06T15:00:00Z)",
+    "retrospect::application::today_tests::refused_addition_is_added_by_next_change": "実際: 断られた内容=[RejectedChange { change: TaskChange { task_id: \"974ad75b-384f-4819-a5b6-64d7cd7566f3\", change_number: 1, title: \"だめな題名\", note: \"\", planned_date: 2026-01-06, state: Open, created_at: 2026-01-06T01:00:00Z }, reason: \"サーバーが受け付けませんでした（400）：だめ\" }]、一覧=[\"よい題名\"]",
+    "too_many_requests_is_followed": "実際: 待った長さ=121 秒",
+    "upkeep::application::update_tests::ac_0009_01_newer": "実際: 取得=[AppVersion { major: 1, minor: 10, patch: 0 }]",
+    "upkeep::application::update_tests::ac_0009_02_older": "実際: 取得=[]",
+    "upkeep::application::update_tests::ac_0009_03_unreachable": "実際: 23 時間後の取得=0、24 時間後=[AppVersion { major: 1, minor: 1, patch: 0 }]、記録の停止=0",
+    "upkeep::application::update_tests::ac_0009_04_bad_signature": "実際: 起動=false、ファイル=[]、通知=[NotGenuine { version: AppVersion { major: 1, minor: 1, patch: 0 } }]",
+    "upkeep::application::update_tests::ac_0009_05_good_signature": "実際: 状態=Verified",
+    "upkeep::application::update_tests::ac_0009_06_locked": "実際: 渡し終える前の起動=false、後=true、停止=true",
+    "upkeep::application::update_tests::ac_0009_07_not_locked_for_a_day": "実際: 24 時間後の通知=[UpdatingSoon { version: AppVersion { major: 1, minor: 1, patch: 0 }, minutes: 10 }]、9 分後の起動=false、その後=true",
+    "upkeep::application::update_tests::ac_0009_08_not_closed": "実際: 1 分後の停止=true、2 分後の起動=false・再開=true、停止した回数=1",
+    "upkeep::application::update_tests::ac_0009_09_waits_a_day_after_giving_up": "実際: 予告=1 → 1、停止=1 → 1",
+    "upkeep::application::update_tests::ac_0009_11_installer_fails": "実際: 結果=Err(\"書き込めません\")、起動=[\"前\"]\n実際: 状態=Failed、通知=[UpdateFailed { version: AppVersion { major: 1, minor: 1, patch: 0 } }]\n実際: 起動=false、記録の停止=false、通知=[UpdateFailed { version: AppVersion { major: 1, minor: 1, patch: 0 } }]",
+    "upkeep::application::update_tests::ac_0009_12_runs_for_a_minute": "実際: 結果=Ok(())、起動=[\"新\"]、控え=None\n実際: 起動した直後=Installing、60 秒後=Installed",
+    "upkeep::application::update_tests::ac_0009_13_new_version_crashes": "実際: 結果=Err(\"新しいバージョンが動きませんでした\")、起動=[\"新\", \"前\"]\n実際: 状態=Failed、通知=[UpdateFailed { version: AppVersion { major: 1, minor: 1, patch: 0 } }]",
+    "upkeep::application::update_tests::ac_0009_14_three_failures": "実際: 起動した回数=3、さらに 24 時間後=false、取得=3",
+    "upkeep::application::update_tests::ac_0009_15_retry_interval": "実際: 23 時間後の起動=false",
+    "upkeep::application::update_tests::ac_0009_16_superseded": "実際: 取得=[AppVersion { major: 1, minor: 1, patch: 0 }, AppVersion { major: 1, minor: 1, patch: 0 }, AppVersion { major: 1, minor: 1, patch: 0 }, AppVersion { major: 1, minor: 2, patch: 0 }]",
+    "upkeep::application::update_tests::ac_0009_17_installer_changed_after_download_is_not_started": "実際: 起動=false、残ったファイル=[]、停止した回数=0、通知=[NotGenuine { version: AppVersion { major: 1, minor: 1, patch: 0 } }]"
+  },
+  "sources": {
+    "ac_0001_38_quit_agreed": "tests/screen.rs",
+    "ac_0001_39_quit_cancelled": "tests/screen.rs",
+    "ac_0001_40_pause_from_tray": "tests/screen.rs",
+    "ac_0002_24_delay_offline_and_key_are_told_apart": "tests/screen.rs",
+    "ac_0002_27_rejected_is_not_shown_as_delay": "tests/screen.rs",
+    "ac_0004_04_input_is_kept": "tests/screen.rs",
+    "ac_0004_08_tray_shows_key_switch": "tests/screen.rs",
+    "ac_0004_11_switch_sends_all_documents_again": "tests/connection.rs",
+    "ac_0004_14_key_is_not_stored_in_plain_text": "tests/connection.rs",
+    "ac_0004_15_upload_has_no_authorization": "tests/connection.rs",
+    "ac_0004_16_key_is_never_shown": "tests/screen.rs",
+    "ac_0004_17_unverifiable_certificate": "tests/connection.rs",
+    "ac_0004_19_task_changes_stop_too": "tests/connection.rs",
+    "ac_0004_21_unregistered_prompt_is_shown": "tests/screen.rs",
+    "ac_0004_24_previous_device_continues_after_a_crash": "tests/connection.rs",
+    "ac_0004_25_switch_is_finished_after_a_crash": "tests/connection.rs",
+    "ac_0004_26_recording_continues_when_the_switch_is_refused": "tests/connection.rs",
+    "ac_0005_01_one_screen": "tests/screen.rs",
+    "ac_0005_02_single_window_comes_to_front": "tests/screen.rs",
+    "ac_0005_04_theme_follows_windows": "tests/screen.rs",
+    "ac_0006_07_blank_title_is_explained": "tests/screen.rs",
+    "ac_0007_04_unknown_kind_is_skipped": "tests/connection.rs",
+    "ac_0007_07_missing_source": "tests/screen.rs",
+    "ac_0007_08_reveal_in_folder": "tests/screen.rs",
+    "ac_0007_09_input_is_kept_when_offline": "tests/screen.rs",
+    "ac_0009_10_settings_survive_update": "tests/update.rs",
+    "ac_0010_01_no_admin_rights": "tests/install.rs",
+    "ac_0010_02_autostart_after_install": "tests/install.rs",
+    "ac_0010_03_no_autostart_after_uninstall": "tests/install.rs",
+    "ac_0010_04_everything_is_sent_then_deleted": "tests/install.rs",
+    "ac_0010_05_unfinished_file_is_counted": "tests/install.rs",
+    "ac_0010_06_gives_up_after_two_minutes": "tests/install.rs",
+    "ac_0010_07_counts_are_shown": "tests/install.rs",
+    "ac_0010_08_keep": "tests/install.rs",
+    "ac_0010_09_delete": "tests/install.rs",
+    "ac_0010_10_cancel": "tests/install.rs",
+    "ac_0010_11_continue_after_reinstall": "tests/install.rs",
+    "ac_0010_12_documents_are_collected_again": "tests/install.rs",
+    "ac_0010_13_other_key_is_refused": "tests/install.rs",
+    "ac_0010_14_rejected_change_is_asked": "tests/install.rs",
+    "activity_without_recording_cannot_be_played": "tests/screen.rs",
+    "delivery::application::connection_tests::ac_0004_01_valid_key": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_02_invalid_key": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_03_short_key": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_04_unreachable": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_05_send_first_then_switch": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_06_gives_up_after_two_minutes": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_07_cancel": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_09_rejected_recording_blocks": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_10_old_key_is_invalid": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_11_switch_clears_results": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_12_same_name_other_device": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_13_reissued_key": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_18_plain_http_url": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_19_unauthorized_stops": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_20_replaced_key_continues": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_21_unregistered_prompt": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_22_last_video_is_rejected": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_23_key_is_rejected_after_stopping": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_24_key_and_device_never_disagree": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_25_switch_continues_after_a_crash": "src/delivery/application/connection_tests.rs",
+    "delivery::application::connection_tests::ac_0004_27_rejected_change_is_not_lost": "src/delivery/application/connection_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_01_server_receives_same_content": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_02_not_confirmed_is_not_sent": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_03_duplicate_segment": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_04_restart_uses_same_upload_id": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_05_backoff_doubles": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_06_retry_after": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_07_conflict_uses_new_id": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_08_unsent_is_kept": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_09_oldest_first": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_10_skips_waiting_one": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_11_rejected_is_listed": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_12_three_content_failures": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_13_expired_url_is_not_counted": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_14_resend": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_15_discard": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_16_discard_while_playing": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_17_18_retention_boundary": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_19_pc_clock_jump": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_20_expired_while_playing": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_21_deletes_oldest_until_enough": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_22_unsent_is_not_deleted_for_space": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_23_low_space_notice_once": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_24_delay_is_shown": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_25_offline_is_not_delay": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_26_key_rejected_is_not_delay": "src/delivery/application/shipping_tests.rs",
+    "delivery::application::shipping_tests::ac_0002_27_rejected_is_not_delay": "src/delivery/application/shipping_tests.rs",
+    "gathering::application::collection_tests::ac_0003_01_existing_files": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_02_overlapping_folders": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_03_added_extension": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_04_office_temporary": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_05_updated_file": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_06_changed_while_copying": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_07_crash_after_handing_over": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_07_crash_before_handing_over": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_08_changed_while_stopped": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_09_empty_file": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_10_too_large": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_11_only_latest_is_sent": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_12_new_upload_id_for_new_content": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_13_deleted": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_14_changed_then_deleted": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_15_disconnected": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_16_removed_from_settings": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_17_returned": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_18_deleted_while_offline": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_19_added_again": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_20_folder_not_found_waits": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_21_confirmed_gone": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_22_relocated": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_23_renamed_back": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_24_clock_goes_back": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_25_cloud_file": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_26_cloud_file_cannot_open": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_27_cloud_file_waits_for_space": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_28_recordings_first": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_29_recording_starts_during_document": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_30_task_change_is_not_blocked": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_31_one_copy_at_a_time": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_32_refused_when_nearly_full": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_33_document_refused": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_34_report_refused": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_35_removed_extension": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_36_paths_that_differ_only_in_case_are_the_same_file": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_37_same_content_is_not_sent_again": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_38_changed_while_removed": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_39_disconnected_folder_does_not_accept_the_answer": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::ac_0003_40_returned_after_the_answer": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::answer_can_be_given_again_after_a_crash": "src/gathering/application/collection_tests.rs",
+    "gathering::application::collection_tests::relocation_can_be_done_again_after_a_crash": "src/gathering/application/collection_tests.rs",
+    "gathering::infrastructure::folder_disk::tests::ac_0003_41_links_are_neither_collected_nor_missing": "src/gathering/infrastructure/folder_disk.rs",
+    "gathering::infrastructure::folder_disk::tests::change_while_copying_is_noticed": "src/gathering/infrastructure/folder_disk.rs",
+    "player_explains_missing_recordings": "tests/screen.rs",
+    "recording::application::tests::ac_0001_01_start_records_all_sources": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_02_rate_is_one_frame_per_second": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_03_ten_minute_cut": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_04_midnight_cut": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_05_clock_change_cuts": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_06_small_clock_change_does_not_cut": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_07_same_base_for_new_file": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_08_clock_back_keeps_ten_minutes": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_09_pause_closes_and_captures_nothing": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_10_pause_survives_restart": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_11_resume_starts": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_12_lock_and_unlock": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_13_unlock_while_paused": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_14_sleep_and_wake": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_15_boot_while_locked": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_16_shutdown_hands_over": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_17_shows_every_reason": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_18_partial_failure": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_19_all_failed": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_20_no_microphone": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_21_added_monitor": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_22_monitor_number_is_kept": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_23_microphone_change": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_24_other_sources_continue": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_25_notice_after_three_attempts": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_26_recovers": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_27_silence_is_filled": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_28_short_frame_error": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_29_long_frame_error": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_30_static_screen": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_31_recovers_after_crash": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_32_handed_over_once": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_33_discards_unplayable": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_34_storage_stop": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_35_storage_resume": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_36_storage_resume_while_paused": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_37_storage_repeats": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_41_lost_file_is_discarded_instead_of_retried_forever": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_42_sleep_without_a_notice_is_not_recorded": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_43_held_file_is_recovered_later": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_44_failing_right_after_opening_is_noticed": "src/recording/application/tests.rs",
+    "recording::application::tests::ac_0001_45_microphone_is_removed": "src/recording/application/tests.rs",
+    "recording::application::tests::failing_microphone_moves_to_the_new_device_at_once": "src/recording/application/tests.rs",
+    "recording_and_collection_resume_when_the_switch_fails": "tests/connection.rs",
+    "refused_change_is_shown_until_confirmed": "tests/screen.rs",
+    "retrospect::application::player_tests::ac_0008_01_in_sync": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_02_same_segment": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_03_seek": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_04_next_segment": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_05_switch_monitor": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_06_no_microphone": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_07_none": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_08_skip_gap": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_09_fast": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_10_mute": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_11_from_activity": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_12_expired_activity": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_13_crash_while_lent": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::ac_0008_14_late_recording": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::player_tests::slow_devices_start_together": "src/retrospect/application/player_tests.rs",
+    "retrospect::application::today_tests::ac_0005_03_dates_are_separate": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_05_today_matches_server": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_06_previous_day": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_07_midnight_split": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_08_japan_time_everywhere": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_09_partial": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_10_nothing_yet": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_11_no_recordings": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_12_empty_day": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_13_cached_after_restart": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_14_never_received": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0005_15_refreshes_every_five_minutes": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_01_carried_over": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_02_tomorrow": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_03_sort": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_04_rollover_offline": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_05_add": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_06_trim": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_07_blank": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_08_title_limit": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_09_note_limit": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_10_emoji": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_11_order": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_12_lost_reply": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_13_move_to_tomorrow": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_14_keeps_order": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_15_done_is_kept": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_16_dismissed_is_hidden": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_17_future_done": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_18_carried_done_on_tomorrow_list": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_19_past_done_dismissed": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_20_undo_restores_date": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_21_undo_dismiss_of_done": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_22_reopen_done": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_23_reopen_dismissed": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_24_applied_is_kept": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_25_stale_list": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_26_refused_is_shown": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_27_next_change_is_sent": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_28_acknowledge": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_29_survives_kill": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_30_new_candidate_appears": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_31_cached_list": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0006_32_never_received_list": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_01_results_in_order": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_02_trimmed_text": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_03_zero": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_05_blank": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_06_long": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::ac_0007_09_offline": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::refreshes_as_soon_as_it_is_online_again": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::refreshes_when_the_date_changes": "src/retrospect/application/today_tests.rs",
+    "retrospect::application::today_tests::refused_addition_is_added_by_next_change": "src/retrospect/application/today_tests.rs",
+    "too_many_requests_is_followed": "tests/connection.rs",
+    "upkeep::application::update_tests::ac_0009_01_newer": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_02_older": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_03_unreachable": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_04_bad_signature": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_05_good_signature": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_06_locked": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_07_not_locked_for_a_day": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_08_not_closed": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_09_waits_a_day_after_giving_up": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_11_installer_fails": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_12_runs_for_a_minute": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_13_new_version_crashes": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_14_three_failures": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_15_retry_interval": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_16_superseded": "src/upkeep/application/update_tests.rs",
+    "upkeep::application::update_tests::ac_0009_17_installer_changed_after_download_is_not_started": "src/upkeep/application/update_tests.rs"
+  },
+  "links": {
+    "AC-0001-01-START": [
+      "recording::application::tests::ac_0001_01_start_records_all_sources"
+    ],
+    "AC-0001-02-RATE": [
+      "recording::application::tests::ac_0001_02_rate_is_one_frame_per_second"
+    ],
+    "AC-0001-03-TEN": [
+      "recording::application::tests::ac_0001_03_ten_minute_cut"
+    ],
+    "AC-0001-04-MIDNIGHT": [
+      "recording::application::tests::ac_0001_04_midnight_cut"
+    ],
+    "AC-0001-05-CLOCK": [
+      "recording::application::tests::ac_0001_05_clock_change_cuts"
+    ],
+    "AC-0001-06-CLOCK-SMALL": [
+      "recording::application::tests::ac_0001_06_small_clock_change_does_not_cut"
+    ],
+    "AC-0001-07-SAME-BASE": [
+      "recording::application::tests::ac_0001_07_same_base_for_new_file"
+    ],
+    "AC-0001-08-CLOCK-BACK": [
+      "recording::application::tests::ac_0001_08_clock_back_keeps_ten_minutes"
+    ],
+    "AC-0001-09-STOP": [
+      "recording::application::tests::ac_0001_09_pause_closes_and_captures_nothing"
+    ],
+    "AC-0001-10-RESTART": [
+      "recording::application::tests::ac_0001_10_pause_survives_restart"
+    ],
+    "AC-0001-11-RESUME": [
+      "recording::application::tests::ac_0001_11_resume_starts"
+    ],
+    "AC-0001-12-LOCK": [
+      "recording::application::tests::ac_0001_12_lock_and_unlock"
+    ],
+    "AC-0001-13-PAUSED-LOCK": [
+      "recording::application::tests::ac_0001_13_unlock_while_paused"
+    ],
+    "AC-0001-14-SLEEP": [
+      "recording::application::tests::ac_0001_14_sleep_and_wake",
+      "recording::application::tests::ac_0001_42_sleep_without_a_notice_is_not_recorded"
+    ],
+    "AC-0001-15-BOOT-LOCKED": [
+      "recording::application::tests::ac_0001_15_boot_while_locked"
+    ],
+    "AC-0001-16-SHUTDOWN": [
+      "recording::application::tests::ac_0001_16_shutdown_hands_over"
+    ],
+    "AC-0001-17-STATES": [
+      "recording::application::tests::ac_0001_17_shows_every_reason"
+    ],
+    "AC-0001-18-PARTIAL": [
+      "recording::application::tests::ac_0001_18_partial_failure"
+    ],
+    "AC-0001-19-ALL-FAILED": [
+      "recording::application::tests::ac_0001_19_all_failed"
+    ],
+    "AC-0001-20-NO-MIC": [
+      "recording::application::tests::ac_0001_20_no_microphone"
+    ],
+    "AC-0001-21-ADD": [
+      "recording::application::tests::ac_0001_21_added_monitor"
+    ],
+    "AC-0001-22-NUMBER": [
+      "recording::application::tests::ac_0001_22_monitor_number_is_kept"
+    ],
+    "AC-0001-23-MIC-CHANGE": [
+      "recording::application::tests::ac_0001_23_microphone_change",
+      "recording::application::tests::failing_microphone_moves_to_the_new_device_at_once"
+    ],
+    "AC-0001-24-CONTINUE": [
+      "recording::application::tests::ac_0001_24_other_sources_continue"
+    ],
+    "AC-0001-25-NOTICE": [
+      "recording::application::tests::ac_0001_25_notice_after_three_attempts",
+      "recording::application::tests::ac_0001_44_failing_right_after_opening_is_noticed"
+    ],
+    "AC-0001-26-BACK": [
+      "recording::application::tests::ac_0001_26_recovers"
+    ],
+    "AC-0001-27-SILENCE": [
+      "recording::application::tests::ac_0001_27_silence_is_filled"
+    ],
+    "AC-0001-28-FRAME": [
+      "recording::application::tests::ac_0001_28_short_frame_error"
+    ],
+    "AC-0001-29-FRAME-LONG": [
+      "recording::application::tests::ac_0001_29_long_frame_error"
+    ],
+    "AC-0001-30-STATIC": [
+      "recording::application::tests::ac_0001_30_static_screen"
+    ],
+    "AC-0001-31-CRASH": [
+      "recording::application::tests::ac_0001_31_recovers_after_crash"
+    ],
+    "AC-0001-32-NOT-HANDED": [
+      "recording::application::tests::ac_0001_32_handed_over_once"
+    ],
+    "AC-0001-33-BROKEN": [
+      "recording::application::tests::ac_0001_33_discards_unplayable"
+    ],
+    "AC-0001-34-STOP": [
+      "recording::application::tests::ac_0001_34_storage_stop"
+    ],
+    "AC-0001-35-RESUME": [
+      "recording::application::tests::ac_0001_35_storage_resume"
+    ],
+    "AC-0001-36-PAUSED": [
+      "recording::application::tests::ac_0001_36_storage_resume_while_paused"
+    ],
+    "AC-0001-37-REPEAT": [
+      "recording::application::tests::ac_0001_37_storage_repeats"
+    ],
+    "AC-0001-38-AGREE": [
+      "ac_0001_38_quit_agreed"
+    ],
+    "AC-0001-39-CANCEL": [
+      "ac_0001_39_quit_cancelled"
+    ],
+    "AC-0001-40-TRAY": [
+      "ac_0001_40_pause_from_tray"
+    ],
+    "AC-0001-41-LOST": [
+      "recording::application::tests::ac_0001_41_lost_file_is_discarded_instead_of_retried_forever"
+    ],
+    "AC-0001-42-SUSPENDED": [
+      "recording::application::tests::ac_0001_42_sleep_without_a_notice_is_not_recorded"
+    ],
+    "AC-0001-43-HELD": [
+      "recording::application::tests::ac_0001_43_held_file_is_recovered_later"
+    ],
+    "AC-0001-44-UNSTABLE": [
+      "recording::application::tests::ac_0001_44_failing_right_after_opening_is_noticed"
+    ],
+    "AC-0001-45-REMOVED": [
+      "recording::application::tests::ac_0001_45_microphone_is_removed"
+    ],
+    "AC-0002-01-MATCH": [
+      "delivery::application::shipping_tests::ac_0002_01_server_receives_same_content"
+    ],
+    "AC-0002-02-NOT-CONFIRMED": [
+      "delivery::application::shipping_tests::ac_0002_02_not_confirmed_is_not_sent"
+    ],
+    "AC-0002-03-DUPLICATE": [
+      "delivery::application::shipping_tests::ac_0002_03_duplicate_segment"
+    ],
+    "AC-0002-04-RESTART": [
+      "delivery::application::shipping_tests::ac_0002_04_restart_uses_same_upload_id"
+    ],
+    "AC-0002-05-BACKOFF": [
+      "delivery::application::shipping_tests::ac_0002_05_backoff_doubles"
+    ],
+    "AC-0002-06-RETRY-AFTER": [
+      "delivery::application::shipping_tests::ac_0002_06_retry_after",
+      "too_many_requests_is_followed"
+    ],
+    "AC-0002-07-CONFLICT": [
+      "delivery::application::shipping_tests::ac_0002_07_conflict_uses_new_id"
+    ],
+    "AC-0002-08-KEEP": [
+      "delivery::application::shipping_tests::ac_0002_08_unsent_is_kept"
+    ],
+    "AC-0002-09-ORDER": [
+      "delivery::application::shipping_tests::ac_0002_09_oldest_first"
+    ],
+    "AC-0002-10-SKIP": [
+      "delivery::application::shipping_tests::ac_0002_10_skips_waiting_one"
+    ],
+    "AC-0002-11-LIST": [
+      "delivery::application::shipping_tests::ac_0002_11_rejected_is_listed"
+    ],
+    "AC-0002-12-THREE": [
+      "delivery::application::shipping_tests::ac_0002_12_three_content_failures"
+    ],
+    "AC-0002-13-EXPIRED": [
+      "delivery::application::shipping_tests::ac_0002_13_expired_url_is_not_counted"
+    ],
+    "AC-0002-14-AGAIN": [
+      "delivery::application::shipping_tests::ac_0002_14_resend"
+    ],
+    "AC-0002-15-DELETE": [
+      "delivery::application::shipping_tests::ac_0002_15_discard"
+    ],
+    "AC-0002-16-LENT": [
+      "delivery::application::shipping_tests::ac_0002_16_discard_while_playing"
+    ],
+    "AC-0002-17-EXPIRE": [
+      "delivery::application::shipping_tests::ac_0002_17_18_retention_boundary"
+    ],
+    "AC-0002-18-WITHIN": [
+      "delivery::application::shipping_tests::ac_0002_17_18_retention_boundary"
+    ],
+    "AC-0002-19-CLOCK-JUMP": [
+      "delivery::application::shipping_tests::ac_0002_19_pc_clock_jump"
+    ],
+    "AC-0002-20-LENT": [
+      "delivery::application::shipping_tests::ac_0002_20_expired_while_playing"
+    ],
+    "AC-0002-21-OLDEST": [
+      "delivery::application::shipping_tests::ac_0002_21_deletes_oldest_until_enough"
+    ],
+    "AC-0002-22-UNSENT": [
+      "delivery::application::shipping_tests::ac_0002_22_unsent_is_not_deleted_for_space"
+    ],
+    "AC-0002-23-NOTICE": [
+      "delivery::application::shipping_tests::ac_0002_23_low_space_notice_once"
+    ],
+    "AC-0002-24-SHOW": [
+      "ac_0002_24_delay_offline_and_key_are_told_apart",
+      "delivery::application::shipping_tests::ac_0002_24_delay_is_shown"
+    ],
+    "AC-0002-25-OFFLINE": [
+      "ac_0002_24_delay_offline_and_key_are_told_apart",
+      "delivery::application::shipping_tests::ac_0002_25_offline_is_not_delay"
+    ],
+    "AC-0002-26-KEY": [
+      "ac_0002_24_delay_offline_and_key_are_told_apart",
+      "delivery::application::shipping_tests::ac_0002_26_key_rejected_is_not_delay"
+    ],
+    "AC-0002-27-REJECTED": [
+      "ac_0002_27_rejected_is_not_shown_as_delay",
+      "delivery::application::shipping_tests::ac_0002_27_rejected_is_not_delay"
+    ],
+    "AC-0003-01-EXISTING": [
+      "gathering::application::collection_tests::ac_0003_01_existing_files"
+    ],
+    "AC-0003-02-OVERLAP": [
+      "gathering::application::collection_tests::ac_0003_02_overlapping_folders"
+    ],
+    "AC-0003-03-EXT": [
+      "gathering::application::collection_tests::ac_0003_03_added_extension"
+    ],
+    "AC-0003-04-TEMP": [
+      "gathering::application::collection_tests::ac_0003_04_office_temporary"
+    ],
+    "AC-0003-05-UPDATE": [
+      "gathering::application::collection_tests::ac_0003_05_updated_file"
+    ],
+    "AC-0003-06-BUSY": [
+      "gathering::application::collection_tests::ac_0003_06_changed_while_copying",
+      "gathering::infrastructure::folder_disk::tests::change_while_copying_is_noticed"
+    ],
+    "AC-0003-07-HANDOVER": [
+      "gathering::application::collection_tests::ac_0003_07_crash_after_handing_over",
+      "gathering::application::collection_tests::ac_0003_07_crash_before_handing_over"
+    ],
+    "AC-0003-08-STOPPED": [
+      "gathering::application::collection_tests::ac_0003_08_changed_while_stopped"
+    ],
+    "AC-0003-09-EMPTY": [
+      "gathering::application::collection_tests::ac_0003_09_empty_file"
+    ],
+    "AC-0003-10-LARGE": [
+      "gathering::application::collection_tests::ac_0003_10_too_large"
+    ],
+    "AC-0003-11-REPLACE": [
+      "gathering::application::collection_tests::ac_0003_11_only_latest_is_sent"
+    ],
+    "AC-0003-12-NEW-ID": [
+      "gathering::application::collection_tests::ac_0003_12_new_upload_id_for_new_content"
+    ],
+    "AC-0003-13-DELETE": [
+      "gathering::application::collection_tests::ac_0003_13_deleted"
+    ],
+    "AC-0003-14-CHANGED-DELETE": [
+      "gathering::application::collection_tests::ac_0003_14_changed_then_deleted"
+    ],
+    "AC-0003-15-DISCONNECT": [
+      "gathering::application::collection_tests::ac_0003_15_disconnected"
+    ],
+    "AC-0003-16-REMOVED": [
+      "gathering::application::collection_tests::ac_0003_16_removed_from_settings"
+    ],
+    "AC-0003-17-RETURN": [
+      "gathering::application::collection_tests::ac_0003_17_returned"
+    ],
+    "AC-0003-18-OFFLINE": [
+      "gathering::application::collection_tests::ac_0003_18_deleted_while_offline"
+    ],
+    "AC-0003-19-READD": [
+      "gathering::application::collection_tests::ac_0003_19_added_again"
+    ],
+    "AC-0003-20-WAIT": [
+      "gathering::application::collection_tests::ac_0003_20_folder_not_found_waits"
+    ],
+    "AC-0003-21-CONFIRM": [
+      "gathering::application::collection_tests::ac_0003_21_confirmed_gone",
+      "gathering::application::collection_tests::answer_can_be_given_again_after_a_crash"
+    ],
+    "AC-0003-22-MOVED": [
+      "gathering::application::collection_tests::ac_0003_22_relocated",
+      "gathering::application::collection_tests::relocation_can_be_done_again_after_a_crash"
+    ],
+    "AC-0003-23-BACK": [
+      "gathering::application::collection_tests::ac_0003_23_renamed_back"
+    ],
+    "AC-0003-24-BACK": [
+      "gathering::application::collection_tests::ac_0003_24_clock_goes_back"
+    ],
+    "AC-0003-25-OPEN": [
+      "gathering::application::collection_tests::ac_0003_25_cloud_file"
+    ],
+    "AC-0003-26-FAIL": [
+      "gathering::application::collection_tests::ac_0003_26_cloud_file_cannot_open"
+    ],
+    "AC-0003-27-SPACE": [
+      "gathering::application::collection_tests::ac_0003_27_cloud_file_waits_for_space"
+    ],
+    "AC-0003-28-FIRST": [
+      "gathering::application::collection_tests::ac_0003_28_recordings_first"
+    ],
+    "AC-0003-29-PARALLEL": [
+      "gathering::application::collection_tests::ac_0003_29_recording_starts_during_document"
+    ],
+    "AC-0003-30-TASKS": [
+      "gathering::application::collection_tests::ac_0003_30_task_change_is_not_blocked"
+    ],
+    "AC-0003-31-ONE": [
+      "gathering::application::collection_tests::ac_0003_31_one_copy_at_a_time"
+    ],
+    "AC-0003-32-REFUSE": [
+      "gathering::application::collection_tests::ac_0003_32_refused_when_nearly_full"
+    ],
+    "AC-0003-33-DOC": [
+      "gathering::application::collection_tests::ac_0003_33_document_refused"
+    ],
+    "AC-0003-34-REPORT": [
+      "gathering::application::collection_tests::ac_0003_34_report_refused"
+    ],
+    "AC-0003-35-EXT-OFF": [
+      "gathering::application::collection_tests::ac_0003_35_removed_extension"
+    ],
+    "AC-0003-36-RENAME-CASE": [
+      "gathering::application::collection_tests::ac_0003_36_paths_that_differ_only_in_case_are_the_same_file"
+    ],
+    "AC-0003-37-SAME-AGAIN": [
+      "gathering::application::collection_tests::ac_0003_37_same_content_is_not_sent_again"
+    ],
+    "AC-0003-38-CHANGED-AGAIN": [
+      "gathering::application::collection_tests::ac_0003_38_changed_while_removed"
+    ],
+    "AC-0003-39-DISCONNECTED": [
+      "gathering::application::collection_tests::ac_0003_39_disconnected_folder_does_not_accept_the_answer"
+    ],
+    "AC-0003-40-RETURN-ANSWERED": [
+      "gathering::application::collection_tests::ac_0003_40_returned_after_the_answer"
+    ],
+    "AC-0003-41-LINK": [
+      "gathering::infrastructure::folder_disk::tests::ac_0003_41_links_are_neither_collected_nor_missing"
+    ],
+    "AC-0004-01-VALID": [
+      "delivery::application::connection_tests::ac_0004_01_valid_key"
+    ],
+    "AC-0004-02-INVALID": [
+      "delivery::application::connection_tests::ac_0004_02_invalid_key"
+    ],
+    "AC-0004-03-FORM": [
+      "delivery::application::connection_tests::ac_0004_03_short_key"
+    ],
+    "AC-0004-04-UNREACHABLE": [
+      "ac_0004_04_input_is_kept",
+      "delivery::application::connection_tests::ac_0004_04_unreachable"
+    ],
+    "AC-0004-05-SEND-FIRST": [
+      "delivery::application::connection_tests::ac_0004_05_send_first_then_switch"
+    ],
+    "AC-0004-06-TIMEOUT": [
+      "delivery::application::connection_tests::ac_0004_06_gives_up_after_two_minutes"
+    ],
+    "AC-0004-07-CANCEL": [
+      "delivery::application::connection_tests::ac_0004_07_cancel"
+    ],
+    "AC-0004-08-REASON": [
+      "ac_0004_08_tray_shows_key_switch"
+    ],
+    "AC-0004-09-BLOCK": [
+      "delivery::application::connection_tests::ac_0004_09_rejected_recording_blocks"
+    ],
+    "AC-0004-10-OLD-KEY": [
+      "delivery::application::connection_tests::ac_0004_10_old_key_is_invalid"
+    ],
+    "AC-0004-11-SWITCH": [
+      "ac_0004_11_switch_sends_all_documents_again",
+      "delivery::application::connection_tests::ac_0004_11_switch_clears_results"
+    ],
+    "AC-0004-12-SAME-NAME": [
+      "delivery::application::connection_tests::ac_0004_12_same_name_other_device"
+    ],
+    "AC-0004-13-REISSUE": [
+      "delivery::application::connection_tests::ac_0004_13_reissued_key"
+    ],
+    "AC-0004-14-STORED": [
+      "ac_0004_14_key_is_not_stored_in_plain_text"
+    ],
+    "AC-0004-15-UPLOAD": [
+      "ac_0004_15_upload_has_no_authorization"
+    ],
+    "AC-0004-16-MASK": [
+      "ac_0004_16_key_is_never_shown"
+    ],
+    "AC-0004-17-BADCERT": [
+      "ac_0004_17_unverifiable_certificate"
+    ],
+    "AC-0004-18-PLAIN": [
+      "delivery::application::connection_tests::ac_0004_18_plain_http_url"
+    ],
+    "AC-0004-19-STOP": [
+      "ac_0004_19_task_changes_stop_too",
+      "delivery::application::connection_tests::ac_0004_19_unauthorized_stops"
+    ],
+    "AC-0004-20-REPLACE": [
+      "delivery::application::connection_tests::ac_0004_20_replaced_key_continues"
+    ],
+    "AC-0004-21-PROMPT": [
+      "ac_0004_21_unregistered_prompt_is_shown",
+      "delivery::application::connection_tests::ac_0004_21_unregistered_prompt"
+    ],
+    "AC-0004-22-LAST-REJECTED": [
+      "delivery::application::connection_tests::ac_0004_22_last_video_is_rejected",
+      "recording_and_collection_resume_when_the_switch_fails"
+    ],
+    "AC-0004-23-LAST-UNAUTHORIZED": [
+      "delivery::application::connection_tests::ac_0004_23_key_is_rejected_after_stopping"
+    ],
+    "AC-0004-24-CRASH-BEFORE": [
+      "ac_0004_24_previous_device_continues_after_a_crash",
+      "delivery::application::connection_tests::ac_0004_24_key_and_device_never_disagree"
+    ],
+    "AC-0004-25-CRASH-AFTER": [
+      "ac_0004_25_switch_is_finished_after_a_crash",
+      "delivery::application::connection_tests::ac_0004_25_switch_continues_after_a_crash"
+    ],
+    "AC-0004-26-REFUSED-RECORDING": [
+      "ac_0004_26_recording_continues_when_the_switch_is_refused"
+    ],
+    "AC-0004-27-REJECTED-CHANGE": [
+      "delivery::application::connection_tests::ac_0004_27_rejected_change_is_not_lost"
+    ],
+    "AC-0005-01-OPEN": [
+      "ac_0005_01_one_screen"
+    ],
+    "AC-0005-02-AGAIN": [
+      "ac_0005_02_single_window_comes_to_front"
+    ],
+    "AC-0005-03-DATES": [
+      "retrospect::application::today_tests::ac_0005_03_dates_are_separate"
+    ],
+    "AC-0005-04-THEME": [
+      "ac_0005_04_theme_follows_windows"
+    ],
+    "AC-0005-05-TODAY": [
+      "retrospect::application::today_tests::ac_0005_05_today_matches_server"
+    ],
+    "AC-0005-06-PAST": [
+      "retrospect::application::today_tests::ac_0005_06_previous_day"
+    ],
+    "AC-0005-07-MIDNIGHT": [
+      "retrospect::application::today_tests::ac_0005_07_midnight_split"
+    ],
+    "AC-0005-08-TIMEZONE": [
+      "retrospect::application::today_tests::ac_0005_08_japan_time_everywhere"
+    ],
+    "AC-0005-09-PARTIAL": [
+      "retrospect::application::today_tests::ac_0005_09_partial"
+    ],
+    "AC-0005-10-NONE-YET": [
+      "retrospect::application::today_tests::ac_0005_10_nothing_yet"
+    ],
+    "AC-0005-11-NO-RECORD": [
+      "retrospect::application::today_tests::ac_0005_11_no_recordings"
+    ],
+    "AC-0005-12-EMPTY": [
+      "retrospect::application::today_tests::ac_0005_12_empty_day"
+    ],
+    "AC-0005-13-CACHED": [
+      "retrospect::application::today_tests::ac_0005_13_cached_after_restart"
+    ],
+    "AC-0005-14-NEVER": [
+      "retrospect::application::today_tests::ac_0005_14_never_received"
+    ],
+    "AC-0005-15-AUTO": [
+      "retrospect::application::today_tests::ac_0005_15_refreshes_every_five_minutes",
+      "retrospect::application::today_tests::refreshes_as_soon_as_it_is_online_again"
+    ],
+    "AC-0006-01-CARRY": [
+      "retrospect::application::today_tests::ac_0006_01_carried_over"
+    ],
+    "AC-0006-02-TOMORROW": [
+      "retrospect::application::today_tests::ac_0006_02_tomorrow"
+    ],
+    "AC-0006-03-SORT": [
+      "retrospect::application::today_tests::ac_0006_03_sort"
+    ],
+    "AC-0006-04-ROLLOVER": [
+      "retrospect::application::today_tests::ac_0006_04_rollover_offline",
+      "retrospect::application::today_tests::refreshes_when_the_date_changes"
+    ],
+    "AC-0006-05-ADDED": [
+      "retrospect::application::today_tests::ac_0006_05_add"
+    ],
+    "AC-0006-06-TRIM": [
+      "retrospect::application::today_tests::ac_0006_06_trim"
+    ],
+    "AC-0006-07-BLANK": [
+      "ac_0006_07_blank_title_is_explained",
+      "retrospect::application::today_tests::ac_0006_07_blank"
+    ],
+    "AC-0006-08-LIMIT": [
+      "retrospect::application::today_tests::ac_0006_08_title_limit"
+    ],
+    "AC-0006-09-NOTE-LIMIT": [
+      "retrospect::application::today_tests::ac_0006_09_note_limit"
+    ],
+    "AC-0006-10-EMOJI": [
+      "retrospect::application::today_tests::ac_0006_10_emoji"
+    ],
+    "AC-0006-11-ORDER": [
+      "retrospect::application::today_tests::ac_0006_11_order"
+    ],
+    "AC-0006-12-LOST-REPLY": [
+      "retrospect::application::today_tests::ac_0006_12_lost_reply"
+    ],
+    "AC-0006-13-MOVE": [
+      "retrospect::application::today_tests::ac_0006_13_move_to_tomorrow"
+    ],
+    "AC-0006-14-KEEP-ORDER": [
+      "retrospect::application::today_tests::ac_0006_14_keeps_order"
+    ],
+    "AC-0006-15-DONE-KEPT": [
+      "retrospect::application::today_tests::ac_0006_15_done_is_kept"
+    ],
+    "AC-0006-16-DISMISS-HIDDEN": [
+      "retrospect::application::today_tests::ac_0006_16_dismissed_is_hidden"
+    ],
+    "AC-0006-17-FUTURE": [
+      "retrospect::application::today_tests::ac_0006_17_future_done"
+    ],
+    "AC-0006-18-CARRIED-TOMORROW": [
+      "retrospect::application::today_tests::ac_0006_18_carried_done_on_tomorrow_list"
+    ],
+    "AC-0006-19-PAST-DONE": [
+      "retrospect::application::today_tests::ac_0006_19_past_done_dismissed"
+    ],
+    "AC-0006-20-UNDO": [
+      "retrospect::application::today_tests::ac_0006_20_undo_restores_date"
+    ],
+    "AC-0006-21-UNDO-DISMISS": [
+      "retrospect::application::today_tests::ac_0006_21_undo_dismiss_of_done"
+    ],
+    "AC-0006-22-FROM-DONE": [
+      "retrospect::application::today_tests::ac_0006_22_reopen_done"
+    ],
+    "AC-0006-23-FROM-DISMISSED": [
+      "retrospect::application::today_tests::ac_0006_23_reopen_dismissed"
+    ],
+    "AC-0006-24-APPLIED": [
+      "retrospect::application::today_tests::ac_0006_24_applied_is_kept"
+    ],
+    "AC-0006-25-STALE": [
+      "retrospect::application::today_tests::ac_0006_25_stale_list"
+    ],
+    "AC-0006-26-SHOWN": [
+      "refused_change_is_shown_until_confirmed",
+      "retrospect::application::today_tests::ac_0006_26_refused_is_shown",
+      "retrospect::application::today_tests::refused_addition_is_added_by_next_change"
+    ],
+    "AC-0006-27-NEXT": [
+      "retrospect::application::today_tests::ac_0006_27_next_change_is_sent",
+      "retrospect::application::today_tests::refused_addition_is_added_by_next_change"
+    ],
+    "AC-0006-28-ACK": [
+      "refused_change_is_shown_until_confirmed",
+      "retrospect::application::today_tests::ac_0006_28_acknowledge"
+    ],
+    "AC-0006-29-KILL": [
+      "retrospect::application::today_tests::ac_0006_29_survives_kill"
+    ],
+    "AC-0006-30-AUTO": [
+      "retrospect::application::today_tests::ac_0006_30_new_candidate_appears"
+    ],
+    "AC-0006-31-CACHED": [
+      "retrospect::application::today_tests::ac_0006_31_cached_list"
+    ],
+    "AC-0006-32-NEVER": [
+      "retrospect::application::today_tests::ac_0006_32_never_received_list"
+    ],
+    "AC-0007-01-RESULT": [
+      "ac_0007_07_missing_source",
+      "retrospect::application::today_tests::ac_0007_01_results_in_order"
+    ],
+    "AC-0007-02-SENT-TEXT": [
+      "retrospect::application::today_tests::ac_0007_02_trimmed_text"
+    ],
+    "AC-0007-03-ZERO": [
+      "retrospect::application::today_tests::ac_0007_03_zero"
+    ],
+    "AC-0007-04-UNKNOWN": [
+      "ac_0007_04_unknown_kind_is_skipped"
+    ],
+    "AC-0007-05-BLANK": [
+      "retrospect::application::today_tests::ac_0007_05_blank"
+    ],
+    "AC-0007-06-LONG": [
+      "retrospect::application::today_tests::ac_0007_06_long"
+    ],
+    "AC-0007-07-GONE": [
+      "ac_0007_07_missing_source"
+    ],
+    "AC-0007-08-OPEN": [
+      "ac_0007_08_reveal_in_folder"
+    ],
+    "AC-0007-09-OFFLINE": [
+      "ac_0007_09_input_is_kept_when_offline",
+      "retrospect::application::today_tests::ac_0007_09_offline"
+    ],
+    "AC-0008-01-SYNC": [
+      "retrospect::application::player_tests::ac_0008_01_in_sync",
+      "retrospect::application::player_tests::slow_devices_start_together"
+    ],
+    "AC-0008-02-SAME-FILE": [
+      "retrospect::application::player_tests::ac_0008_02_same_segment"
+    ],
+    "AC-0008-03-SEEK": [
+      "retrospect::application::player_tests::ac_0008_03_seek"
+    ],
+    "AC-0008-04-NEXT": [
+      "retrospect::application::player_tests::ac_0008_04_next_segment"
+    ],
+    "AC-0008-05-SWITCH": [
+      "retrospect::application::player_tests::ac_0008_05_switch_monitor"
+    ],
+    "AC-0008-06-NO-MIC": [
+      "player_explains_missing_recordings",
+      "retrospect::application::player_tests::ac_0008_06_no_microphone"
+    ],
+    "AC-0008-07-NONE": [
+      "player_explains_missing_recordings",
+      "retrospect::application::player_tests::ac_0008_07_none"
+    ],
+    "AC-0008-08-SKIP": [
+      "player_explains_missing_recordings",
+      "retrospect::application::player_tests::ac_0008_08_skip_gap"
+    ],
+    "AC-0008-09-FAST": [
+      "retrospect::application::player_tests::ac_0008_09_fast"
+    ],
+    "AC-0008-10-MUTE": [
+      "retrospect::application::player_tests::ac_0008_10_mute"
+    ],
+    "AC-0008-11-JUMP": [
+      "player_explains_missing_recordings",
+      "retrospect::application::player_tests::ac_0008_11_from_activity"
+    ],
+    "AC-0008-12-EXPIRED": [
+      "activity_without_recording_cannot_be_played",
+      "retrospect::application::player_tests::ac_0008_12_expired_activity"
+    ],
+    "AC-0008-13-CRASH": [
+      "retrospect::application::player_tests::ac_0008_13_crash_while_lent"
+    ],
+    "AC-0008-14-LATE": [
+      "player_explains_missing_recordings",
+      "retrospect::application::player_tests::ac_0008_14_late_recording"
+    ],
+    "AC-0009-01-NEWER": [
+      "upkeep::application::update_tests::ac_0009_01_newer"
+    ],
+    "AC-0009-02-OLDER": [
+      "upkeep::application::update_tests::ac_0009_02_older"
+    ],
+    "AC-0009-03-DOWN": [
+      "upkeep::application::update_tests::ac_0009_03_unreachable"
+    ],
+    "AC-0009-04-BAD": [
+      "upkeep::application::update_tests::ac_0009_04_bad_signature"
+    ],
+    "AC-0009-05-GOOD": [
+      "upkeep::application::update_tests::ac_0009_05_good_signature"
+    ],
+    "AC-0009-06-LOCKED": [
+      "upkeep::application::update_tests::ac_0009_06_locked"
+    ],
+    "AC-0009-07-BUSY": [
+      "upkeep::application::update_tests::ac_0009_07_not_locked_for_a_day"
+    ],
+    "AC-0009-08-NOT-CLOSED": [
+      "upkeep::application::update_tests::ac_0009_08_not_closed"
+    ],
+    "AC-0009-09-NEXT": [
+      "upkeep::application::update_tests::ac_0009_09_waits_a_day_after_giving_up"
+    ],
+    "AC-0009-10-KEPT": [
+      "ac_0009_10_settings_survive_update"
+    ],
+    "AC-0009-11-BACK": [
+      "upkeep::application::update_tests::ac_0009_11_installer_fails"
+    ],
+    "AC-0009-12-SUCCESS": [
+      "upkeep::application::update_tests::ac_0009_12_runs_for_a_minute"
+    ],
+    "AC-0009-13-CRASH": [
+      "upkeep::application::update_tests::ac_0009_13_new_version_crashes"
+    ],
+    "AC-0009-14-LIMIT": [
+      "upkeep::application::update_tests::ac_0009_14_three_failures"
+    ],
+    "AC-0009-15-INTERVAL": [
+      "upkeep::application::update_tests::ac_0009_15_retry_interval"
+    ],
+    "AC-0009-16-SUPERSEDE": [
+      "upkeep::application::update_tests::ac_0009_16_superseded"
+    ],
+    "AC-0009-17-TAMPERED": [
+      "upkeep::application::update_tests::ac_0009_17_installer_changed_after_download_is_not_started"
+    ],
+    "AC-0010-01-MANIFEST": [
+      "ac_0010_01_no_admin_rights"
+    ],
+    "AC-0010-02-ON": [
+      "ac_0010_02_autostart_after_install"
+    ],
+    "AC-0010-03-OFF": [
+      "ac_0010_03_no_autostart_after_uninstall"
+    ],
+    "AC-0010-04-ALL-SENT": [
+      "ac_0010_04_everything_is_sent_then_deleted"
+    ],
+    "AC-0010-05-NOT-RUNNING": [
+      "ac_0010_05_unfinished_file_is_counted"
+    ],
+    "AC-0010-06-TIME": [
+      "ac_0010_06_gives_up_after_two_minutes"
+    ],
+    "AC-0010-07-COUNT": [
+      "ac_0010_07_counts_are_shown"
+    ],
+    "AC-0010-08-KEEP": [
+      "ac_0010_08_keep"
+    ],
+    "AC-0010-09-DELETE": [
+      "ac_0010_09_delete"
+    ],
+    "AC-0010-10-CANCEL": [
+      "ac_0010_10_cancel"
+    ],
+    "AC-0010-11-CONTINUE": [
+      "ac_0010_11_continue_after_reinstall"
+    ],
+    "AC-0010-12-RECOLLECT": [
+      "ac_0010_12_documents_are_collected_again"
+    ],
+    "AC-0010-13-OTHER-KEY": [
+      "ac_0010_13_other_key_is_refused"
+    ],
+    "AC-0010-14-REJECTED-CHANGE": [
+      "ac_0010_14_rejected_change_is_asked"
+    ]
+  },
+  "coverage": {
+    "format": "lcov",
+    "unit": "lines",
+    "files": {
+      "src/app/adapters.rs": [
+        35,
+        39
+      ],
+      "src/app/parts.rs": [
+        42,
+        45
+      ],
+      "src/app/runtime.rs": [
+        383,
+        433
+      ],
+      "src/app/setup.rs": [
+        15,
+        24
+      ],
+      "src/app/stop_requests.rs": [
+        69,
+        72
+      ],
+      "src/app/tray.rs": [
+        12,
+        41
+      ],
+      "src/app/uninstall_steps.rs": [
+        64,
+        65
+      ],
+      "src/app/window.rs": [
+        255,
+        295
+      ],
+      "src/app/workers.rs": [
+        0,
+        31
+      ],
+      "src/delivery/application/connection_service.rs": [
+        226,
+        236
+      ],
+      "src/delivery/application/delivery_schedule.rs": [
+        22,
+        22
+      ],
+      "src/delivery/application/fake_world.rs": [
+        330,
+        352
+      ],
+      "src/delivery/application/result_service.rs": [
+        165,
+        174
+      ],
+      "src/delivery/application/search.rs": [
+        10,
+        13
+      ],
+      "src/delivery/application/server_call.rs": [
+        11,
+        15
+      ],
+      "src/delivery/application/shipping_service.rs": [
+        508,
+        532
+      ],
+      "src/delivery/application/upload.rs": [
+        67,
+        76
+      ],
+      "src/delivery/domain/backoff.rs": [
+        7,
+        7
+      ],
+      "src/delivery/domain/device_key.rs": [
+        18,
+        18
+      ],
+      "src/delivery/domain/document_shipment.rs": [
+        76,
+        81
+      ],
+      "src/delivery/domain/missing_report.rs": [
+        28,
+        32
+      ],
+      "src/delivery/domain/received_results.rs": [
+        49,
+        51
+      ],
+      "src/delivery/domain/recording_shipment.rs": [
+        115,
+        115
+      ],
+      "src/delivery/domain/retention_period.rs": [
+        3,
+        3
+      ],
+      "src/delivery/domain/server_connection.rs": [
+        73,
+        73
+      ],
+      "src/delivery/domain/storage_level.rs": [
+        7,
+        7
+      ],
+      "src/delivery/domain/storage_monitor.rs": [
+        19,
+        20
+      ],
+      "src/delivery/domain/task.rs": [
+        9,
+        9
+      ],
+      "src/delivery/domain/task_change_queue.rs": [
+        34,
+        35
+      ],
+      "src/delivery/infrastructure/delivery_store.rs": [
+        59,
+        67
+      ],
+      "src/delivery/infrastructure/http_server.rs": [
+        104,
+        119
+      ],
+      "src/delivery/infrastructure/key_file.rs": [
+        21,
+        24
+      ],
+      "src/delivery/infrastructure/shipment_disk.rs": [
+        36,
+        40
+      ],
+      "src/delivery/infrastructure/wire.rs": [
+        137,
+        165
+      ],
+      "src/delivery/presentation/notices.rs": [
+        25,
+        32
+      ],
+      "src/delivery/presentation/server_settings.rs": [
+        82,
+        176
+      ],
+      "src/delivery/presentation/shipping_banner.rs": [
+        25,
+        26
+      ],
+      "src/gathering/application/collection_service.rs": [
+        324,
+        334
+      ],
+      "src/gathering/application/scan_schedule.rs": [
+        35,
+        36
+      ],
+      "src/gathering/domain/collection_settings.rs": [
+        59,
+        60
+      ],
+      "src/gathering/domain/source_file.rs": [
+        78,
+        79
+      ],
+      "src/gathering/domain/watched_folder.rs": [
+        35,
+        36
+      ],
+      "src/gathering/infrastructure/collection_store.rs": [
+        25,
+        25
+      ],
+      "src/gathering/infrastructure/folder_disk.rs": [
+        160,
+        168
+      ],
+      "src/gathering/infrastructure/folder_watcher.rs": [
+        90,
+        93
+      ],
+      "src/gathering/presentation/folder_settings.rs": [
+        84,
+        93
+      ],
+      "src/gathering/presentation/notices.rs": [
+        4,
+        5
+      ],
+      "src/main.rs": [
+        0,
+        3
+      ],
+      "src/platform/disk.rs": [
+        8,
+        8
+      ],
+      "src/platform/japan_time.rs": [
+        24,
+        24
+      ],
+      "src/platform/json_store.rs": [
+        55,
+        66
+      ],
+      "src/platform/log.rs": [
+        18,
+        20
+      ],
+      "src/platform/look.rs": [
+        263,
+        273
+      ],
+      "src/platform/web.rs": [
+        32,
+        35
+      ],
+      "src/recording/application/fake_pc.rs": [
+        257,
+        260
+      ],
+      "src/recording/application/notice_limiter.rs": [
+        6,
+        6
+      ],
+      "src/recording/application/recording_service.rs": [
+        461,
+        474
+      ],
+      "src/recording/application/source_track.rs": [
+        109,
+        114
+      ],
+      "src/recording/domain/capture_source.rs": [
+        28,
+        28
+      ],
+      "src/recording/domain/recorded_segment.rs": [
+        6,
+        6
+      ],
+      "src/recording/domain/recorder.rs": [
+        72,
+        74
+      ],
+      "src/recording/domain/recording_state.rs": [
+        28,
+        31
+      ],
+      "src/recording/domain/segment_file.rs": [
+        65,
+        67
+      ],
+      "src/recording/domain/time_base.rs": [
+        17,
+        17
+      ],
+      "src/recording/infrastructure/fragmented_mp4.rs": [
+        166,
+        169
+      ],
+      "src/recording/infrastructure/monitor_id.rs": [
+        36,
+        36
+      ],
+      "src/recording/infrastructure/picture_size.rs": [
+        45,
+        45
+      ],
+      "src/recording/infrastructure/segment_disk.rs": [
+        83,
+        97
+      ],
+      "src/recording/presentation/notices.rs": [
+        33,
+        40
+      ],
+      "src/recording/presentation/quit_dialog.rs": [
+        24,
+        24
+      ],
+      "src/retrospect/application/player_service.rs": [
+        261,
+        273
+      ],
+      "src/retrospect/application/search_service.rs": [
+        10,
+        12
+      ],
+      "src/retrospect/application/today_service.rs": [
+        164,
+        169
+      ],
+      "src/retrospect/domain/day_report.rs": [
+        21,
+        25
+      ],
+      "src/retrospect/domain/playback.rs": [
+        55,
+        64
+      ],
+      "src/retrospect/domain/search_query.rs": [
+        14,
+        14
+      ],
+      "src/retrospect/domain/task_board.rs": [
+        24,
+        24
+      ],
+      "src/retrospect/domain/task_change.rs": [
+        11,
+        11
+      ],
+      "src/retrospect/domain/task_item.rs": [
+        70,
+        71
+      ],
+      "src/retrospect/presentation/date_picker.rs": [
+        36,
+        93
+      ],
+      "src/retrospect/presentation/day_pane.rs": [
+        120,
+        131
+      ],
+      "src/retrospect/presentation/player_view.rs": [
+        212,
+        238
+      ],
+      "src/retrospect/presentation/search_view.rs": [
+        88,
+        92
+      ],
+      "src/retrospect/presentation/tasks_pane.rs": [
+        273,
+        301
+      ],
+      "src/upkeep/application/uninstall.rs": [
+        77,
+        78
+      ],
+      "src/upkeep/application/update_service.rs": [
+        220,
+        228
+      ],
+      "src/upkeep/domain/app_update.rs": [
+        77,
+        83
+      ],
+      "src/upkeep/domain/app_version.rs": [
+        22,
+        22
+      ],
+      "src/upkeep/domain/installation.rs": [
+        42,
+        42
+      ],
+      "src/upkeep/infrastructure/github_releases.rs": [
+        62,
+        82
+      ],
+      "src/upkeep/infrastructure/program_disk.rs": [
+        62,
+        76
+      ],
+      "src/upkeep/infrastructure/registration.rs": [
+        21,
+        21
+      ],
+      "src/upkeep/infrastructure/update_file.rs": [
+        9,
+        12
+      ],
+      "src/upkeep/presentation/notices.rs": [
+        0,
+        10
+      ],
+      "src/upkeep/presentation/setup_view.rs": [
+        45,
+        47
+      ]
+    }
+  },
+  "lint": {
+    "tools": [
+      "go vet"
+    ],
+    "findings": [
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "kind",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      },
+      {
+        "tool": "go vet",
+        "rule": "crate_types",
+        "level": "warning",
+        "file": "",
+        "line": 0,
+        "message": ""
+      }
+    ]
+  }
+}
