@@ -1,5 +1,5 @@
-# バージョンのタグ（v1.2.3）を push すると、全テストに合格した後でインストーラーをビルドし、お試し版（プレリリース）として公開する。
-# 署名の鍵は使わない。そのため、アプリの自動更新は働かない（packaging/README.md）。
+# バージョンのタグ（v1.2.3）を push すると、全テストに合格した後でインストーラーをビルドし、リリースとして公開する。
+# 入っているアプリは、最新のリリースを見つけて自動で更新する。プレリリースにすると見つけられない（packaging/README.md）。
 name: release
 
 on:
@@ -10,7 +10,7 @@ permissions:
   contents: read
 
 jobs:
-  # テストが失敗したバージョンを公開しない
+  # テストが失敗したバージョンを公開しない。公開すると、利用者のアプリが自動で更新してしまうため
   test:
     uses: ./.github/workflows/test.yml
 
@@ -50,5 +50,5 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" kenbun-setup.exe --prerelease
+          gh release create "$GITHUB_REF_NAME" kenbun-setup.exe
           --repo "$GITHUB_REPOSITORY" --title "Kenbun $GITHUB_REF_NAME" --generate-notes

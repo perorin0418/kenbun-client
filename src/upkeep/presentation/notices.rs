@@ -4,7 +4,7 @@ pub fn text(notice: &UpkeepNotice) -> (String, String) {
     match notice {
         UpkeepNotice::NotGenuine { version } => (
             "更新を取りやめました".into(),
-            format!("{version} のファイルが、配布元の作ったものと確認できなかったため、削除しました。"),
+            format!("{version} のファイルが、配布元のハッシュ値と一致しなかったため、削除しました。"),
         ),
         UpkeepNotice::UpdatingSoon { version, minutes } => {
             (format!("{minutes} 分後に更新します"), format!("{version} に更新します。記録は、更新の間だけ停止します。"))

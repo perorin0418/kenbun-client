@@ -37,11 +37,6 @@ use crate::upkeep::infrastructure::program_disk::{ProgramDisk, UpdateLauncher};
 use crate::upkeep::infrastructure::registration;
 use crate::upkeep::infrastructure::windows_registry::CurrentUser;
 
-/// 配布元の公開鍵。リリースのビルドで渡す。無ければ、どの更新も受け付けない
-const PUBLIC_KEY: &str = match option_env!("KENBUN_PUBLIC_KEY") {
-    Some(key) => key,
-    None => "",
-};
 /// 前のアプリが終わるのを待つ長さ
 const INSTANCE_WAIT_MS: u64 = 10_000;
 /// 前のアプリの通信が終わらず、保存データをまだ開けないときに待つ長さ
@@ -160,12 +155,7 @@ fn open_app(installation: &Installation, startup: Startup) -> Result<Arc<App>, S
         vault: Arc::new(KeyFile::new(&folder.key(), UserProtection)),
         gateway: Arc::new(HttpGateway::new(&Trust::System)),
         toaster: Arc::new(toast::WindowsToaster),
-        releases: Arc::new(GithubReleases::new(
-            &Trust::System,
-            ReleaseSite::default(),
-            &folder.updates(),
-            PUBLIC_KEY,
-        )),
+        releases: Arc::new(GithubReleases::new(&Trust::System, ReleaseSite::default(), &folder.updates())),
         launcher: Arc::new(UpdateLauncher),
     };
     App::open(parts, folder, startup)

@@ -1,100 +1,125 @@
-//! 新しいバージョンの取得と、配布元の署名の検証。実際の HTTPS で確認する。
+//! 新しいバージョンの取得と、GitHub が返すハッシュ値との照合。実際の HTTPS で確認する。
 
 mod support;
 
-use std::io::Cursor;
+use std::path::PathBuf;
 
 use kenbun::upkeep::domain::app_version::AppVersion;
 use kenbun::upkeep::domain::ports::ReleaseSource;
 use kenbun::upkeep::infrastructure::github_releases::{GithubReleases, ReleaseSite};
-use minisign::{KeyAlgorithm, KeyPair};
+use sha2::{Digest, Sha256};
 use support::server::MockServer;
 
 const CONTENT: &[u8] = b"installer of v1.2.3";
 
 struct Site {
     server: MockServer,
-    keys: KeyPair,
-    folder: tempfile::TempDir,
+    releases: GithubReleases,
+    _folder: tempfile::TempDir,
 }
 
 impl Site {
-    /// `signed` は署名した内容、`comment` は署名に含めるバージョン
-    fn new(signed: &[u8], comment: &str) -> Self {
-        Self::with(KeyAlgorithm::Ed25519, signed, comment)
-    }
-
-    fn with(algorithm: KeyAlgorithm, signed: &[u8], comment: &str) -> Self {
+    /// 最新のリリースの応答を決める
+    fn new(tag: &str, digest: Option<&str>) -> Self {
         let server = MockServer::start();
-        let keys = KeyPair::generate_unencrypted_keypair(algorithm).unwrap();
-        let signature = minisign::sign(Some(&keys.pk), &keys.sk, Cursor::new(signed), Some(comment), None).unwrap();
         let moved = format!("https://{}/moved/setup", server.host);
-        let files = [
-            ("/latest", (200, None, br#"{"tag_name":"v1.2.3"}"#.to_vec())),
+        server.world().files = [
             // GitHub と同じように、内容は別の場所へ転送する
             ("/download/v1.2.3/kenbun-setup.exe", (302, Some(moved), Vec::new())),
             ("/moved/setup", (200, None, CONTENT.to_vec())),
-            ("/download/v1.2.3/kenbun-setup.exe.minisig", (200, None, signature.to_string().into_bytes())),
-        ];
-        server.world().files = files.into_iter().map(|(path, file)| (path.to_string(), file)).collect();
-        Self { server, keys, folder: tempfile::tempdir().unwrap() }
-    }
-
-    fn releases(&self, public_key: &str) -> GithubReleases {
+        ]
+        .map(|(path, file)| (path.to_string(), file))
+        .into();
+        let folder = tempfile::tempdir().unwrap();
         let site = ReleaseSite {
-            latest_url: format!("https://{}/latest", self.server.host),
-            download_url: format!("https://{}/download", self.server.host),
+            latest_url: format!("https://{}/latest", server.host),
+            download_url: format!("https://{}/download", server.host),
         };
-        GithubReleases::new(&self.server.trust, site, self.folder.path(), public_key)
+        let releases = GithubReleases::new(&server.trust, site, folder.path());
+        let site = Self { server, releases, _folder: folder };
+        site.publish(tag, digest);
+        site
     }
 
-    fn public_key(&self) -> String {
-        self.keys.pk.to_box().unwrap().to_string()
+    fn publish(&self, tag: &str, digest: Option<&str>) {
+        let assets = serde_json::json!([
+            { "name": "other.zip", "digest": digest_of(b"other") },
+            { "name": "kenbun-setup.exe", "digest": digest },
+        ]);
+        let body = serde_json::json!({ "tag_name": tag, "assets": assets }).to_string().into_bytes();
+        self.server.world().files.insert("/latest".into(), (200, None, body));
+    }
+
+    fn download(&self) -> Result<PathBuf, String> {
+        self.releases.download(AppVersion::parse("v1.2.3").unwrap())
     }
 }
 
+fn digest_of(content: &[u8]) -> String {
+    let hex: String = Sha256::digest(content).iter().map(|b| format!("{b:02x}")).collect();
+    format!("sha256:{hex}")
+}
+
 #[test]
-fn downloads_and_verifies_the_latest() {
-    // minisign の、前からある方式と、新しい既定の方式
-    for algorithm in [KeyAlgorithm::Ed25519, KeyAlgorithm::SlhDsa] {
-        let site = Site::with(algorithm, CONTENT, "kenbun v1.2.3");
-        let releases = site.releases(&site.public_key());
-        let version = releases.latest().unwrap();
-        let installer = releases.download(version).unwrap();
-        let genuine = releases.is_genuine(&installer);
-        println!("実際: {algorithm}：バージョン={version}、署名の検証={genuine}");
+fn downloads_and_checks_the_latest() {
+    let lower = digest_of(CONTENT);
+    let upper = format!("sha256:{}", lower.trim_start_matches("sha256:").to_uppercase());
+    for digest in [lower, upper] {
+        let site = Site::new("v1.2.3", Some(&digest));
+        let version = site.releases.latest().unwrap();
+        let installer = site.download().unwrap();
+        let genuine = site.releases.is_genuine(&installer);
+        println!("実際: バージョン={version}、{digest} との一致={genuine}");
         assert_eq!(Some(version), AppVersion::parse("v1.2.3"));
         assert_eq!(std::fs::read(&installer).unwrap(), CONTENT);
         assert!(genuine);
-        releases.delete(&installer);
-        assert!(!installer.exists());
+        site.releases.delete(&installer);
+        let left = std::fs::read_dir(installer.parent().unwrap()).unwrap().count();
+        println!("実際: 削除した後に残ったファイル={left}");
+        assert_eq!(left, 0);
     }
 }
 
 #[test]
-fn rejects_what_the_publisher_did_not_sign() {
-    let other = KeyPair::generate_unencrypted_keypair(KeyAlgorithm::Ed25519).unwrap().pk.to_box().unwrap().to_string();
+fn rejects_what_differs_from_the_hash() {
+    let site = Site::new("v1.2.3", Some(&digest_of(b"installer of v1.2.4")));
+    let broken = site.releases.is_genuine(&site.download().unwrap());
+
+    let site = Site::new("v1.2.3", Some(&digest_of(CONTENT)));
+    let installer = site.download().unwrap();
+    std::fs::write(&installer, b"installer of v1.2.4").unwrap();
+    let changed = site.releases.is_genuine(&installer);
+
+    let installer = site.download().unwrap();
+    std::fs::remove_file(installer.with_extension("sha256")).unwrap();
+    let lost = site.releases.is_genuine(&installer);
+    println!("実際: 取得したときの違い={broken}、取得した後の変化={changed}、保存したハッシュ値が無い={lost}");
+    assert_eq!((broken, changed, lost), (false, false, false));
+}
+
+#[test]
+fn does_not_download_without_a_usable_hash() {
+    let good = digest_of(CONTENT);
     let cases = [
-        ("内容が違う", Site::new(b"something else", "kenbun v1.2.3"), None),
-        ("前のバージョンの署名", Site::new(CONTENT, "kenbun v1.2.2"), None),
-        ("別の鍵", Site::new(CONTENT, "kenbun v1.2.3"), Some(other)),
-        ("鍵が無い", Site::new(CONTENT, "kenbun v1.2.3"), Some(String::new())),
+        ("ハッシュ値が無い", "v1.2.3", None),
+        ("方式が違う", "v1.2.3", Some(good.replace("sha256", "sha512"))),
+        ("短い", "v1.2.3", Some(good[..good.len() - 1].to_string())),
+        ("16 進でない", "v1.2.3", Some(format!("{}g", &good[..good.len() - 1]))),
+        ("調べた後に新しいリリースが出た", "v1.2.4", Some(good.clone())),
     ];
-    for (name, site, key) in cases {
-        let releases = site.releases(&key.unwrap_or_else(|| site.public_key()));
-        let installer = releases.download(releases.latest().unwrap()).unwrap();
-        let genuine = releases.is_genuine(&installer);
-        println!("実際: {name}：署名の検証={genuine}");
-        assert!(!genuine, "{name}");
+    for (name, tag, digest) in cases {
+        let site = Site::new(tag, digest.as_deref());
+        let result = site.download();
+        println!("実際: {name}：取得の結果={result:?}");
+        assert!(result.is_err(), "{name}");
     }
 }
 
 #[test]
 fn failed_download_is_an_error() {
-    let site = Site::new(CONTENT, "kenbun v1.2.3");
+    let site = Site::new("v1.2.3", Some(&digest_of(CONTENT)));
     site.server.world().files.remove("/moved/setup");
-    let releases = site.releases(&site.public_key());
-    let result = releases.download(releases.latest().unwrap());
+    let result = site.download();
     println!("実際: 取得の結果={result:?}");
     assert!(result.is_err());
 }

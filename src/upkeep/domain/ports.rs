@@ -11,8 +11,9 @@ use super::installation::Remaining;
 /// 新しいバージョンの配布元（GitHub のリリース）。
 pub trait ReleaseSource: Send + Sync {
     fn latest(&self) -> Result<AppVersion, String>;
+    /// インストーラーと、配布元が返すハッシュ値を取得する。ハッシュ値が無ければ失敗とする
     fn download(&self, version: AppVersion) -> Result<PathBuf, String>;
-    /// 配布元の署名を検証する
+    /// 取得したときに配布元が返したハッシュ値と一致する
     fn is_genuine(&self, installer: &Path) -> bool;
     fn delete(&self, installer: &Path);
 }

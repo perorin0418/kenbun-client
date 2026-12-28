@@ -2,7 +2,6 @@
 
 fn main() {
     println!("cargo::rerun-if-changed=packaging");
-    println!("cargo::rerun-if-env-changed=KENBUN_PUBLIC_KEY");
     let for_windows = std::env::var("CARGO_CFG_TARGET_OS").is_ok_and(|os| os == "windows");
     // リソースのコンパイラーは Windows にだけある。ほかの OS では、型の検査だけに使う
     if for_windows && cfg!(windows) {

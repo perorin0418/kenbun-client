@@ -71,7 +71,7 @@ impl AppUpdate {
         }
     }
 
-    /// 署名を検証できなかった。取得した後と、入れる直前に検証する。ファイルは呼び出し側が削除する
+    /// ハッシュ値が一致しなかった。取得した後と、入れる直前に照合する。ファイルは呼び出し側が削除する
     pub fn refuse(&mut self, now: DateTime<Utc>) {
         if matches!(self.state, UpdateState::Downloaded | UpdateState::Verified) {
             self.fail(now);

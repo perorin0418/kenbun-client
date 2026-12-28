@@ -250,7 +250,7 @@ impl UpdateService {
     }
 
     fn prepare(&mut self, elapsed: i64) {
-        // 入れられないもののために、記録と収集を停止しない（INV-0501-SIGNED）
+        // 入れられないもののために、記録と収集を停止しない（INV-0501-HASH）
         if self.genuine_installer().is_none() {
             return;
         }
@@ -274,7 +274,7 @@ impl UpdateService {
         }
     }
 
-    /// 取得してから時間がたっているので、もう一度検証する。検証できなければ削除して通知し、更新をやめる。
+    /// 取得してから時間がたっているので、もう一度照合する。一致しなければ削除して通知し、更新をやめる。
     fn genuine_installer(&mut self) -> Option<PathBuf> {
         let update = self.update.as_mut()?;
         let installer = update.installer()?.clone();

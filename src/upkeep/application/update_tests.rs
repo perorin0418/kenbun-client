@@ -26,6 +26,8 @@ struct World {
     stops: u32,
     launched: Vec<PathBuf>,
     launch_fails: bool,
+    /// 配布元がハッシュ値を返さない
+    no_hash: bool,
     notices: Vec<UpkeepNotice>,
     // 置き換え
     program: &'static str,
@@ -59,6 +61,7 @@ impl Pc {
             stops: 0,
             launched: Vec::new(),
             launch_fails: false,
+            no_hash: false,
             notices: Vec::new(),
             program: "前",
             previous: None,
@@ -134,6 +137,9 @@ impl ReleaseSource for Pc {
         let mut w = self.world();
         let file = PathBuf::from(format!("setup-{version}.exe"));
         w.downloads.push(version);
+        if w.no_hash {
+            return Err("インストーラーのハッシュ値がありません".into());
+        }
         w.files.push(file.clone());
         Ok(file)
     }
@@ -267,7 +273,7 @@ fn ac_0009_03_unreachable() {
 }
 
 #[test]
-fn ac_0009_04_bad_signature() {
+fn ac_0009_04_hash_differs() {
     let pc = Pc::new(Some("v1.1.0"));
     pc.world().genuine = false;
     let mut s = pc.open("v1.0.0");
@@ -287,7 +293,7 @@ fn ready() -> (Pc, UpdateService) {
 }
 
 #[test]
-fn ac_0009_05_good_signature() {
+fn ac_0009_05_hash_matches() {
     let (_pc, s) = ready();
     println!("実際: 状態={:?}", s.update().unwrap().state());
     assert_eq!(s.update().unwrap().state(), UpdateState::Verified);
@@ -455,9 +461,9 @@ fn ac_0009_17_installer_changed_after_download_is_not_started() {
     assert_eq!(w.notices, [UpkeepNotice::NotGenuine { version: v("v1.1.0") }]);
 }
 
-/// 停止を待つ間に変わっても、実行する直前に気づき、記録と収集を再開する（INV-0501-SIGNED）
+/// 停止を待つ間に変わっても、実行する直前に気づき、記録と収集を再開する（INV-0501-HASH）
 #[test]
-fn installer_changed_while_preparing_is_not_started() {
+fn ac_0009_19_installer_changed_while_preparing_is_not_started() {
     let (pc, mut s) = ready();
     s.screen_locked();
     s.tick();
@@ -465,8 +471,33 @@ fn installer_changed_while_preparing_is_not_started() {
     pc.world().genuine = false;
     let launched = s.tick();
     let w = pc.world();
+    println!("実際: 起動={launched}、残ったファイル={:?}、停止したまま={}、通知={:?}", w.files, w.stopped, w.notices);
     assert!(!launched && w.launched.is_empty() && w.files.is_empty() && !w.stopped);
     assert_eq!(w.notices, [UpkeepNotice::NotGenuine { version: v("v1.1.0") }]);
+}
+
+#[test]
+fn ac_0009_18_no_hash() {
+    let pc = Pc::new(Some("v1.1.0"));
+    pc.world().no_hash = true;
+    let mut s = pc.open("v1.0.0");
+    // 3 回を超えて続いても、失敗には数えない
+    pc.pass(&mut s, 23 * HOUR);
+    let first = pc.world().downloads.len();
+    pc.pass(&mut s, 4 * 24 * HOUR);
+    let launched = pc.lock(&mut s);
+    let (tries, stops, notices) = {
+        let w = pc.world();
+        (w.downloads.len(), w.stops, w.notices.clone())
+    };
+    println!("実際: 23 時間の間の取得={first}、5 日間={tries}、起動={launched}、記録の停止={stops}、通知={notices:?}");
+    assert_eq!((first, tries, launched, stops), (1, 5, false, 0));
+    assert!(notices.is_empty());
+    pc.world().no_hash = false;
+    s.screen_unlocked();
+    let launched = pc.pass(&mut s, 24 * HOUR);
+    println!("実際: ハッシュ値が返った後の更新={launched}");
+    assert!(launched);
 }
 
 #[test]
