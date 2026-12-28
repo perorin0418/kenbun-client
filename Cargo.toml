@@ -1,6 +1,6 @@
 [package]
 name = "kenbun"
-version = "0.1.0"
+version = "0.0.1"
 edition = "2024"
 description = "今日やったことと、やるべき作業を管理する Windows のタスクトレイアプリ"
 repository = "https://github.com/perorin0418/kenbun-client"
