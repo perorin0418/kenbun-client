@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0005-DAY, blob: 9f0194a76a14cdb8ba9cb71319bc7fbc40dd4d12 }
+  - { id: FEAT-0005-DAY, blob: 543b70c4e057e6792ee38b40feee3df0fa2fb5fa }
 ---
 # 今日やったことの表示の詳細
 

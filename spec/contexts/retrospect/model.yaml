@@ -13,6 +13,8 @@ value_objects:
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", order: "行う日の早い順。同じ日の中では作った日時の早い順、それも同じなら作業の ID の順" }
   - name: TaskChange
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: RejectedChange
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
   - name: SearchQuery
     convention: { character_count: "Unicode のコードポイント", text_length: "1〜500", limit: "1〜100" }
   - name: SearchResult

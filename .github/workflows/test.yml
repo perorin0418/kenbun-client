@@ -1,0 +1,46 @@
+# 全テストを、Linux と Windows で実行する。
+name: test
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  linux:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+
+  windows:
+    runs-on: windows-2025
+    steps:
+      - uses: actions/checkout@v7
+      - uses: Swatinem/rust-cache@v2
+      # 録画と録音の圧縮に使う。Windows 11 には初めから入っているが、サーバー用の Windows には無い
+      - name: Media Foundation を入れる
+        shell: pwsh
+        run: Install-WindowsFeature Server-Media-Foundation
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
+      # インストール先に置いて、本物と同じように起動する。画面とタスクトレイを作るところまで確かめる
+      - name: 起動して、動き続けることを確かめる
+        shell: pwsh
+        run: |
+          $folder = "$env:LOCALAPPDATA\Programs\Kenbun"
+          New-Item -ItemType Directory -Force $folder | Out-Null
+          Copy-Item target\debug\kenbun.exe "$folder\kenbun.exe"
+          $app = Start-Process "$folder\kenbun.exe" -PassThru
+          Start-Sleep -Seconds 20
+          $app.Refresh()
+          $title = if ($app.HasExited) { "終了コード $($app.ExitCode)" } else { $app.MainWindowTitle }
+          $log = "$env:LOCALAPPDATA\Kenbun\logs\kenbun.log"
+          if (Test-Path $log) { Get-Content $log -Encoding utf8 }
+          if (-not $app.HasExited) { Stop-Process -Id $app.Id }
+          if ($title -ne "Kenbun") { throw "起動を確認できませんでした：$title" }
+          if (Select-String -Path $log -Pattern "異常終了" -Quiet) { throw "異常終了のログがあります" }

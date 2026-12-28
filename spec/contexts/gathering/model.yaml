@@ -2,9 +2,9 @@ format: sdh/model@1
 context: gathering
 value_objects:
   - name: CollectedFile
-    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま", size_unit: "バイト", size_max: "5000000000" }
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。初めて集めたときに Windows が返した大文字と小文字のまま", size_unit: "バイト", size_max: "5000000000" }
   - name: MissingFile
-    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま" }
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。初めて集めたときに Windows が返した大文字と小文字のまま" }
 aggregates:
   - name: CollectionSettings
     root: CollectionSettings
@@ -13,8 +13,8 @@ aggregates:
         statement: "集める拡張子の初期値は .txt・.md・.csv・.xlsx・.xlsm・.docx・.pptx で、利用者が追加・削除できる。大文字と小文字は区別しない"
         rationale: "人から聞いた：種類を設定で変えられる。拡張子の大文字と小文字は区別しない"
       - id: INV-0202-NO-OVERLAP
-        statement: "同じファイルを、重なったフォルダーの設定から 2 回集めない"
-        rationale: "AI が決めた：親と子のフォルダーを両方設定しても、二重に送らないため"
+        statement: "同じファイルを、重なったフォルダーの設定から 2 回集めない。大文字と小文字だけが違うパスは、同じファイルとして扱い、名前の大文字と小文字だけを変えたファイルは送り直さない。サーバーには、初めて集めたときの表記のパスを伝え続ける"
+        rationale: "AI が決めた：Windows はファイル名の大文字と小文字を区別しないため。親と子のフォルダーを両方設定しても、二重に送らないため。表記を変えて伝えると、サーバーが別の資料として扱うため"
       - id: INV-0209-SETTINGS-OWN-LIST
         statement: "集めるフォルダーの一覧は、この設定だけが決める。フォルダーごとの WatchedFolder は、一覧に加えたときに作り、除いたときに removed にする"
         rationale: "AI が決めた：一覧を 2 か所で持つと、内容が食い違うため"
@@ -28,7 +28,7 @@ aggregates:
     terminal: [removed]
     invariants:
       - id: INV-0203-REACHABLE
-        statement: "フォルダーを開けない間は、その中のファイルを、元の場所に無いとは判断しない。フォルダーそのものが見つからないときは通知し、利用者が設定の画面で「削除・移動した」と答えるか、移動した先を選び直したときだけ、古い場所の資料を元の場所に無いとする"
+        statement: "フォルダーを開けない間は、その中のファイルを、元の場所に無いとは判断しない。開けない理由は、ドライブや共有フォルダーに接続できないか、権限が無い「接続できない」と、ドライブや共有フォルダーは開けるのにフォルダーが無い「見つからない」に分ける。「削除・移動した」という答え（confirmGone）は、「見つからない」のときだけ受け付ける。フォルダーそのものが見つからないときは通知し、利用者が設定の画面で「削除・移動した」と答えるか、移動した先を選び直したときだけ、古い場所の資料を元の場所に無いとする"
         rationale: "人から聞いた：フォルダーそのものを削除・移動したときは、フォルダーが見つからないと通知し、設定を直すまで待つ。AI が決めた：設定の直し方の 1 つとして「削除・移動した」と答えられるようにし、答えたときに中の資料を元の場所に無いとする。答えを待つのは、ネットワークのフォルダーが切れただけで、すべての資料が無いと表示されるのを防ぐため"
       - id: INV-0204-REMOVE-QUIET
         statement: "設定から除いたフォルダーや拡張子の資料は、サーバーに残し、元の場所に無いとも伝えない。利用者がフォルダーを「削除・移動した」と答えたときと、移動した先を選び直したときは除く。ほかの設定にまだ当てはまる資料は、集め続ける"
@@ -41,7 +41,6 @@ aggregates:
   - name: SourceFile
     root: SourceFile
     states: [found, handed_over, missing, forgotten]
-    terminal: [forgotten]
     invariants:
       - id: INV-0205-SNAPSHOT
         statement: "渡すのは、確認した時点の内容・更新日時・大きさが一致するコピーで、コピーの途中で変わったら渡さずにやり直す"
@@ -53,24 +52,29 @@ aggregates:
         statement: "同じパスの確認した日時は、前に伝えた日時より必ず後にする。PC の時計が戻ったときは、前の日時の 1 ミリ秒後にする。設定から除いた後も、前に渡したことがあるかと、最後の日時を、パスごとに残す。資料を集めた履歴を削除したとき（POL-0206-CLEAR-HISTORY）は除く"
         rationale: "AI が決めた：サーバーは確認した日時の新しいほうに従うので、逆転すると古い内容が使われるため"
       - id: INV-0208-COMPLETE
-        statement: "集めた内容と、元の場所に無いという確認は、送信と保管が保存し終えたことを確認するまで、渡し終えたとみなさない。渡せなかったら後でやり直し、起動したときにも渡し直す"
+        statement: "集めた内容と、元の場所に無いという確認は、送信と保管が保存し終えたことを確認するまで、渡し終えたとみなさない。渡せなかったら後でやり直し、起動したときにも渡し直す。設定から除いた資料の内容は除く（INV-0211-REMEMBER-FORGOTTEN）"
         rationale: "ストーリー STORY-0001-DAYLOG から：資料から、必要な内容を見つけられるようにする。AI が決めた：渡す途中でアプリが終了しても、抜けないようにするため"
+      - id: INV-0211-REMEMBER-FORGOTTEN
+        statement: "設定から除いた資料を再び設定に入れたら、最後に渡した内容と同じなら渡し直さず、違うか渡したことが無ければ渡し、元のパスに無ければ元の場所に無いと伝える。元の場所に無いと伝えた資料は、設定から除いても missing のままにし、戻っていたら、同じ内容でも渡す。資料を集めた履歴を削除したとき（POL-0206-CLEAR-HISTORY）は、すべて初めての資料として扱う。渡せずに残っていた内容は、設定から除いたら渡さない"
+        rationale: "AI が決めた：設定から除くのは終わりではなく、利用者がいつでも設定に戻せるため。同じ内容を送り直さず、除いている間の変更と削除も反映するため"
       - id: INV-0210-MISSING-IF-SENT
         statement: "元の場所に無いと伝えるのは、前に渡したことがある資料だけとする。渡した後に内容が変わり、渡し直す前に無くなった資料も含める。一度も渡していない資料は、対象から除くだけにする"
         rationale: "人から聞いた：元の場所に無い資料は、検索でそう表示する。AI が決めた：サーバーに無い資料を伝えても、検索に出ないため"
     commands:
       - { name: handOver, from: [found], to: handed_over, emits: [FileCollected] }
       - { name: detectChange, from: [handed_over], to: found }
-      - { name: disappear, from: [found, handed_over], to: missing, emits: [FileMissing] }
+      - { name: disappear, from: [found, handed_over, forgotten], to: missing, emits: [FileMissing] }
       - { name: reappear, from: [missing], to: found }
-      - { name: forget, from: [found, handed_over, missing], to: forgotten }
+      - { name: forget, from: [found, handed_over], to: forgotten }
+      - { name: collectAgain, from: [forgotten], to: found }
+      - { name: recognizeSame, from: [found, forgotten], to: handed_over }
 events:
   - name: FileCollected
   - name: FileMissing
 policies:
   - id: POL-0201-INITIAL
     name: CollectExisting
-    statement: "フォルダーを設定したら、サブフォルダーも含めて、前からあるファイルをすべて集める"
+    statement: "フォルダーを設定したら、サブフォルダーも含めて、前からあるファイルをすべて集める。設定から除いたことのあるフォルダーは、INV-0211-REMEMBER-FORGOTTEN で渡し直さないものを除く"
     rationale: "人から聞いた：全部集める。サブフォルダーも含める"
   - id: POL-0202-CLOUD
     name: LeaveToOneDrive
@@ -82,7 +86,7 @@ policies:
     rationale: "AI が決めた：資料ではなく、開いている間だけある作業用のファイルのため"
   - id: POL-0204-RESCAN
     name: RescanAll
-    statement: "起動したとき、フォルダーを再び開けるようになったとき、設定を変えたときは、対象のファイルをすべて調べ直す"
+    statement: "起動したとき、フォルダーを再び開けるようになったとき、設定を変えたときは、対象のファイルをすべて調べ直す。フォルダーを開けるかは 1 分ごとに確認し、変更の通知の漏れに備えて 1 時間ごとにもすべて調べ直す"
     rationale: "AI が決めた：アプリの停止中やフォルダーに接続できない間の変更と削除を、見落とさないため"
   - id: POL-0205-WAIT-SPACE
     name: WaitForSpace

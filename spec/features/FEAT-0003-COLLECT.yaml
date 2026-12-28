@@ -5,11 +5,11 @@ purpose: "フォルダーに散らばった資料から必要な内容を見つ�
 stories: [STORY-0001-DAYLOG]
 requirements:
   - id: REQ-0003-01-FOLDER
-    ears: "利用者が集めるフォルダーを設定したとき、システムは、サブフォルダーも含め、対象の拡張子のファイルを、前からあるものもすべて集めなければならない"
+    ears: "利用者が集めるフォルダーを設定したとき、システムは、サブフォルダーも含め、対象の拡張子のファイルを、前からあるものもすべて集めなければならない。設定から除いたことのあるフォルダーを再び設定したときは、送信と保管に渡し済みの内容から変わっていない資料は集めない。ただし、元の場所に無いと伝えた資料が戻っていたときと、資料を集めた履歴を削除したときは、変わっていなくても集める"
     rationale: "人から聞いた：全部集める。サブフォルダーも含める。種類は設定で変えられ、初期値は .txt・.md・.csv・.xlsx・.xlsm・.docx・.pptx"
     touches:
       context: gathering
-      elements: [CollectionSettings, SourceFile, CollectedFile, INV-0209-SETTINGS-OWN-LIST, INV-0201-DEFAULT-EXT, INV-0202-NO-OVERLAP, POL-0201-INITIAL, POL-0203-SKIP-TEMP]
+      elements: [CollectionSettings, SourceFile, CollectedFile, INV-0211-REMEMBER-FORGOTTEN, INV-0209-SETTINGS-OWN-LIST, INV-0201-DEFAULT-EXT, INV-0202-NO-OVERLAP, POL-0201-INITIAL, POL-0203-SKIP-TEMP]
       flows: [FLOW-0002-DOCUMENT]
       contracts: [Windows のファイルシステム, Windows のフォルダーの選択とエクスプローラー]
   - id: REQ-0003-02-CHANGE
@@ -29,7 +29,7 @@ requirements:
       flows: [FLOW-0002-DOCUMENT]
       contracts: [kenbun-server]
   - id: REQ-0003-04-MISSING
-    ears: "送信済みの資料が元のパスから無くなったとき、システムは、無くなったことを確認した日時と一緒にサーバーに伝えなければならない。フォルダーを開けないときは伝えてはならない"
+    ears: "送信済みの資料が元のパスから無くなったとき、システムは、無くなったことを確認した日時と一緒にサーバーに伝えなければならない。フォルダーに接続できない間は、伝えてはならない。フォルダーが見つからないときは、REQ-0003-05-FOLDER-GONE の答えがあるまで伝えてはならない"
     rationale: "人から聞いた：消した・移動した資料は検索に残し、元の場所に無いと表示する"
     touches:
       context: gathering
@@ -103,6 +103,11 @@ acceptance:
     given: "フォルダーに ~$report.docx がある"
     when: "フォルダーを調べる"
     then: "そのファイルは集まらない"
+  - id: AC-0003-35-EXT-OFF
+    requirement: REQ-0003-01-FOLDER
+    given: "送信済みの a.txt があり、.txt を対象から除いた"
+    when: "a.txt の内容を変え、その後に a.txt を削除する"
+    then: "a.txt は送り直されず、元の場所に無いことも伝わらない"
   - id: AC-0003-05-UPDATE
     requirement: REQ-0003-02-CHANGE
     given: "送信済みの a.txt がある"
@@ -157,7 +162,7 @@ acceptance:
     requirement: REQ-0003-04-MISSING
     given: "ネットワークのフォルダーに送信済みの資料がある"
     when: "フォルダーに接続できなくなる"
-    then: "元の場所に無いことは伝わらず、開けないフォルダーとして設定の画面に示される"
+    then: "元の場所に無いことは伝わらず、接続できないフォルダーとして設定の画面に示される"
   - id: AC-0003-16-REMOVED
     requirement: REQ-0003-04-MISSING
     given: "送信済みの資料があるフォルダーを設定してある"
@@ -253,3 +258,28 @@ acceptance:
     given: "元の場所に無いことを伝えている"
     when: "サーバーが 400 を返す"
     then: "やり直さず、絶対パスと理由が通知される"
+  - id: AC-0003-36-RENAME-CASE
+    requirement: REQ-0003-04-MISSING
+    given: "送信済みの a.txt がある"
+    when: "名前の大文字と小文字だけを変えて A.txt にし、その後に削除する"
+    then: "送り直されず、初めて集めたときの表記のパスで、元の場所に無いことが 1 回伝わる"
+  - id: AC-0003-37-SAME-AGAIN
+    requirement: REQ-0003-01-FOLDER
+    given: "送信済みの a.txt があるフォルダーを、設定から除いた"
+    when: "a.txt を変えずに、同じフォルダーを再び設定する"
+    then: "a.txt は送り直されない"
+  - id: AC-0003-38-CHANGED-AGAIN
+    requirement: REQ-0003-01-FOLDER
+    given: "送信済みの a.txt があるフォルダーを設定から除き、その後に a.txt の内容を変えた"
+    when: "同じフォルダーを再び設定する"
+    then: "除いている間は送られず、再び設定した後に、変えた後の内容が 1 回送られる"
+  - id: AC-0003-39-DISCONNECTED
+    requirement: REQ-0003-04-MISSING
+    given: "送信済みの資料があるフォルダーに、ネットワークの切断で接続できない"
+    when: "「削除・移動した」という答えを受け取る"
+    then: "答えは受け付けられず、フォルダーは設定に残り、元の場所に無いとは伝わらない"
+  - id: AC-0003-40-RETURN-ANSWERED
+    requirement: REQ-0003-01-FOLDER
+    given: "「削除・移動した」と答えて、送信済みの 3 件が元の場所に無いと伝わり、フォルダーが設定から除かれた"
+    when: "同じ内容のままフォルダーを元の場所に戻し、再び設定する"
+    then: "3 件が、新しい upload_id で 1 回ずつ送られる"

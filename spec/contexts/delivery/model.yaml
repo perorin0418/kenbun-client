@@ -4,9 +4,9 @@ value_objects:
   - name: RecordedSegment
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", max_length: "10 分", video: "MP4（H.264）、1 秒に 1 枚、音なし", audio: "MP4（AAC-LC）、48 kHz、1 か 2 チャンネル", monitor_number: "1 から始まる番号。再接続した後も、同じモニターには同じ番号を付ける" }
   - name: CollectedFile
-    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま", size_unit: "バイト", size_max: "5000000000" }
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。初めて集めたときに Windows が返した大文字と小文字のまま", size_unit: "バイト", size_max: "5000000000" }
   - name: MissingFile
-    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。Windows が返す大文字と小文字のまま" }
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", path_form: "ドライブ名か \\\\サーバー名から始まる絶対パス。初めて集めたときに Windows が返した大文字と小文字のまま" }
   - name: DaySummary
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00" }
   - name: Activity
@@ -16,6 +16,8 @@ value_objects:
   - name: TaskList
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", order: "行う日の早い順。同じ日の中では作った日時の早い順、それも同じなら作業の ID の順" }
   - name: TaskChange
+    convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
+  - name: RejectedChange
     convention: { datetime_format: "RFC 3339（時差付き）", precision: "ミリ秒（それより細かい値は切り捨て）", date_timezone: "Asia/Tokyo", day_starts_at: "00:00", character_count: "Unicode のコードポイント", title_length: "1〜200", note_length: "0〜4000" }
   - name: SearchQuery
     convention: { character_count: "Unicode のコードポイント", text_length: "1〜500", limit: "1〜100" }
@@ -27,8 +29,6 @@ value_objects:
     convention: { length: "7 日（記録の終わりから 168 時間）" }
   - name: DeviceKey
     convention: { form: "英数字と - _ の 32〜256 字", storage: "Windows のデータ保護（DPAPI）で暗号化" }
-  - name: DeliveryState
-    convention: { values: "送信待ち・送信中・送信済み・送信できない" }
 aggregates:
   - name: RecordingShipment
     root: RecordingShipment
@@ -63,15 +63,14 @@ aggregates:
       - { name: reject, from: [sending], to: rejected }
       - { name: resend, from: [rejected], to: waiting }
       - { name: discard, from: [rejected], to: deleted }
-      - { name: purge, from: [waiting, sending, sent, rejected], to: deleted }
       - { name: accept }
       - { name: lend }
       - { name: giveBack }
       - { name: expire, from: [sent], to: deleted }
   - name: DocumentShipment
     root: DocumentShipment
-    states: [waiting, sending, sent, rejected, purged]
-    terminal: [sent, rejected, purged]
+    states: [waiting, sending, sent, rejected]
+    terminal: [sent, rejected]
     invariants:
       - id: INV-0306-COPY-REMOVED
         statement: "資料のコピーは、送信済みになるか、サーバーが受け付けなかったら削除する。受け付けなかったときは利用者に通知する"
@@ -84,7 +83,6 @@ aggregates:
         rationale: "AI が決めた：渡す途中でアプリが終了すると、収集が同じ資料を渡し直すため"
     commands:
       - { name: accept }
-      - { name: purge, from: [waiting, sending], to: purged }
       - { name: begin, from: [waiting], to: sending }
       - { name: interrupt, from: [sending], to: waiting }
       - { name: confirm, from: [sending], to: sent }
@@ -92,15 +90,14 @@ aggregates:
       - { name: replaceContent, from: [waiting], to: waiting }
   - name: MissingReport
     root: MissingReport
-    states: [waiting, reported, rejected, purged]
-    terminal: [reported, rejected, purged]
+    states: [waiting, reported, rejected]
+    terminal: [reported, rejected]
     invariants:
       - id: INV-0308-REPORT-ALL
         statement: "元の場所に無いという通知は、サーバーが受け付けるか、内容が正しくないと答えるまで保存し、送り直す。アンインストールのときは除く。その資料をサーバーがまだ受け取っていなくても送る。パスと確認した日時が同じものは 1 件として扱い、送り直しても内容を変えない。内容が正しくないと答えられたら、やり直さずに利用者に通知する"
         rationale: "人から聞いた：元の場所に無い資料は、検索でそう表示する"
     commands:
       - { name: accept }
-      - { name: purge, from: [waiting], to: purged }
       - { name: report, from: [waiting], to: reported }
       - { name: reject, from: [waiting], to: rejected }
   - name: TaskChangeQueue
@@ -121,7 +118,6 @@ aggregates:
       - { name: apply }
       - { name: reject }
       - { name: acknowledgeRejected }
-      - { name: purge }
   - name: ServerConnection
     root: ServerConnection
     states: [unregistered, registered, key_rejected]
@@ -133,11 +129,14 @@ aggregates:
         statement: "HTTPS で、証明書を検証できた相手にだけ接続する"
         rationale: "AI が決めた：画面と音声には対外秘の情報が入るため"
       - id: INV-0314-KEEP-UNAUTHORIZED
-        statement: "鍵が無効と答えられたら、送信を停止して通知し、送るものは残す。新しい鍵を登録したら続きから送る"
+        statement: "鍵が無効と答えられたら、送信を停止して通知し、送るものは残す。同じ PC の新しい鍵を登録したら続きから送る。別の PC の鍵のときは INV-0320-SAME-DEVICE に従う"
         rationale: "AI が決めた：公開契約のルールに従い、記録を失わないため"
       - id: INV-0320-SAME-DEVICE
-        statement: "別の PC の鍵には、送るものと、送信できない録画・録音が残っている間は切り替えない。残っていなければ、保存した結果と資料を集めた履歴を削除して切り替える。同じ PC に再発行された鍵には、いつでも替えられる。アンインストールで残したものがあるときは、未登録から登録するときも、残しておいた PC の ID で同じ判定をする。同じ PC かどうかは、サーバーが返す PC の ID で見分ける。切り替えるときは、記録と資料の収集を続けながら先に送り、残りが無くなってから両方を停止し、停止するまでに増えた分を送る。停止して 2 分たっても残っていれば、切り替えずに両方を再開する。送信できない録画・録音が残っているときと、登録済みの鍵が無効か、鍵が未登録で、残りを送れないときは、停止せずに断る。停止した後に、受け付けられない録画・録音が出たか、鍵が無効になったときは、2 分を待たずに、切り替えずに両方を再開する"
+        statement: "別の PC の鍵には、送るもの（録画・録音・資料・元の場所に無いという通知・反映していないやるべき作業の変更）か、送信できない録画・録音が残っている間は切り替えない。残りを送り始める前に利用者の同意を得て、残りが無くなったら、保存した結果と資料を集めた履歴を削除して切り替える。同じ PC に再発行された鍵には、いつでも替えられる。同じ PC かどうかは、サーバーが返す PC の ID で見分ける。前の PC の記録が残っているときは、鍵が未登録の状態から登録するとき（アンインストールで残したものがあるとき）も、残しておいた PC の ID で同じ判定をする"
         rationale: "AI が決めた：公開契約では、ほかの PC の upload_id と task_id は存在しないものとして扱われ、途中の送信や変更を続けられないため"
+      - id: INV-0321-SWITCH-ORDER
+        statement: "別の PC の鍵に切り替えるときは、記録と資料の収集を続けながら先に送り、残りが無くなってから両方を停止し、停止するまでに増えた分を送る。停止して 2 分たっても残りがあれば、切り替えずに両方を再開する。停止した後に、受け付けられない録画・録音が出たか、鍵が無効になって残りを送れないときは、2 分を待たずに再開する。記録と収集を続けながら先に送っている間に、受け付けられない録画・録音が出たか、鍵が無効になって残りを送れないときも、停止せずに切り替えをやめる。利用者は、切り替わるまでいつでもやめられ、停止していれば再開する。始める前に、送信できない録画・録音が残っているか、登録済みの鍵が無効か未登録で残りを送れないと分かったときは、停止せずに断る。今の鍵で送れないかを停止する前に判断するときは、ほかに残りが無くても、記録中なら残りがあるとみなす（停止すると、書きかけの記録が送るものになるため）。先に送り終えたかの判断と、ほかに残りがあるときの件数には、書きかけの記録を含めない。新しい鍵を保存する前にアプリが終了したら、次の起動では前の鍵のまま記録と収集を始め、切り替えは利用者がやり直す。保存した後に終了したら、次の起動で、記録はすぐに始め、資料の収集は、前の PC の結果と履歴の削除を終えてから始める"
+        rationale: "AI が決めた：停止している間の画面と音は記録に残らないので、停止する時間を短くするため。途中で終了しても、前の PC の記録を新しい PC のものとして送らないため"
     commands:
       - { name: register, from: [unregistered], to: registered }
       - { name: replaceKey, from: [registered, key_rejected], to: registered }
@@ -163,7 +162,7 @@ aggregates:
         rationale: "AI が決めた：アプリの再起動の後やオフラインのときにも一覧を確認でき、反映が済んだ変更が元の内容に戻って見えないようにするため"
     commands:
       - { name: store }
-      - { name: purge }
+      - { name: clear }
       - { name: read }
 events:
   - name: StorageLevelChanged
@@ -182,7 +181,7 @@ policies:
     rationale: "人から聞いた：録画と録音の送信を優先して、資料は少しずつ送る。AI が決めた：大きな資料や、失敗した 1 件のせいで、録画と録音の送信が 15 分を超えないようにするため。並行して送る数は、実機で測って決める"
   - id: POL-0304-RETRY
     name: RetryWithBackoff
-    statement: "通信の失敗・429・サーバーの障害では、公開契約のルールどおり待ってからやり直す。内容が一致しないという答えか、アップロード用の URL の 4xx が、同じものに合わせて 3 回続いたら、受け付けられなかったものとして扱う。URL の期限が過ぎた後の 4xx と、408・429 は数えない"
+    statement: "通信の失敗・429・サーバーの障害では、公開契約のルールどおり待ってからやり直す。内容が一致しないという答えか、アップロード用の URL の 4xx か、送る直前のファイルの大きさが受け取ったときと違うことが、同じものに合わせて 3 回続いたら、受け付けられなかったものとして扱う。送るファイルが PC に無いときは、やり直さずに、受け付けられなかったものとして扱う。URL の期限が過ぎた後の 4xx と、408・429 は数えない"
     rationale: "AI が決めた：PC の中のファイルが破損していると、やり直しが終わらないため"
   - id: POL-0305-COPY-SPACE
     name: RefuseCopyWhenFull
@@ -198,5 +197,5 @@ policies:
     rationale: "人から聞いた：20 GB を下回ったら通知する"
   - id: POL-0308-UNINSTALL
     name: CleanUpOnUninstall
-    statement: "アンインストールのときは、送信済みの録画と録音・資料のコピー・元の場所に無いという通知・鍵・保存した結果を削除する。送信済みでない録画・録音と、反映していないやるべき作業の変更は、件数を導入と更新に伝え、本人の選択のとおりに残すか削除する。残すときは、記録の日時・モニターの番号・sha256・upload_id と、登録していた PC の ID も残し、再びインストールして鍵を登録したら続きから送る"
-    rationale: "人から聞いた：送信済みの録画・録音と鍵は自動で削除する。まだ送れていないものがあるときだけ、残すか削除するかを確認する。AI が決めた：やるべき作業の変更は利用者の入力で、サーバーにまだ無いので、録画・録音と同じ扱いにする。資料は元のファイルが PC にあり、保存した結果はサーバーにあるので、削除してよい。元の場所に無いという通知は、削除すると後から伝え直せないが、送る時間を取っても送れなかった場合だけなので、許容する"
+    statement: "アンインストールのときは、送信済みの録画と録音・資料のコピー・元の場所に無いという通知・鍵・保存した結果を削除する。送信済みでない録画・録音と、反映していないやるべき作業の変更は、件数を導入と更新に伝え、本人の選択のとおりに残すか削除する。削除するときは、状態の遷移（INV-0302 など）を通さずに、保存データごと削除する。残すときは、記録の日時・モニターの番号・sha256・upload_id と、登録していた PC の ID も残し、再びインストールして鍵を登録したら続きから送る"
+    rationale: "人から聞いた：送信済みの録画・録音と鍵は自動で削除する。まだ送れていないものがあるときだけ、残すか削除するかを確認する。AI が決めた：やるべき作業の変更は利用者の入力で、サーバーにまだ無いので、録画・録音と同じ扱いにする。資料は元のファイルが PC にあり、保存した結果はサーバーにあるので、削除してよい。元の場所に無いという通知は、削除すると後から伝え直せないが、送る時間を取っても送れなかった場合だけなので、許容する。アプリごと削除するときは、後で状態を見る人も処理も無いので、遷移を通さない"

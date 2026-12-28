@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0009-UPDATE, blob: 6a10c3f77ad231ace3d1debd020ac2acffc31432 }
+  - { id: FEAT-0009-UPDATE, blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d }
 ---
 # 自動更新の詳細
 

@@ -12,11 +12,11 @@ requirements:
       elements: [ServerConnection]
       contracts: [kenbun-server]
   - id: REQ-0004-02-SWITCH
-    ears: "利用者が、別の PC の鍵を登録しようとしたとき、システムは、同意を得て、記録を続けながら残っているものを送り、送り終えたら記録と資料の収集を停止して最後の分を送り、保存した結果と資料を集めた履歴を削除して切り替えなければならない。停止して 2 分で送り終えられなければ、切り替えずに記録と収集を再開しなければならない。停止している間に、受け付けられない録画・録音が出たか、鍵が無効になったときは、2 分を待たずに、切り替えずに再開しなければならない。送信できない録画・録音が残っているか、登録済みの鍵が無効か、鍵が未登録で、残りを送れないときは、記録と収集を停止せずに、切り替えを断らなければならない"
+    ears: "利用者が、別の PC の鍵を登録しようとしたとき、システムは、同意を得て、記録を続けながら残っているものを送り、送り終えたら記録と資料の収集を停止して最後の分を送り、保存した結果と資料を集めた履歴を削除して切り替えなければならない。停止して 2 分で送り終えられなければ、切り替えずに記録と収集を再開しなければならない。停止している間に、受け付けられない録画・録音が出たか、鍵が無効になって残りを送れないときは、2 分を待たずに、切り替えずに再開しなければならない。送信できない録画・録音が残っているか、登録済みの鍵が無効か、鍵が未登録で、残り（書きかけの記録を含む）を送れないときは、記録と収集を停止せずに、切り替えを断らなければならない"
     rationale: "AI が決めた：公開契約では、ほかの PC の upload_id と task_id は存在しないものとして扱われ、途中の送信や変更を続けられないため"
     touches:
       context: delivery
-      elements: [ServerConnection, ReceivedResults, Recorder, INV-0320-SAME-DEVICE, POL-0206-CLEAR-HISTORY]
+      elements: [ServerConnection, ReceivedResults, Recorder, INV-0320-SAME-DEVICE, INV-0321-SWITCH-ORDER, POL-0206-CLEAR-HISTORY]
       contracts: [kenbun-server]
   - id: REQ-0004-03-SECRET
     ears: "システムは、鍵を Windows の機能で暗号化して保存し、画面・ログ・通知に出してはならず、アップロード用の URL に送ってはならない"
@@ -33,7 +33,7 @@ requirements:
       elements: [ServerConnection, INV-0313-HTTPS]
       contracts: [kenbun-server, Windows の TLS と証明書の検証]
   - id: REQ-0004-05-UNAUTHORIZED
-    ears: "サーバーが鍵を無効と答えたとき、システムは、送信を停止して 1 回通知し、送るものを残し、新しい鍵が登録されたら続きから送らなければならない"
+    ears: "サーバーが鍵を無効と答えたとき、システムは、送信を停止して 1 回通知し、送るものを残し、同じ PC の新しい鍵が登録されたら続きから送らなければならない"
     rationale: "AI が決めた：公開契約のルールに従い、記録を失わないため"
     touches:
       context: delivery
@@ -100,7 +100,7 @@ acceptance:
   - id: AC-0004-11-SWITCH
     requirement: REQ-0004-02-SWITCH
     given: "PC-A の鍵を登録してあり、送るものも送信できない記録も無い"
-    when: "PC-B の鍵を登録する"
+    when: "PC-B の鍵を登録し、同意する"
     then: "PC-A のときの一覧は表示されず、設定したフォルダーの資料が、すべて新しい upload_id で送られる"
   - id: AC-0004-12-SAME-NAME
     requirement: REQ-0004-02-SWITCH
@@ -145,7 +145,7 @@ acceptance:
   - id: AC-0004-20-REPLACE
     requirement: REQ-0004-05-UNAUTHORIZED
     given: "鍵が無効で送信が停止している"
-    when: "有効な鍵を登録する"
+    when: "同じ PC に再発行された有効な鍵を登録する"
     then: "残っていた 3 件が送られる"
   - id: AC-0004-21-PROMPT
     requirement: REQ-0004-06-UNREGISTERED
@@ -162,3 +162,18 @@ acceptance:
     given: "PC-B への切り替えに同意し、記録と収集が停止して、最後の録画が残っている"
     when: "サーバーが、最後の録画に 401 を返す"
     then: "2 分を待たずに記録と収集が再開し、切り替わらず、最後の録画は残り、今の PC の鍵が無効なことが示される"
+  - id: AC-0004-24-CRASH-BEFORE
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えで残りを送り終え、PC-B の鍵をまだ保存していない"
+    when: "アプリが異常終了し、起動し直す"
+    then: "PC-A の鍵と接続先のまま、記録と収集が始まる"
+  - id: AC-0004-25-CRASH-AFTER
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えで PC-B の鍵を保存し、PC-A の結果と資料の履歴の削除を終えていない"
+    when: "アプリが異常終了し、起動し直す"
+    then: "PC-B の接続先になり、PC-A の結果と資料の履歴の削除を終えてから、収集が始まる"
+  - id: AC-0004-26-REFUSED-RECORDING
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵が無効で、未送信のものは無く、記録中である"
+    when: "PC-B の鍵を登録する"
+    then: "切り替わらず、理由が示され、記録と収集は停止しない"

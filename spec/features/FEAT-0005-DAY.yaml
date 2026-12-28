@@ -1,7 +1,7 @@
 format: sdh/feature@1
 id: FEAT-0005-DAY
 title: 今日やったことの表示
-purpose: "今日 1 日に何をやったかを思い出せない利用者が、日報や振り返りのために確認できるようにするため"
+purpose: "今日 1 日に何をやったかを思い出せない利用者が、日報やふりかえりのために確認できるようにするため"
 stories: [STORY-0001-DAYLOG]
 requirements:
   - id: REQ-0005-01-ONE-SCREEN

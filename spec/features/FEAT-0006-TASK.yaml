@@ -53,11 +53,11 @@ requirements:
       flows: [FLOW-0006-TASKLIST]
       contracts: [kenbun-server]
   - id: REQ-0006-07-TASK-REJECTED
-    ears: "サーバーが変更を受け付けなかったとき、システムは、一覧をサーバーの内容で表示し、受け付けられなかった内容を利用者が確認するまで残し、後の変更は続けて送らなければならない"
+    ears: "サーバーが変更を受け付けなかったとき、システムは、一覧をサーバーの内容で表示し、受け付けられなかった内容（題名・補足・行う日・状態と理由）を利用者が確認するまで画面に残し、後の変更は続けて送らなければならない"
     rationale: "AI が決めた：利用者の入力を黙って失わず、後の変更の送信も続けるため"
     touches:
       context: delivery
-      elements: [TaskChangeQueue, INV-0311-REJECTED-SHOWN]
+      elements: [TaskChangeQueue, RejectedChange, INV-0311-REJECTED-SHOWN]
       flows: [FLOW-0005-TASK, FLOW-0006-TASKLIST]
       contracts: [kenbun-server, Windows のデスクトップ通知]
   - id: REQ-0006-08-SAVE

@@ -6,7 +6,7 @@ terms:
       - context: recording
         definition: 最長 10 分で区切って閉じた、1 つのモニターの録画か、PC の音かマイクの音の録音。始まりと終わりの日時を持つ。一時停止や画面ロックなどで、10 分より短くなる
       - context: delivery
-        definition: 送信と保管の対象になる録画か録音のファイル。送信の状態を持つ
+        definition: 送信と保管の対象になる録画か録音のファイル。送信待ち・送信中・送信済み・送信できない、のどれかの状態を持つ。送信済みは、サーバーが大きさと sha256 の一致を確認して受け取ったと答えた状態で、送り終えただけでは送信済みにしない
       - context: retrospect
         definition: 日時を選んで再生できる録画か録音
   - term: 記録の状態
@@ -28,11 +28,6 @@ terms:
         definition: 前に渡した資料のうち、フォルダーを開けるのに、元のパスにファイルが無いもの。フォルダーに接続できないときは含めない。ただし、利用者がフォルダーを削除・移動したと答えたときは、その中の資料を含める
       - context: delivery
         definition: サーバーに伝える、資料が元の場所に無いという情報
-  - term: 送信の状態
-    code_name: DeliveryState
-    meanings:
-      - context: delivery
-        definition: 送信待ち・送信中・送信済み・送信できない、のどれか。送信済みは、サーバーが大きさと sha256 の一致を確認して受け取ったと答えた状態で、送り終えただけでは送信済みにしない
   - term: 残す期間
     code_name: RetentionPeriod
     meanings:
@@ -80,6 +75,13 @@ terms:
         definition: 利用者が行った、やるべき作業の追加・修正・完了・不要・未完了に戻すことの 1 回分の操作
       - context: delivery
         definition: サーバーに 1 回だけ反映させる、送信待ちの変更。作業ごとの通し番号を持つ
+  - term: 受け付けられなかった変更
+    code_name: RejectedChange
+    meanings:
+      - context: delivery
+        definition: サーバーが受け付けなかった、やるべき作業の変更。内容と理由を持ち、利用者が確認するまで残す
+      - context: retrospect
+        definition: 利用者に示して確認してもらう、反映されなかった操作
   - term: 検索の文
     code_name: SearchQuery
     meanings:

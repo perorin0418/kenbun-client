@@ -9,7 +9,7 @@ requirements:
     rationale: "ストーリー STORY-0001-DAYLOG から：画面と音をサーバーに送って解析する。人から聞いた：送れていない記録は送れるまで残す"
     touches:
       context: delivery
-      elements: [RecordingShipment, RecordedSegment, DeliveryState, INV-0301-CONFIRMED, INV-0317-ACCEPT-ONCE, INV-0318-HASH-ONCE]
+      elements: [RecordingShipment, RecordedSegment, INV-0301-CONFIRMED, INV-0317-ACCEPT-ONCE, INV-0318-HASH-ONCE]
       flows: [FLOW-0001-RECORDING]
       contracts: [kenbun-server, Windows のファイルシステム]
   - id: REQ-0002-02-RESUME
@@ -55,7 +55,7 @@ requirements:
     rationale: "人から聞いた：オンラインなのに 15 分を超えたら遅れているとみなす"
     touches:
       context: delivery
-      elements: [RecordingShipment, DeliveryState]
+      elements: [RecordingShipment]
       flows: [FLOW-0001-RECORDING]
       contracts: [kenbun-server]
 acceptance:
