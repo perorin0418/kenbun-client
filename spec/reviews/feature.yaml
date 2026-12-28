@@ -1,8 +1,8 @@
 format: sdh/review@1
 bundle: feature
-round: 1
-at: "2026-12-28T13:12:32Z"
-tool_version: 0.12.0
+round: 2
+at: "2026-12-28T13:15:47Z"
+tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
       blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
@@ -31,7 +31,7 @@ files:
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
       blob: b4388d9be98f3e87356d4643243ba9636fb81d41
     - path: spec/features/FEAT-0009-UPDATE.yaml
-      blob: 0f83b3e93ee5ec1e2c2a0241681f67765f07d3b8
+      blob: 8a63367205c36a2d8f11f79746c8f2a4773f0923
     - path: spec/features/FEAT-0010-INSTALL.yaml
       blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
     - path: spec/flows/FLOW-0001-RECORDING.yaml
