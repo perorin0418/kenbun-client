@@ -1,7 +1,7 @@
 format: sdh/review@1
 bundle: model
 round: 1
-at: "2026-12-28T06:30:32Z"
+at: "2026-12-28T13:11:16Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
@@ -13,9 +13,9 @@ files:
     - path: spec/contexts/retrospect/model.yaml
       blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
-      blob: c984642eb1993de468e4c4d3a347c657280e9692
+      blob: e80f1383d12ed2d4b8fb63a5381d86900bc4fd44
     - path: spec/field.yaml
-      blob: 443816891de3874cd324b72f86c1392e42add014
+      blob: 0e38630c4be87f4841335c7628478c9be038d4b2
     - path: spec/flows/FLOW-0001-RECORDING.yaml
       blob: 8ec43e948d6d5af42eff7f509eabbcf585b06578
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
@@ -35,7 +35,7 @@ files:
     - path: spec/flows/FLOW-0009-REJECTED.yaml
       blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
     - path: spec/strategic/context-map.yaml
-      blob: 15a2cbc40e8a971ff5bd49efc8c9a75bd2d5e22c
+      blob: 8a7b25aa588010b5fd4816ed129734edaa0eabb1
     - path: spec/strategic/glossary.yaml
       blob: aaba4a48be47cc42a8608c7809c52aec25076cc4
     - path: spec/strategic/quality.yaml
