@@ -30,6 +30,8 @@ fn ac_0004_14_key_is_not_stored_in_plain_text() {
     pc.record_one(&app, 3);
     deliver_until(&pc, &app, "録画の送信", || !server.world().received.is_empty());
     log::write("調べるための 1 行");
+    // Windows では、開いているデータベースを読めないので、閉じてから調べる
+    drop(app);
 
     let files = files_in(&pc.data());
     let holding: Vec<_> = files
@@ -41,7 +43,6 @@ fn ac_0004_14_key_is_not_stored_in_plain_text() {
     assert!(has_log && files.len() >= 5);
     assert!(holding.is_empty());
     // 起動し直しても、保存した鍵で送れる。書きかけだった 1 件も復旧して送る
-    drop(app);
     let app = pc.open();
     pc.record_one(&app, 3);
     deliver_until(&pc, &app, "起動し直した後の送信", || server.world().received.len() == 3);
@@ -115,8 +116,9 @@ fn sent_content_is_the_recorded_file() {
     deliver_until(&pc, &app, "録画の送信", || !server.world().received.is_empty());
     let world = server.world();
     let id = &world.received[0];
-    let file = std::fs::read(&pc.files("recordings")[0]).unwrap();
-    assert_eq!(world.contents[id], file);
+    // 送った分のほかに、書きかけの記録もある
+    let files: Vec<_> = pc.files("recordings").iter().map(|f| std::fs::read(f).unwrap()).collect();
+    assert!(files.contains(&world.contents[id]));
     let started = &world.started[id];
     assert_eq!(started["kind"], "screen_video");
     assert_eq!(started["content_type"], "video/mp4");
@@ -267,7 +269,7 @@ fn changed_files_are_not_sent() {
     }
     let kept: Vec<_> = files_in(&pc.data())
         .into_iter()
-        .filter(|f| f.extension().is_some_and(|e| e == "mp4") || std::fs::read(f).unwrap() == b"a")
+        .filter(|f| f.extension().is_some_and(|e| e == "mp4") || std::fs::read(f).is_ok_and(|c| c == b"a"))
         .collect();
     assert_eq!(kept.len(), 2, "{kept:?}");
     for file in &kept {

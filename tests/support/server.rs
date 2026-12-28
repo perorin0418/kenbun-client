@@ -78,7 +78,8 @@ impl MockServer {
             .unwrap();
         let config = Arc::new(config);
         let trust = Trust::Only(vec![Certificate::from_pem(made.cert.pem().as_bytes()).unwrap()]);
-        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        // アプリと同じ名前で待つ。Windows は先に ::1 へ接続するので、127.0.0.1 だけで待つと、接続のたびに待たされる
+        let listener = TcpListener::bind("localhost:0").unwrap();
         let host = format!("localhost:{}", listener.local_addr().unwrap().port());
         let server = Self {
             host: host.clone(),

@@ -123,8 +123,10 @@ pub fn deliver_until(pc: &Pc, app: &Arc<App>, what: &str, done: impl Fn() -> boo
     while !done() || app.is_communicating() {
         assert!(started.elapsed() < REAL_LIMIT, "時間内に終わりませんでした：{what}");
         app.run_delivery();
-        // 失敗した後の待ち時間も過ぎるように、時計を進める
-        pc.time.0.fetch_add(200, Ordering::SeqCst);
+        // 失敗した後の待ち時間も過ぎるように、時計を進める。通信の速さで結果が変わらないように、通信中は進めない
+        if !app.is_communicating() {
+            pc.time.0.fetch_add(200, Ordering::SeqCst);
+        }
         thread::sleep(Duration::from_millis(5));
     }
     app.run_delivery();
