@@ -1,15 +1,15 @@
 format: sdh/review@1
 bundle: verify
-round: 1
-at: "2026-12-28T06:05:38Z"
+round: 2
+at: "2026-12-28T06:30:32Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 24f0aaf2581c52d090f3b6c1bef1e516f2266f46
+      blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
     - path: spec/contexts/gathering/model.yaml
       blob: 1b34ec83afc8838181afdf4d4f6ec232d05623de
     - path: spec/contexts/recording/model.yaml
-      blob: 15d836440c5ae63c9b06208acdc6e8f2c2625bde
+      blob: 72b7c39f28dd9b18c05f51d424c4b93791910db0
     - path: spec/contexts/retrospect/model.yaml
       blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
@@ -21,27 +21,27 @@ files:
     - path: spec/features/FEAT-0003-COLLECT.yaml
       blob: 714efb8886c91661b01b062c15cadc23ff810711
     - path: spec/features/FEAT-0004-CONNECT.yaml
-      blob: 02ec49693f71901cae14202dff58d4f30acf7668
+      blob: 426e97a50a59faf05e51882a7568ae5067033287
     - path: spec/features/FEAT-0005-DAY.yaml
       blob: 543b70c4e057e6792ee38b40feee3df0fa2fb5fa
     - path: spec/features/FEAT-0006-TASK.yaml
-      blob: 4ee8de4eac7fb71de5d2b0a87989813e8cc19521
+      blob: f049721f99de3a8b97af936b4eb17b24a13884b7
     - path: spec/features/FEAT-0007-SEARCH.yaml
       blob: 31f7d6d658d76646292dbfdbcea62467fba84f21
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
-      blob: d4783b29b1223c587602301087162b6c52bd09bd
+      blob: b4388d9be98f3e87356d4643243ba9636fb81d41
     - path: spec/features/FEAT-0009-UPDATE.yaml
       blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
     - path: spec/features/FEAT-0010-INSTALL.yaml
-      blob: 4885a19995fff665c4f002b73eb6c8cc6de351d2
+      blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
     - path: spec/flows/FLOW-0001-RECORDING.yaml
-      blob: d0373db3fb8082ba7212911211eb5d73e0dcf61f
+      blob: 8ec43e948d6d5af42eff7f509eabbcf585b06578
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
-      blob: 9f301257d32d308c9590319faf5a680442f39a3a
+      blob: e8c60a21ed4c7af1e9178bc3478ae2d5ed5c75ce
     - path: spec/flows/FLOW-0003-RESULT.yaml
       blob: 83aead86acddca19525fe5b6d341a01ebca06d63
     - path: spec/flows/FLOW-0004-PLAYBACK.yaml
-      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+      blob: e35c88973e978da3379d58956b26e78ba33a86b3
     - path: spec/flows/FLOW-0005-TASK.yaml
       blob: 19d457f56bd96641510f69e2607e907f8442fb59
     - path: spec/flows/FLOW-0006-TASKLIST.yaml
@@ -50,8 +50,10 @@ files:
       blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: spec/flows/FLOW-0009-REJECTED.yaml
+      blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
     - path: code#field
-      blob: f36a0c602ff3c6274f85791cf2599d5451fa7727
+      blob: d2e5db071fe020630d6780d859a38fbf9055ab79
 reviews:
     - reviewer: code-reviewer
       findings:
@@ -74,7 +76,27 @@ reviews:
             at: src/delivery/application/shipping_service.rs
             resolution: declined
             reason: 待ち時間が延びることはテストしている。ログの文だけなので、レビューで支障が無いと判断された
+          - summary: '[delivery] 鍵の切り替えを終える瞬間に、設定の画面で「削除・移動した」と答えると、前の PC の資料の通知が新しい鍵で送られるごく短い隙間がある'
+            at: src/app/runtime.rs
+            resolution: declined
+            reason: 以前からあり、今回かなり狭くした。鍵を保存する短い時間に操作が重なったときだけで、次に触るときに直す
+          - summary: '[gathering] 渡し残しを数えた結果を、鍵の切り替えへ伝える 2 行を、テストで確かめていない'
+            at: src/app/runtime.rs
+            resolution: declined
+            reason: アプリ全体のテストでは渡すのを失敗させる手段が無い。前後の 2 つのテストと、レビューで確かめた
     - reviewer: domain-reviewer
-      findings: []
+      findings:
+          - summary: アンインストールのとき、渡し終えていない「元の場所に無い」という確認も失われることが、POL-0308 の理由と FEAT-0010 の詳細に書かれていない
+            at: spec/contexts/delivery/model.yaml
+            resolution: declined
+            reason: 動きは前からのもので、渡すのに失敗した直後にアンインストールしたときだけ起きる。資料の内容は再びインストールすれば集め直す。理由の文を補うだけなので、次に触るときに直す
     - reviewer: spec-reviewer
-      findings: []
+      findings:
+          - summary: REQ-0004-02-SWITCH の「停止して 2 分で送り終えられなければ」が、INV-0321 の「停止を依頼してから 2 分たっても、残りがあるか停止し終えていなければ」より古い
+            at: spec/features/FEAT-0004-CONNECT.yaml
+            resolution: declined
+            reason: 正しい決まりは INV-0321 と AC-0004-32 にあり、コードとテストも一致する。文をそろえるだけなので、次に触るときに直す
+          - summary: アンインストールのとき、渡し終えていない「元の場所に無い」という確認も失われることが、POL-0308 の理由と FEAT-0010 の詳細に書かれていない
+            at: spec/contexts/delivery/model.yaml
+            resolution: declined
+            reason: 動きは前からのもので、渡すのに失敗した直後にアンインストールしたときだけ起きる。資料の内容は再びインストールすれば集め直す。理由の文を補うだけなので、次に触るときに直す

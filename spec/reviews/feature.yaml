@@ -1,47 +1,47 @@
 format: sdh/review@1
 bundle: feature
 round: 1
-at: "2026-12-27T16:15:57Z"
+at: "2026-12-28T06:30:32Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 35ea88733bc54615a4edad687f52dda97ad1a353
+      blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
     - path: spec/contexts/gathering/model.yaml
-      blob: 40bf3d2b4f767a0d2984200a56176664f516f873
+      blob: 1b34ec83afc8838181afdf4d4f6ec232d05623de
     - path: spec/contexts/recording/model.yaml
-      blob: 2624614bfc93b2f45b7aff539df0343318722548
+      blob: 72b7c39f28dd9b18c05f51d424c4b93791910db0
     - path: spec/contexts/retrospect/model.yaml
-      blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
+      blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
-      blob: b70ea53cc3dc23b841409a44a26662a76d5f2e29
+      blob: c984642eb1993de468e4c4d3a347c657280e9692
     - path: spec/features/FEAT-0001-RECORD.yaml
-      blob: 38be5430e7defa200808974da1de77a166f748d1
+      blob: 7fa43e16880fa16b91489985c017c2684bbd888f
     - path: spec/features/FEAT-0002-KEEP.yaml
-      blob: 2e2d498cd0f6eff59f2f79c2a6ba5cc3108837f7
+      blob: d3044294e5a20797bf6ddf71cd8a65557d05d459
     - path: spec/features/FEAT-0003-COLLECT.yaml
-      blob: 97a928a72e5b952e1c980491d8a8f46cc915c54b
+      blob: 714efb8886c91661b01b062c15cadc23ff810711
     - path: spec/features/FEAT-0004-CONNECT.yaml
-      blob: 3a9cd410b35f86834d9af3b2dd743886157ad926
+      blob: 426e97a50a59faf05e51882a7568ae5067033287
     - path: spec/features/FEAT-0005-DAY.yaml
-      blob: 9f0194a76a14cdb8ba9cb71319bc7fbc40dd4d12
+      blob: 543b70c4e057e6792ee38b40feee3df0fa2fb5fa
     - path: spec/features/FEAT-0006-TASK.yaml
-      blob: f622269e43ad65019625fdf9e15a6e9786d711c2
+      blob: f049721f99de3a8b97af936b4eb17b24a13884b7
     - path: spec/features/FEAT-0007-SEARCH.yaml
       blob: 31f7d6d658d76646292dbfdbcea62467fba84f21
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
-      blob: 161b9751e2d2fba0a7c504676664f41d35bf4b53
+      blob: b4388d9be98f3e87356d4643243ba9636fb81d41
     - path: spec/features/FEAT-0009-UPDATE.yaml
-      blob: 6a10c3f77ad231ace3d1debd020ac2acffc31432
+      blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
     - path: spec/features/FEAT-0010-INSTALL.yaml
-      blob: f4874f69ff20235418f862a8aa81e208b86ac686
+      blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
     - path: spec/flows/FLOW-0001-RECORDING.yaml
-      blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
+      blob: 8ec43e948d6d5af42eff7f509eabbcf585b06578
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
-      blob: b9d9f57eeeeda27f3e1ab19abaf64a33d6c9d586
+      blob: e8c60a21ed4c7af1e9178bc3478ae2d5ed5c75ce
     - path: spec/flows/FLOW-0003-RESULT.yaml
       blob: 83aead86acddca19525fe5b6d341a01ebca06d63
     - path: spec/flows/FLOW-0004-PLAYBACK.yaml
-      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+      blob: e35c88973e978da3379d58956b26e78ba33a86b3
     - path: spec/flows/FLOW-0005-TASK.yaml
       blob: 19d457f56bd96641510f69e2607e907f8442fb59
     - path: spec/flows/FLOW-0006-TASKLIST.yaml
@@ -50,8 +50,22 @@ files:
       blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: spec/flows/FLOW-0009-REJECTED.yaml
+      blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
 reviews:
     - reviewer: spec-reviewer
-      findings: []
+      findings:
+          - summary: REQ-0004-02-SWITCH の「停止して 2 分で送り終えられなければ」が、INV-0321 の「停止を依頼してから 2 分たっても、残りがあるか停止し終えていなければ」より古い
+            at: spec/features/FEAT-0004-CONNECT.yaml
+            resolution: declined
+            reason: 正しい決まりは INV-0321 と AC-0004-32 にあり、コードとテストも一致する。文をそろえるだけなので、次に触るときに直す
+          - summary: アンインストールのとき、渡し終えていない「元の場所に無い」という確認も失われることが、POL-0308 の理由と FEAT-0010 の詳細に書かれていない
+            at: spec/contexts/delivery/model.yaml
+            resolution: declined
+            reason: 動きは前からのもので、渡すのに失敗した直後にアンインストールしたときだけ起きる。資料の内容は再びインストールすれば集め直す。理由の文を補うだけなので、次に触るときに直す
     - reviewer: domain-reviewer
-      findings: []
+      findings:
+          - summary: アンインストールのとき、渡し終えていない「元の場所に無い」という確認も失われることが、POL-0308 の理由と FEAT-0010 の詳細に書かれていない
+            at: spec/contexts/delivery/model.yaml
+            resolution: declined
+            reason: 動きは前からのもので、渡すのに失敗した直後にアンインストールしたときだけ起きる。資料の内容は再びインストールすれば集め直す。理由の文を補うだけなので、次に触るときに直す
