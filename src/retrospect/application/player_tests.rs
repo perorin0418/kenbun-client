@@ -370,9 +370,15 @@ fn ac_0008_14_late_recording() {
     let start = first_recording(&room.segments(), started_at, ended_at);
     println!("実際: 再生の始まり={start:?}");
     assert_eq!(start, Some(PlayStart { at: t("14:40:00"), missing_from: Some(started_at) }));
-    // 1 分に満たないずれは、示さない
-    let near = first_recording(&room.segments(), t("14:39:30"), ended_at);
-    assert_eq!(near, Some(PlayStart { at: t("14:40:00"), missing_from: None }));
+}
+
+#[test]
+fn ac_0008_15_under_a_minute_is_not_shown() {
+    let room = Room::new();
+    room.put_all("14:40:00", "14:50:00");
+    let start = first_recording(&room.segments(), t("14:39:30"), t("15:00:00"));
+    println!("実際: 再生の始まり={start:?}");
+    assert_eq!(start, Some(PlayStart { at: t("14:40:00"), missing_from: None }));
 }
 
 #[test]

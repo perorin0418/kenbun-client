@@ -16,7 +16,7 @@ requirements:
     rationale: "AI が決めた：公開契約では、ほかの PC の upload_id と task_id は存在しないものとして扱われ、途中の送信や変更を続けられないため。人から聞いた：受け付けられなかった変更は、確認が済むまで黙って消さない"
     touches:
       context: delivery
-      elements: [ServerConnection, ReceivedResults, TaskChangeQueue, Recorder, INV-0311-REJECTED-SHOWN, INV-0320-SAME-DEVICE, INV-0321-SWITCH-ORDER, POL-0206-CLEAR-HISTORY]
+      elements: [ServerConnection, ReceivedResults, TaskChangeQueue, Recorder, INV-0311-REJECTED-SHOWN, INV-0320-SAME-DEVICE, INV-0321-SWITCH-ORDER, INV-0208-COMPLETE, POL-0206-CLEAR-HISTORY]
       contracts: [kenbun-server]
   - id: REQ-0004-03-SECRET
     ears: "システムは、鍵を Windows の機能で暗号化して保存し、画面・ログ・通知に出してはならず、アップロード用の URL に送ってはならない"
@@ -182,3 +182,18 @@ acceptance:
     given: "サーバーに受け付けられず、まだ確認していないやるべき作業の変更が 1 件ある"
     when: "PC-B の鍵を登録する"
     then: "切り替わらず、先に変更を確認する必要があることが示され、変更は残る。確認した後は切り替えられる"
+  - id: AC-0004-28-LAST-CHANGE-REJECTED
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-B への切り替えに同意し、記録と収集が停止している"
+    when: "サーバーが、やるべき作業の変更を受け付けない"
+    then: "2 分を待たずに記録と収集が再開し、PC-A の鍵のままで、変更を確認する必要があることが示される"
+  - id: AC-0004-29-UNSENDABLE-FIRST
+    requirement: REQ-0004-02-SWITCH
+    given: "PC-A の鍵が無効で、記録中であり、受け付けられずにまだ確認していないやるべき作業の変更が 1 件ある"
+    when: "PC-B の鍵を登録する"
+    then: "切り替わらず、変更の確認は求められずに、今の PC の鍵の再発行が要ることが示される"
+  - id: AC-0004-30-HAND-OVER-ALL
+    requirement: REQ-0004-02-SWITCH
+    given: "資料が元の場所に無いことを確認したが、送信と保管にまだ渡せていない"
+    when: "PC-B への切り替えで、資料の収集を停止する"
+    then: "渡し終えるまで、停止し終えたとはみなされず、履歴は削除されない。渡し終えると、その確認が送る対象になる"

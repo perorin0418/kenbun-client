@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0006-TASK, blob: 4ee8de4eac7fb71de5d2b0a87989813e8cc19521 }
+  - { id: FEAT-0006-TASK, blob: f049721f99de3a8b97af936b4eb17b24a13884b7 }
 ---
 # やるべき作業の管理の詳細
 

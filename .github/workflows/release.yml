@@ -1,4 +1,4 @@
-# バージョンのタグ（v1.2.3）を push すると、インストーラーをビルドし、署名してリリースに置く。
+# バージョンのタグ（v1.2.3）を push すると、全テストに合格した後でインストーラーをビルドし、署名してリリースに置く。
 # 先に、リポジトリの設定で次の 3 つを登録しておく（packaging/README.md）。
 #   変数 KENBUN_PUBLIC_KEY、シークレット KENBUN_SIGNING_KEY・KENBUN_SIGNING_PASSWORD
 name: release
@@ -11,7 +11,12 @@ permissions:
   contents: read
 
 jobs:
+  # テストが失敗したバージョンを公開しない。公開すると、利用者のアプリが自動で更新してしまうため
+  test:
+    uses: ./.github/workflows/test.yml
+
   build:
+    needs: test
     runs-on: windows-2025
     env:
       KENBUN_PUBLIC_KEY: ${{ vars.KENBUN_PUBLIC_KEY }}

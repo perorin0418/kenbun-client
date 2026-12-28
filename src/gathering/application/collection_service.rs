@@ -105,6 +105,13 @@ impl CollectionService {
         self.stopped
     }
 
+    /// 渡せずに残っている内容と、元の場所に無いという確認を渡す。すべて渡し終えたら真を返す。
+    /// 鍵の切り替えは履歴を削除するので、残したまま進めると、二度と伝わらない（INV-0321-SWITCH-ORDER）
+    pub fn hand_over_left(&mut self) -> bool {
+        self.hand_over_again();
+        !self.sources.values().any(is_left)
+    }
+
     pub fn resume(&mut self) {
         self.stopped = false;
         self.scan_wanted = true;
@@ -396,7 +403,7 @@ impl CollectionService {
         let unfinished: Vec<String> = self
             .sources
             .iter()
-            .filter(|(_, s)| s.file_to_hand().is_some() || s.missing_to_hand().is_some())
+            .filter(|(_, s)| is_left(s))
             .map(|(key, _)| key.clone())
             .collect();
         for path in unfinished {
@@ -442,6 +449,10 @@ impl CollectionService {
 }
 
 /// 前に調べたときから、フォルダーを開けるかどうかか、開けない理由が変わったか。
+fn is_left(source: &SourceFile) -> bool {
+    source.file_to_hand().is_some() || source.missing_to_hand().is_some()
+}
+
 pub fn access_changed(folders: &[WatchedFolder], problem: impl Fn(&str) -> Option<AccessProblem>) -> bool {
     folders.iter().any(|f| problem(f.path()) != f.problem())
 }

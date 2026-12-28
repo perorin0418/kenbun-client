@@ -974,6 +974,24 @@ fn scan_can_be_interrupted() {
     assert_eq!((pc.received().len(), pc.missing().len(), s.wants_scan()), (3, 0, false));
 }
 
+/// 鍵の切り替えは、停止し終えたと答えた後に履歴を削除する
+#[test]
+fn ac_0004_30_stop_waits_until_all_is_handed_over() {
+    let pc = Pc::new();
+    let mut s = pc.collected(&[(A, "a")]);
+    pc.disk().crash_before_hand_over = true;
+    pc.delete(A);
+    pc.sync(&mut s);
+    s.stop();
+    let before = (s.hand_over_left(), pc.missing().len());
+    pc.disk().crash_before_hand_over = false;
+    let is_handed_over = s.hand_over_left();
+    pc.send();
+    let after = (is_handed_over, pc.missing().len());
+    println!("実際: 渡せない間（渡し終えたか・サーバーに伝えた数）={before:?}、渡せるようになった後={after:?}");
+    assert_eq!((before, after), ((false, 0), (true, 1)));
+}
+
 /// 渡せないうちに元に戻ったファイルを、後から「無い」と伝えたままにしない（INV-0208-COMPLETE）
 #[test]
 fn failed_missing_report_is_handed_over_before_the_next_scan() {

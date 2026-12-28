@@ -582,9 +582,8 @@ fn ac_0004_27_rejected_change_is_not_lost() {
     assert!(matches!(pc.step(), Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
     assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
 }
-/// 停止した後に変更が断られたら、2 分を待たずに記録と収集を再開する
 #[test]
-fn change_rejected_after_stopping_resumes_at_once() {
+fn ac_0004_28_change_rejected_after_stopping() {
     let mut pc = Pc::with_a();
     pc.agree(KEY_B);
     assert!(matches!(pc.step(), Some(SwitchProgress::SendingLast { .. })));
@@ -596,12 +595,13 @@ fn change_rejected_after_stopping_resumes_at_once() {
 
 /// 今の鍵で送れないときは、確認しても切り替えられないので、鍵の再発行を案内する
 #[test]
-fn rejected_change_is_not_given_up_for_a_switch_that_cannot_happen() {
+fn ac_0004_29_unsendable_is_told_first() {
     let mut pc = Pc::with_a();
     rejected_change(&mut pc);
     pc.connection.key_rejected();
     pc.fake.world().sources_holding = true;
     let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
+    println!("実際: {reason}、残っている変更={}", pc.results.rejected_changes().count());
     assert!(reason.contains("再発行") && !reason.contains("確認した"), "{reason}");
     pc.connection.unregister(true).unwrap();
     let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };

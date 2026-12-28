@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0008-PLAYBACK, blob: d4783b29b1223c587602301087162b6c52bd09bd }
+  - { id: FEAT-0008-PLAYBACK, blob: b4388d9be98f3e87356d4643243ba9636fb81d41 }
 ---
 # 録画と録音の再生の詳細
 

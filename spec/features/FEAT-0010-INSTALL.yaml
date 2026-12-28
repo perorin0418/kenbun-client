@@ -27,7 +27,7 @@ requirements:
       flows: [FLOW-0001-RECORDING]
       contracts: [Windows のファイルシステム, kenbun-server, Windows の自動起動, Windows のプロセスの起動]
   - id: REQ-0010-04-ASK
-    ears: "アンインストールするときに、送れていない録画・録音か、反映していないやるべき作業の変更か、受け付けられずに利用者がまだ確認していない変更が残っていれば、システムは、件数を示し、残すか削除するかを利用者が選ぶまで何も削除してはならない"
+    ears: "アンインストールするときに、送れていない録画・録音か、反映していないやるべき作業の変更か、受け付けられずに利用者がまだ確認していない変更が残っていれば、システムは、受け付けられなかった変更をほかの変更と分けて件数を示し、残すか削除するかを利用者が選ぶまで何も削除してはならない"
     rationale: "人から聞いた：送れていないものがあるときだけ、残すか削除するかを確認する。やるべき作業の変更も同じ画面で確認する"
     touches:
       context: upkeep
@@ -35,11 +35,11 @@ requirements:
       flows: [FLOW-0001-RECORDING, FLOW-0005-TASK]
       contracts: [Windows のファイルシステム]
   - id: REQ-0010-05-REINSTALL
-    ears: "残した記録がある PC に再びインストールして鍵を登録したとき、システムは、残した録画・録音と、反映していない変更を続きから送り、設定し直したフォルダーの資料を集め直さなければならない"
+    ears: "残した記録がある PC に再びインストールして鍵を登録したとき、システムは、残した録画・録音と、反映していない変更を続きから送り、設定し直したフォルダーの資料を集め直さなければならない。残した、受け付けられなかった変更は、送り直さずに、利用者が内容を確認できるようにしなければならない"
     rationale: "人から聞いた：送れていないものは、残すことを選べる。AI が決めた：残したものが送られないままになることと、削除したコピーの資料が抜けることを防ぐ"
     touches:
       context: upkeep
-      elements: [Installation, INV-0305-SAME-ID, INV-0320-SAME-DEVICE, INV-0507-KEEP-DATA]
+      elements: [Installation, INV-0305-SAME-ID, INV-0311-REJECTED-SHOWN, INV-0320-SAME-DEVICE, INV-0507-KEEP-DATA]
       flows: [FLOW-0001-RECORDING, FLOW-0002-DOCUMENT, FLOW-0005-TASK]
       contracts: [kenbun-server, Windows のファイルシステム]
 acceptance:
@@ -112,4 +112,4 @@ acceptance:
     requirement: REQ-0010-04-ASK
     given: "サーバーに受け付けられず、まだ確認していないやるべき作業の変更が 1 件だけある"
     when: "アンインストールする"
-    then: "件数が示され、選ぶまで削除されない。残すと、再びインストールしたときに内容を確認でき、別の PC の鍵も登録できる"
+    then: "反映されなかった変更が 1 件であることが示され、送られないものがあるとは示されず、選ぶまで削除されない。残すと、再びインストールしたときに内容を確認でき、別の PC の鍵も登録できる"

@@ -1,0 +1,13 @@
+format: sdh/flow@1
+id: FLOW-0009-REJECTED
+title: 受け付けられなかった変更から画面まで
+carries: RejectedChange
+steps:
+  - context: delivery
+  - context: retrospect
+    via: REL-0005-VIEW
+end_to_end:
+  - id: E2E-0010-REJECTED
+    statement: 画面に示す受け付けられなかった変更は、利用者が行った変更の題名・補足・行う日・状態と、サーバーが答えた理由に一致し、利用者が確認するか、アンインストールで削除を選ぶまで抜けない
+    tolerance: 0
+    rationale: "人から聞いた：受け付けられなかった変更は、確認が済むまで黙って消さない。AI が決めた：内容が違うと、利用者がやり直せないため"

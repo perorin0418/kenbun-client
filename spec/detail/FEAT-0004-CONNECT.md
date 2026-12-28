@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0004-CONNECT, blob: 02ec49693f71901cae14202dff58d4f30acf7668 }
+  - { id: FEAT-0004-CONNECT, blob: 03e1309155b0384f851f30025eeb2cdf7c27499a }
 ---
 # サーバーとの接続の詳細
 

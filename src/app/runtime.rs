@@ -473,7 +473,8 @@ impl App {
         if wants_stop != collection.is_stopped() {
             if wants_stop { collection.stop() } else { collection.resume() }
         }
-        self.stops.collection_is(collection.is_stopped());
+        let has_stopped = collection.is_stopped() && collection.hand_over_left();
+        self.stops.collection_is(has_stopped);
         let commands = std::mem::take(&mut *locked(&self.commands));
         for command in commands {
             apply(&mut collection, command);

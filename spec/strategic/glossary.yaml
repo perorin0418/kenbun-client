@@ -20,7 +20,7 @@ terms:
       - context: gathering
         definition: 資料のうち、設定したフォルダーの中で対象の拡張子に一致し、まだ送信と保管に渡していないか、前に渡したときから内容が変わったか、元の場所に無いと伝えた後に元のパスに戻ったもの。空のファイルは除く
       - context: delivery
-        definition: 送信を待つ資料のコピー。内容を解釈せずにそのまま送り、送信済みになったら削除する
+        definition: 送信を待つ資料のコピー。内容を解釈せずにそのまま送り、送信済みになるか、サーバーが受け付けなかったら削除する
   - term: 元の場所に無い資料
     code_name: MissingFile
     meanings:
@@ -79,7 +79,7 @@ terms:
     code_name: RejectedChange
     meanings:
       - context: delivery
-        definition: サーバーが受け付けなかった、やるべき作業の変更。内容と理由を持ち、利用者が確認するまで残す
+        definition: サーバーが受け付けなかった、やるべき作業の変更。内容と理由を持ち、利用者が確認するか、アンインストールで削除を選ぶまで残す
       - context: retrospect
         definition: 利用者に示して確認してもらう、反映されなかった操作
   - term: 検索の文
