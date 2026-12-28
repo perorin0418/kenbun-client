@@ -13,6 +13,8 @@ struct State {
     applied_upkeep: bool,
     recording_prepared: bool,
     collection_stopped: bool,
+    /// 集めた内容と、元の場所に無いという確認を、すべて渡し終えた
+    collection_handed_over: bool,
     clear_history: bool,
 }
 
@@ -61,8 +63,15 @@ impl StopRequests {
         s.for_key_switch || s.for_upkeep
     }
 
-    pub fn collection_is(&self, stopped: bool) {
-        self.state().collection_stopped = stopped;
+    pub fn collection_is(&self, stopped: bool, handed_over: bool) {
+        let mut s = self.state();
+        s.collection_stopped = stopped;
+        s.collection_handed_over = handed_over;
+    }
+
+    /// これから渡すものが増える。渡し終えるまで、鍵の切り替えを終わらせない
+    pub fn collection_will_hand_over(&self) {
+        self.state().collection_handed_over = false;
     }
 
     /// 履歴を削除できなかった。次にもう一度削除する
@@ -77,7 +86,9 @@ impl SourceControl for StopRequests {
     }
     fn is_stopped(&self) -> bool {
         let s = self.state();
-        s.for_key_switch && s.applied_key_switch && s.recording_prepared && s.collection_stopped
+        // 切り替えた後は履歴を削除するので、渡し残しは二度と伝わらない（INV-0321-SWITCH-ORDER）
+        let collection_done = s.collection_stopped && s.collection_handed_over;
+        s.for_key_switch && s.applied_key_switch && s.recording_prepared && collection_done
     }
     fn is_holding(&self) -> bool {
         !self.state().recording_prepared
@@ -118,9 +129,29 @@ mod tests {
             s.recording_prepared = true;
         }
         assert!(stops.wants_collection_stopped() && !stops.is_handed_over());
-        stops.collection_is(true);
+        stops.collection_is(true, true);
         assert!(stops.is_handed_over());
         SourceStop::resume(&stops);
         assert!(!stops.is_handed_over() && !stops.wants_collection_stopped());
+    }
+
+    /// 渡し残しは、次の起動で渡し直すので、更新とアンインストールは待たない（INV-0503-FILES-CLOSED）
+    #[test]
+    fn ac_0004_30_only_key_switch_waits_for_hand_over() {
+        let stops = StopRequests::default();
+        SourceControl::stop(&stops);
+        SourceStop::stop(&stops);
+        {
+            let mut s = stops.state();
+            (s.applied_key_switch, s.applied_upkeep, s.recording_prepared) = (true, true, true);
+        }
+        let answers = || (SourceControl::is_stopped(&stops), stops.is_handed_over());
+        stops.collection_is(true, false);
+        let left = answers();
+        stops.collection_is(true, true);
+        let done = answers();
+        stops.collection_will_hand_over();
+        println!("実際: 停止し終えたか（鍵の切り替え・更新）　渡し残しがある={left:?}、渡し終えた={done:?}");
+        assert_eq!((left, done, answers()), ((false, true), (true, true), (false, true)));
     }
 }

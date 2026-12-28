@@ -32,7 +32,7 @@ requirements:
     touches:
       context: upkeep
       elements: [Installation, INV-0507-KEEP-DATA, INV-0302-KEEP-UNSENT]
-      flows: [FLOW-0001-RECORDING, FLOW-0005-TASK]
+      flows: [FLOW-0001-RECORDING, FLOW-0005-TASK, FLOW-0009-REJECTED]
       contracts: [Windows のファイルシステム]
   - id: REQ-0010-05-REINSTALL
     ears: "残した記録がある PC に再びインストールして鍵を登録したとき、システムは、残した録画・録音と、反映していない変更を続きから送り、設定し直したフォルダーの資料を集め直さなければならない。残した、受け付けられなかった変更は、送り直さずに、利用者が内容を確認できるようにしなければならない"
@@ -40,7 +40,7 @@ requirements:
     touches:
       context: upkeep
       elements: [Installation, INV-0305-SAME-ID, INV-0311-REJECTED-SHOWN, INV-0320-SAME-DEVICE, INV-0507-KEEP-DATA]
-      flows: [FLOW-0001-RECORDING, FLOW-0002-DOCUMENT, FLOW-0005-TASK]
+      flows: [FLOW-0001-RECORDING, FLOW-0002-DOCUMENT, FLOW-0005-TASK, FLOW-0009-REJECTED]
       contracts: [kenbun-server, Windows のファイルシステム]
 acceptance:
   - id: AC-0010-01-MANIFEST

@@ -456,6 +456,11 @@ impl App {
             self.check_access();
         }
         let mut collection = locked(&self.collection);
+        // 依頼を読むより先に印を付ける。間に鍵の切り替えが終わると、前の PC の資料を新しい鍵で伝えてしまう
+        let commands = std::mem::take(&mut *locked(&self.commands));
+        if !commands.is_empty() {
+            self.stops.collection_will_hand_over();
+        }
         let (wants_stop, clear_history) = self.stops.take_collection_requests();
         let mut is_history_left = false;
         if clear_history {
@@ -473,12 +478,11 @@ impl App {
         if wants_stop != collection.is_stopped() {
             if wants_stop { collection.stop() } else { collection.resume() }
         }
-        let has_stopped = collection.is_stopped() && collection.hand_over_left();
-        self.stops.collection_is(has_stopped);
-        let commands = std::mem::take(&mut *locked(&self.commands));
         for command in commands {
             apply(&mut collection, command);
         }
+        let is_handed_over = collection.is_stopped() && collection.hand_over_left();
+        self.stops.collection_is(collection.is_stopped(), is_handed_over);
         // 調べるのに時間がかかるので、設定を変えたことを先に示す
         self.show_collection(&collection);
         if self.document_finished.swap(false, Ordering::Relaxed) {

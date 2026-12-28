@@ -448,11 +448,12 @@ impl CollectionService {
     }
 }
 
-/// 前に調べたときから、フォルダーを開けるかどうかか、開けない理由が変わったか。
+/// まだ渡し終えていないものがあるか。
 fn is_left(source: &SourceFile) -> bool {
     source.file_to_hand().is_some() || source.missing_to_hand().is_some()
 }
 
+/// 前に調べたときから、フォルダーを開けるかどうかか、開けない理由が変わったか。
 pub fn access_changed(folders: &[WatchedFolder], problem: impl Fn(&str) -> Option<AccessProblem>) -> bool {
     folders.iter().any(|f| problem(f.path()) != f.problem())
 }

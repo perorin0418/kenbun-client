@@ -523,7 +523,7 @@ fn another_device_can_be_registered_when_nothing_is_left() {
 
 /// 残りは無いのに停止が終わらないときは、残りの件数ではなく、停止できなかったと伝える
 #[test]
-fn switch_tells_that_sources_did_not_stop() {
+fn ac_0004_32_sources_did_not_stop() {
     let mut pc = Pc::with_a();
     pc.fake.world().stop_is_slow = true;
     pc.agree(KEY_B);
@@ -576,10 +576,18 @@ fn ac_0004_27_rejected_change_is_not_lost() {
     assert!(reason.contains("1 件") && reason.contains("確認した"));
     assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
     pc.results.acknowledge_rejected(&change.task_id, change.change_number);
+    assert!(matches!(pc.register(KEY_B), Registration::NeedsConsent { .. }));
+}
+
+/// 先に送っている間に断られたら、停止せずに、切り替えをやめる
+#[test]
+fn ac_0004_31_change_rejected_while_sending_first() {
+    let mut pc = Pc::with_a();
     pc.agree(KEY_B);
-    // 同意した後に断られても、停止せずに、切り替えをやめる
     rejected_change(&mut pc);
-    assert!(matches!(pc.step(), Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
+    let step = pc.step();
+    println!("実際: {step:?}、鍵={}、操作={:?}", pc.device(), pc.log());
+    assert!(matches!(step, Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
     assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
 }
 #[test]
