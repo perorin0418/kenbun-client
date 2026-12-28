@@ -551,7 +551,7 @@ fn failed_deletion_is_tried_again_at_the_next_start() {
     pc.connection.history_cleared();
     assert!(!Pc::boot(pc.fake).connection.connection().must_clear());
 }
-fn refused_change(pc: &mut Pc) -> TaskChange {
+fn rejected_change(pc: &mut Pc) -> TaskChange {
     let change = TaskChange {
         task_id: "t1".into(),
         change_number: 1,
@@ -568,9 +568,9 @@ fn refused_change(pc: &mut Pc) -> TaskChange {
 }
 
 #[test]
-fn ac_0004_27_refused_change_is_not_lost() {
+fn ac_0004_27_rejected_change_is_not_lost() {
     let mut pc = Pc::with_a();
-    let change = refused_change(&mut pc);
+    let change = rejected_change(&mut pc);
     let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
     println!("実際: {reason}、残っている変更={}", pc.results.rejected_changes().count());
     assert!(reason.contains("1 件") && reason.contains("確認した"));
@@ -578,7 +578,35 @@ fn ac_0004_27_refused_change_is_not_lost() {
     pc.results.acknowledge_rejected(&change.task_id, change.change_number);
     pc.agree(KEY_B);
     // 同意した後に断られても、停止せずに、切り替えをやめる
-    refused_change(&mut pc);
+    rejected_change(&mut pc);
     assert!(matches!(pc.step(), Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
     assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
+}
+/// 停止した後に変更が断られたら、2 分を待たずに記録と収集を再開する
+#[test]
+fn change_rejected_after_stopping_resumes_at_once() {
+    let mut pc = Pc::with_a();
+    pc.agree(KEY_B);
+    assert!(matches!(pc.step(), Some(SwitchProgress::SendingLast { .. })));
+    rejected_change(&mut pc);
+    assert!(matches!(pc.step(), Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
+    println!("実際: 操作={:?}、鍵={}", pc.log(), pc.device());
+    assert_eq!((pc.log(), pc.device().as_str()), (vec!["停止", "再開"], "PC-A"));
+}
+
+/// 今の鍵で送れないときは、確認しても切り替えられないので、鍵の再発行を案内する
+#[test]
+fn rejected_change_is_not_given_up_for_a_switch_that_cannot_happen() {
+    let mut pc = Pc::with_a();
+    rejected_change(&mut pc);
+    pc.connection.key_rejected();
+    pc.fake.world().sources_holding = true;
+    let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
+    assert!(reason.contains("再発行") && !reason.contains("確認した"), "{reason}");
+    pc.connection.unregister(true).unwrap();
+    let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
+    assert!(reason.contains("PC-A の鍵を登録") && !reason.contains("確認した"), "{reason}");
+    pc.fake.world().sources_holding = false;
+    let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
+    assert!(reason.contains("確認した"), "{reason}");
 }

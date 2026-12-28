@@ -79,11 +79,11 @@ pub trait UninstallSteps: Send + Sync {
     fn is_online(&self) -> bool;
     /// これから送るものの件数。送信できないものは含めない
     fn waiting_to_send(&self) -> usize;
-    /// 送れていない録画と録音（送信できないもの、送信と保管に渡せていないものを含む）と、反映していない変更、断られてまだ確認していない変更
+    /// 送れていない録画と録音（送信できないもの、送信と保管に渡せていないものを含む）と、反映していない変更、受け付けられずにまだ確認していない変更
     fn remaining(&self) -> Remaining;
     /// 録画・録音・資料のコピー。`keep_unsent` なら、送れていない録画と録音を残す
     fn delete_shipments(&self, keep_unsent: bool) -> Result<(), String>;
-    /// 受け取った結果と作業の変更。`keep_changes` なら、反映していない変更と、断られてまだ確認していない変更を残す
+    /// 受け取った結果と作業の変更。`keep_changes` なら、反映していない変更と、受け付けられずにまだ確認していない変更を残す
     fn delete_results(&self, keep_changes: bool) -> Result<(), String>;
     /// 資料を集めた履歴と設定
     fn delete_collection(&self) -> Result<(), String>;

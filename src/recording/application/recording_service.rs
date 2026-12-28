@@ -308,12 +308,14 @@ impl RecordingService {
         let end = self.last_tick.take().filter(|last| now - last > STALL_MS).unwrap_or(now);
         self.cut_until(end);
         self.close_all(end);
+        self.recount_missing_microphone();
     }
 
     fn skip_stall(&mut self, now: i64) {
         if let Some(last) = self.last_tick.filter(|last| now - last > STALL_MS) {
             self.cut_until(last);
             self.close_all(last);
+            self.recount_missing_microphone();
             self.recorder.rebase(self.ports.clock.wall_ms(), now);
         }
         self.last_tick = Some(now);
@@ -391,7 +393,9 @@ impl RecordingService {
         out.extend(Wanted::audio(CaptureSource::Speaker, list.speaker, list.speaker_error));
         if list.microphone.is_some() {
             self.microphone_missing = None;
-        } else if list.microphone_error.is_none() {
+        } else if list.microphone_error.is_some() {
+            self.recount_missing_microphone();
+        } else {
             self.notify_missing_microphone();
         }
         out.extend(Wanted::audio(CaptureSource::Microphone, list.microphone, list.microphone_error));
@@ -406,6 +410,11 @@ impl RecordingService {
             self.microphone_missing = Some((since, true));
             self.ports.notifier.notify(RecordingNotice::MicrophoneMissing);
         }
+    }
+
+    /// 調べていない間は、マイクが無い時間に数えない。通知した後なら、同じことをもう一度通知しない。
+    fn recount_missing_microphone(&mut self) {
+        self.microphone_missing = self.microphone_missing.filter(|(_, notified)| *notified);
     }
 
     /// モニターを調べられなかったときは、今の記録と失敗を、外されたとはみなさずに続ける。

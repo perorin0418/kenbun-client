@@ -1,7 +1,7 @@
 ---
 format: sdh/detail@1
 derives_from:
-  - { id: FEAT-0010-INSTALL, blob: 6e9dec301f9652fca8b95fc6fb28ce9a00528ba3 }
+  - { id: FEAT-0010-INSTALL, blob: 4885a19995fff665c4f002b73eb6c8cc6de351d2 }
 ---
 # インストールとアンインストールの詳細
 

@@ -58,8 +58,8 @@ pub struct Remaining {
     pub videos: usize,
     pub audios: usize,
     pub task_changes: usize,
-    /// サーバーに断られ、利用者がまだ確認していない変更
-    pub refused_changes: usize,
+    /// サーバーが受け付けず、利用者がまだ確認していない変更。もう送らない
+    pub rejected_changes: usize,
 }
 
 impl Remaining {
@@ -67,12 +67,17 @@ impl Remaining {
         self == Self::default()
     }
 
+    /// これから送るものが残っている
+    pub fn has_unsent(self) -> bool {
+        !Self { rejected_changes: 0, ..self }.is_empty()
+    }
+
     pub fn text(self) -> String {
         [
             ("録画", self.videos),
             ("録音", self.audios),
             ("やるべき作業の変更", self.task_changes),
-            ("サーバーに断られ、まだ確認していない変更", self.refused_changes),
+            ("反映されず、まだ確認していないやるべき作業の変更", self.rejected_changes),
         ]
         .iter()
         .filter(|(_, count)| *count > 0)

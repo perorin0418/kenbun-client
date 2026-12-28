@@ -92,11 +92,13 @@ fn delete_all(steps: &dyn UninstallSteps, clock: &dyn UpkeepClock, choice: Choic
     wait_for_communication(steps, clock);
     // 残すのは、送れていないものと、再インストールの後に送るために要る情報だけ
     let keep = choice == Choice::Keep;
+    // PC の ID は、続きを送るときだけ要る。残すと、送るものが無いのに別の PC の鍵を断ってしまう
+    let keep_device_id = keep && steps.remaining().has_unsent();
     steps.delete_shipments(keep)?;
     steps.delete_results(keep)?;
     steps.delete_collection()?;
     steps.delete_recording_settings()?;
-    steps.delete_connection(keep)?;
+    steps.delete_connection(keep_device_id)?;
     steps.delete_work_folders()?;
     steps.delete_update()
 }
@@ -123,13 +125,12 @@ pub fn finish(steps: &dyn UninstallFinish, choice: Choice) -> Result<PathBuf, St
 }
 
 pub fn question_text(remaining: Remaining, folder: &str) -> String {
-    let unsent = Remaining { refused_changes: 0, ..remaining };
     let mut text = format!("サーバーに反映されていないものが残っています：{}。", remaining.text());
-    if !unsent.is_empty() {
+    if remaining.has_unsent() {
         text += "\n残すと、もう一度インストールして同じ PC の鍵を登録するまで送られません。";
     }
-    if remaining.refused_changes > 0 {
-        text += "\n断られた変更は、残すと、もう一度インストールしたときに内容を確認できます。";
+    if remaining.rejected_changes > 0 {
+        text += "\n反映されなかった変更は、残すと、もう一度インストールしたときに内容を確認できます。";
     }
     format!("{text}\n保存先：{folder}")
 }

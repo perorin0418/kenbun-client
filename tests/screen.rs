@@ -275,7 +275,7 @@ fn player_and_settings_pages() {
 #[test]
 fn setup_pages() {
     let folder = r"C:\Users\user\AppData\Local\Kenbun";
-    let remaining = Remaining { videos: 2, audios: 3, task_changes: 1, refused_changes: 1 };
+    let remaining = Remaining { videos: 2, audios: 3, task_changes: 1, rejected_changes: 1 };
     let stages = [
         ("setup-install", SetupStage::ConfirmInstall, "インストールする"),
         ("setup-uninstall", SetupStage::ConfirmUninstall, "アンインストールする"),

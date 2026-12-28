@@ -1,5 +1,6 @@
 use chrono::{DateTime, Utc};
 
+use super::recording_service::RecordingService;
 use super::fake_pc::{FakePc, World, jst, jst_text, monitor, spans};
 use crate::recording::domain::ports::RecordingNotice;
 use crate::recording::domain::recorded_segment::SegmentKind::{MicrophoneAudio, ScreenVideo, SystemAudio};
@@ -300,6 +301,35 @@ fn ac_0001_20_no_microphone() {
     assert!(!kinds.contains(&MicrophoneAudio));
     assert_eq!(s.state().indicator(), Indicator::Recording);
     assert_eq!(notices, [RecordingNotice::MicrophoneMissing]);
+}
+
+/// 停止していた間と、調べられなかった間は、マイクが無い時間に数えない
+#[test]
+fn missing_microphone_is_counted_only_while_it_is_seen() {
+    let pc = FakePc::new("2026-01-05T09:01:00", 1);
+    let mut s = pc.boot();
+    pc.run(&mut s, 10 * SEC);
+    let lock_for_an_hour = |s: &mut RecordingService| {
+        s.screen_locked();
+        pc.pass(60 * MIN);
+        s.screen_unlocked();
+    };
+    pc.world().devices.microphone = None;
+    pc.run(&mut s, 2 * SEC);
+    lock_for_an_hour(&mut s);
+    pc.run(&mut s, 2 * SEC);
+    assert!(pc.world().notices.is_empty());
+    pc.world().devices.microphone_error = Some("応答なし".into());
+    pc.run(&mut s, 8 * SEC);
+    pc.world().devices.microphone_error = None;
+    pc.run(&mut s, 2 * SEC);
+    let missing = || pc.world().notices.iter().filter(|n| **n == RecordingNotice::MicrophoneMissing).count();
+    assert_eq!(missing(), 0);
+    pc.run(&mut s, 5 * SEC);
+    assert_eq!(missing(), 1);
+    lock_for_an_hour(&mut s);
+    pc.run(&mut s, MIN);
+    assert_eq!(missing(), 1);
 }
 
 #[test]

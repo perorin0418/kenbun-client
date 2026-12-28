@@ -177,15 +177,16 @@ impl ConnectionService {
                 Err(reason) => Registration::Refused(reason),
             };
         }
-        let refused = results.rejected_changes().count();
-        if refused > 0 {
-            return Registration::Refused(unconfirmed_text(refused));
-        }
         let unsent = shipping.unsent() + results.unsent();
         // 書きかけの記録も、停止すると送るものになる。停止してから断らないように、ほかに残りが無くても 1 件と数える
         let left = (unsent + shipping.status().rejected.len()).max(usize::from(self.ports.sources.is_holding()));
         if self.server().is_none() && left > 0 {
             return Registration::Refused(self.cannot_send_text(left));
+        }
+        // 送れないと分かっているときに確認を求めると、切り替えられないのに内容だけが消えるので、最後に調べる
+        let rejected = results.rejected_changes().count();
+        if rejected > 0 {
+            return Registration::Refused(unconfirmed_text(rejected));
         }
         Registration::NeedsConsent { candidate, unsent }
     }
@@ -218,17 +219,17 @@ impl ConnectionService {
                 "送信できない記録が {rejected} 件あります。先に、もう一度送るか削除してください"
             )));
         }
-        // 切り替えると、断られた変更の内容も消える。確認するまで待つ
-        let refused = results.rejected_changes().count();
-        if refused > 0 {
-            return Some(self.not_switched(unconfirmed_text(refused)));
-        }
         // 今の鍵で送れないなら、待っても残りは減らない
         let is_holding = give_up_at.is_none() && self.ports.sources.is_holding();
         let left = unsent.max(usize::from(is_holding));
         if self.server().is_none() && left > 0 {
             let reason = self.cannot_send_text(left);
             return Some(self.not_switched(reason));
+        }
+        // 切り替えると、受け付けられなかった変更の内容も消える。確認するまで待つ
+        let unconfirmed = results.rejected_changes().count();
+        if unconfirmed > 0 {
+            return Some(self.not_switched(unconfirmed_text(unconfirmed)));
         }
         let now = self.ports.stopwatch.elapsed_ms();
         match give_up_at {
@@ -352,9 +353,9 @@ fn kept_text(device_name: &str, left: usize) -> String {
     )
 }
 
-fn unconfirmed_text(refused: usize) -> String {
+fn unconfirmed_text(count: usize) -> String {
     format!(
-        "反映されなかったやるべき作業の変更が {refused} 件あり、まだ確認していません。\
+        "反映されなかったやるべき作業の変更が {count} 件あり、まだ確認していません。\
          先に、やるべき作業の一覧で内容を見て「確認した」を押してください"
     )
 }
