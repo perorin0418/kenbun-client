@@ -1,7 +1,7 @@
 format: sdh/review@1
 bundle: verify
-round: 2
-at: "2026-12-28T06:30:32Z"
+round: 1
+at: "2026-12-28T14:04:50Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
@@ -13,7 +13,7 @@ files:
     - path: spec/contexts/retrospect/model.yaml
       blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
-      blob: c984642eb1993de468e4c4d3a347c657280e9692
+      blob: e80f1383d12ed2d4b8fb63a5381d86900bc4fd44
     - path: spec/features/FEAT-0001-RECORD.yaml
       blob: 7fa43e16880fa16b91489985c017c2684bbd888f
     - path: spec/features/FEAT-0002-KEEP.yaml
@@ -31,7 +31,7 @@ files:
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
       blob: b4388d9be98f3e87356d4643243ba9636fb81d41
     - path: spec/features/FEAT-0009-UPDATE.yaml
-      blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
+      blob: 8a63367205c36a2d8f11f79746c8f2a4773f0923
     - path: spec/features/FEAT-0010-INSTALL.yaml
       blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
     - path: spec/flows/FLOW-0001-RECORDING.yaml
@@ -53,7 +53,7 @@ files:
     - path: spec/flows/FLOW-0009-REJECTED.yaml
       blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
     - path: code#field
-      blob: d2e5db071fe020630d6780d859a38fbf9055ab79
+      blob: 837bb5734d5b22d9d5c53e7fe4668774e0957b49
 reviews:
     - reviewer: code-reviewer
       findings:
