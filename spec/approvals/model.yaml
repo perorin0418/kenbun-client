@@ -2,29 +2,29 @@ format: sdh/signoff@1
 kind: approval
 bundle: model
 by: ai-panel
-at: "2026-12-27T16:16:49Z"
+at: "2026-12-28T06:36:31Z"
 tool_version: 0.10.0
 files:
     - path: spec/contexts/delivery/model.yaml
-      blob: 35ea88733bc54615a4edad687f52dda97ad1a353
+      blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
     - path: spec/contexts/gathering/model.yaml
-      blob: 40bf3d2b4f767a0d2984200a56176664f516f873
+      blob: 1b34ec83afc8838181afdf4d4f6ec232d05623de
     - path: spec/contexts/recording/model.yaml
-      blob: 2624614bfc93b2f45b7aff539df0343318722548
+      blob: 72b7c39f28dd9b18c05f51d424c4b93791910db0
     - path: spec/contexts/retrospect/model.yaml
-      blob: fa01f6a48cf0ad04ee27cb5dcae4054c145d8f83
+      blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
-      blob: b70ea53cc3dc23b841409a44a26662a76d5f2e29
+      blob: c984642eb1993de468e4c4d3a347c657280e9692
     - path: spec/field.yaml
-      blob: 70da80287b1a248062883853fe64c2add35a1b82
+      blob: 443816891de3874cd324b72f86c1392e42add014
     - path: spec/flows/FLOW-0001-RECORDING.yaml
-      blob: 88260b61684d8d1275c36d146c3f37f1a2256a60
+      blob: 8ec43e948d6d5af42eff7f509eabbcf585b06578
     - path: spec/flows/FLOW-0002-DOCUMENT.yaml
-      blob: b9d9f57eeeeda27f3e1ab19abaf64a33d6c9d586
+      blob: e8c60a21ed4c7af1e9178bc3478ae2d5ed5c75ce
     - path: spec/flows/FLOW-0003-RESULT.yaml
       blob: 83aead86acddca19525fe5b6d341a01ebca06d63
     - path: spec/flows/FLOW-0004-PLAYBACK.yaml
-      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+      blob: e35c88973e978da3379d58956b26e78ba33a86b3
     - path: spec/flows/FLOW-0005-TASK.yaml
       blob: 19d457f56bd96641510f69e2607e907f8442fb59
     - path: spec/flows/FLOW-0006-TASKLIST.yaml
@@ -33,11 +33,13 @@ files:
       blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
     - path: spec/flows/FLOW-0008-MISSING.yaml
       blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: spec/flows/FLOW-0009-REJECTED.yaml
+      blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
     - path: spec/strategic/context-map.yaml
-      blob: 95a4fac81d2d3def5fe4fa915ec8fcc98e008fa3
+      blob: 15a2cbc40e8a971ff5bd49efc8c9a75bd2d5e22c
     - path: spec/strategic/glossary.yaml
-      blob: 6a5cef60479f0f12f0a31a5dcd146ef3f1107509
+      blob: aaba4a48be47cc42a8608c7809c52aec25076cc4
     - path: spec/strategic/quality.yaml
       blob: cc72073faf3f9e337ce3f68547856db6e0809ec9
-round: 3
+round: 4
 epoch: 0

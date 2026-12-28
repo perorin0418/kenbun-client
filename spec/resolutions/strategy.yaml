@@ -81,3 +81,11 @@ entries:
       by: ai-panel
       at: "2026-12-27T08:03:40Z"
       via: panel
+    - key: S4:sec-e2e-FLOW-0009-REJECTED
+      rule: S4
+      title: 流れ FLOW-0009-REJECTED（受け付けられなかった変更から画面まで）の通しの約束 1 件は、この内容でよいですか。
+      how: accepted
+      note: 題名・補足・行う日・状態・理由の一致と、確認するか削除を選ぶまで抜けないことを約束していて、人の答えどおり。refused-change.png の表示とも合う。
+      by: ai-panel
+      at: "2026-12-28T06:36:19Z"
+      via: panel

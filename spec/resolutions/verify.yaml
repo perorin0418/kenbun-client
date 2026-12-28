@@ -1,0 +1,19 @@
+format: sdh/resolutions@1
+bundle: verify
+entries:
+    - key: V9:verify-receipt
+      rule: V9
+      title: 静的解析の指摘が 306 件あります（error 0・warning 306）。直さないままでよいですか。
+      how: accepted
+      note: 今の clippy.json を検索し、compiler-message が 0 行であることを確かめた。306 は compiler-artifact の 153 行を 2 件ずつ数えた値という説明と合う。sdh のソースは見ていない。CI は警告をエラーにする指定なので、本当の指摘が出れば止まる。受領証は受入基準 247 件がすべて pass である。
+      by: ai-panel
+      at: "2026-12-28T06:37:07Z"
+      via: panel
+    - key: V4:verify-review
+      rule: V4
+      title: AI レビューの指摘のうち、直さずに残したものが 10 件あります。直さないままでよいですか。
+      how: accepted
+      note: 10 件とも、そのままでよい。前からの 5 件は、影響が小さいか、別のテストかログで補われている。切り替えの瞬間の隙間は、鍵を保存する短い時間に「削除・移動した」の操作が重なったときだけで、録画・録音は失われない。渡し残しを伝える 2 行にテストが無い件は、コードを読んで正しいことを確かめた。仕様の文の 3 件は、正しい決まりが別にあるか、理由の補足だけなので、次に触るときに直せばよい。
+      by: ai-panel
+      at: "2026-12-28T06:37:07Z"
+      via: panel

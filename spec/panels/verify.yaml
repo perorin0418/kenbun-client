@@ -1,0 +1,122 @@
+format: sdh/panel@1
+bundle: verify
+story: STORY-0001-DAYLOG
+delegation: "2026-12-27T07:40:05Z"
+round: 1
+result: approved
+at: "2026-12-28T06:37:07Z"
+tool_version: 0.10.0
+files:
+    - path: spec/contexts/delivery/model.yaml
+      blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
+    - path: spec/contexts/gathering/model.yaml
+      blob: 1b34ec83afc8838181afdf4d4f6ec232d05623de
+    - path: spec/contexts/recording/model.yaml
+      blob: 72b7c39f28dd9b18c05f51d424c4b93791910db0
+    - path: spec/contexts/retrospect/model.yaml
+      blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
+    - path: spec/contexts/upkeep/model.yaml
+      blob: c984642eb1993de468e4c4d3a347c657280e9692
+    - path: spec/features/FEAT-0001-RECORD.yaml
+      blob: 7fa43e16880fa16b91489985c017c2684bbd888f
+    - path: spec/features/FEAT-0002-KEEP.yaml
+      blob: d3044294e5a20797bf6ddf71cd8a65557d05d459
+    - path: spec/features/FEAT-0003-COLLECT.yaml
+      blob: 714efb8886c91661b01b062c15cadc23ff810711
+    - path: spec/features/FEAT-0004-CONNECT.yaml
+      blob: 426e97a50a59faf05e51882a7568ae5067033287
+    - path: spec/features/FEAT-0005-DAY.yaml
+      blob: 543b70c4e057e6792ee38b40feee3df0fa2fb5fa
+    - path: spec/features/FEAT-0006-TASK.yaml
+      blob: f049721f99de3a8b97af936b4eb17b24a13884b7
+    - path: spec/features/FEAT-0007-SEARCH.yaml
+      blob: 31f7d6d658d76646292dbfdbcea62467fba84f21
+    - path: spec/features/FEAT-0008-PLAYBACK.yaml
+      blob: b4388d9be98f3e87356d4643243ba9636fb81d41
+    - path: spec/features/FEAT-0009-UPDATE.yaml
+      blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
+    - path: spec/features/FEAT-0010-INSTALL.yaml
+      blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
+    - path: spec/flows/FLOW-0001-RECORDING.yaml
+      blob: 8ec43e948d6d5af42eff7f509eabbcf585b06578
+    - path: spec/flows/FLOW-0002-DOCUMENT.yaml
+      blob: e8c60a21ed4c7af1e9178bc3478ae2d5ed5c75ce
+    - path: spec/flows/FLOW-0003-RESULT.yaml
+      blob: 83aead86acddca19525fe5b6d341a01ebca06d63
+    - path: spec/flows/FLOW-0004-PLAYBACK.yaml
+      blob: e35c88973e978da3379d58956b26e78ba33a86b3
+    - path: spec/flows/FLOW-0005-TASK.yaml
+      blob: 19d457f56bd96641510f69e2607e907f8442fb59
+    - path: spec/flows/FLOW-0006-TASKLIST.yaml
+      blob: 2e516ca546fffb1668ba9a2f0fcb3aa88428238d
+    - path: spec/flows/FLOW-0007-SEARCH.yaml
+      blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
+    - path: spec/flows/FLOW-0008-MISSING.yaml
+      blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: spec/flows/FLOW-0009-REJECTED.yaml
+      blob: 2190b098bf7b15767110a2c6f9051aa611ea9f6e
+votes:
+    - panelist: advocate-1
+      stance: advocate
+      vote: approve
+      reason: ストーリーの、今日やったこと・明日やること・検索・見返しは、コードと模擬環境のテスト（247 件 pass、カバレッジ 91.2%）と画面で形になっている。前回気にしたリリースの条件は、release.yml の build が全テストに依存する形で直り、鍵の切り替えの不具合も、渡し終えるまで停止し終えたと答えない形でコードとテストに入った。Windows での未実行は重いが、次の一歩は push の了承と実機での確認で、差し戻しても Linux 上では解消しないため、模擬環境での検証までの確認として賛成する。V9 と V4 は、そのままでよい。
+      concerns:
+          - Windows ではビルドも実行も一度もしていない。録画・録音・圧縮・再生・トレイ・ロック検出はストーリーの中心なので、push の了承後に Windows の CI を通し、Windows 11 の実機で記録から再生までを確かめるまで、バージョンのタグを push しない
+          - 人への報告では、247 件合格だけを示さず、Windows の機能を偽物に替えた Linux での結果であること、実際のサーバーと GitHub のリリースからの取得が未確認であることを並べて伝える
+          - リンクの先を集めないことのテストは unix のシンボリックリンクだけなので、Windows のジャンクションと OneDrive のフォルダーを実機の確認項目に入れる
+          - release.yml と test.yml の変更も、まだ一度も動かしていない。最初のタグの前に、ブランチへの push で test.yml が通ることを確かめる
+          - 更新の署名の鍵が未作成で、Windows のコード署名も無い。鍵の作成は人の作業として、リリースの前に依頼する
+          - 鍵の切り替えを終える瞬間に、削除・移動したと答えたときの短い隙間（V4 の 1 件）は残っている。前の PC の資料の通知が新しい鍵で送られ得るので、次に runtime.rs を触るときに直す
+    - panelist: advocate-2
+      stance: advocate
+      vote: approve
+      reason: 鍵の切り替えの直しは、資料を渡し終えるまで切り替えを終えず、更新とアンインストールは待たせない形で、INV-0321・INV-0503 と一致する。受入基準 247 件は Linux ですべて合格し、ストーリーの一覧・検索・再生も画面で応えている。V9 と V4 はそのままでよいが、Windows では一度も動かしていないので、Windows で動いたとは扱わない条件で賛成する。
+      concerns:
+          - 【配布・利用の前に必須】Windows でのビルドも実行もしていない。人に push の了承をもらい、test.yml の windows ジョブを通すこと。247 件の合格は、Windows の機能を偽物に替えた Linux での結果だと、人への報告に明記すること
+          - CI の後に、Windows 11 の実機で、複数モニターの録画・録音・ロックとスリープでの停止・トレイと通知・再生の音・インストールと更新とアンインストールを確かめること
+          - 更新の署名の鍵が未作成で、GitHub のリリースからの実際の取得も未確認。最初の配布の前に人が鍵を作り、更新を 1 回通すこと。リリースが全テストの合格を待つ形になったのは良い
+          - 鍵の切り替えが終わる瞬間に「削除・移動した」と答えると、前の PC の通知が新しい鍵で送られる短い隙間が残る。まれなので今は止めないが、次に触るときに直すこと
+          - 読めない保存値を件数に数えないので、保存データが破損していてほかに残りが無いと、アンインストールで確認せずに削除しうる。保存の形式を変える更新のときに見直すこと
+          - サーバーとは模擬サーバーでしか通信していない。本物ができたら、契約どおりかを結合して確かめること
+    - panelist: neutral-1
+      stance: neutral
+      vote: approve
+      reason: ストーリーの記録・収集・送信・一覧・検索・再生と人の答えが、コードとテストと画面にそろい、今のコミットの受領証は 247 件すべて pass なので、CI と Windows 11 実機での確認へ進めてよい。これは Windows で動くことを確認したという意味ではない。V9 は実際の指摘が 0 件、V4 の 10 件は起きる場面が狭いか文と細部の補いなので、どちらもそのままでよい。
+      concerns:
+          - 【最も重い。人への報告の先頭に書く】Windows 専用のアプリなのに、Windows でのビルドも実行も一度もしていない。録画・録音・再生の音・トレイ・通知・ロックの検出・DPAPI・インストールと更新は未確認で、247 件の pass は偽物に替えた Linux での結果である。完成や動作確認済みと報告しないこと
+          - 【リリースと日常の利用の前に必須】push の了承を人に得て CI の windows ジョブを通し、Windows 11 の実機で、録画・録音・再生、ロック中の停止、一時停止、トレイ、インストール・更新・アンインストールを確認すること。残る確認には push の了承か実機が要り、AI が直して解消できる欠けではないので差し戻さない
+          - 【良い点】切り替えで資料の通知が失われる不具合の修正は、コードでも筋が通っている。未送信の件数の確認から切り替えの完了まで送信側のロックを持ち続けるので、その間に渡された通知を見落とさない。更新とアンインストールは待たないことも、テストで確かめている
+          - 【良い点】リリースの workflow は test を needs に加え、Linux と Windows のテストに合格しないとビルドも公開もしない。ただし、この workflow 自体はまだ一度も動かしていない
+          - 【次に触るときに直す】切り替えを終える瞬間に『削除・移動した』と答えると、前の PC の資料の通知が新しい鍵で送られるごく短い隙間が残っている。人への報告にも残すこと
+          - 【次に触るときに補う】渡し残しの有無を切り替えへ伝える runtime.rs の 2 行には、通しのテストが無い。渡すのを失敗させる手段をテストに用意するとよい
+          - 【人への報告に残す】GitHub のリリースからの実際の取得は、前の合議で verify までにと言われたが未実施である。最初のリリースの後に、次のバージョンへの自動更新まで確認すること
+          - 【人の作業】更新の署名の鍵が未作成である。公開鍵なしでビルドしたアプリはどの更新も受け付けないので、配布の前に作ること。Windows のコード署名は無く、SmartScreen の警告が出ることがある
+          - 【人への報告に残す】通信したのは模擬サーバーだけである。解析結果をウィキに貯めて AI から使うという目的が満たされるかは、サーバー側との結合で確認すること
+          - 【実機で見る】リンクの先を集めないことのテストは unix だけで動く。Windows のジャンクションとシンボリックリンク、OneDrive のフォルダーで確認すること
+          - 確認の範囲は、2 つのコミットの差分の全体、field・strategy の全文、model と feature の差分、レビュー記録、check-verify.txt、attest.txt、受領証の一部、clippy.json の検索、src/app の切り替えと収集の部分である。画面・tests/windows.rs・アンインストールなどのコードは前回の票のときに読み、今回は読み直していない。テストは自分では実行していない。sdh のソースは見ていない
+    - panelist: skeptic-1
+      stance: skeptic
+      vote: approve
+      reason: ストーリーの記録・送信・一覧・検索と人の答え 4 件は、コード・テスト・画面でそろい、今回の不具合の修正も読んだ範囲で正しい。V9 と V4 はそのままでよい。ただし賛成は「Windows での確認へ進んでよい」という意味で、「Windows で動く」「配布してよい」という意味ではない。
+      concerns:
+          - 【人への報告の先頭に書く】Windows でのビルドと実行は 0 回で、録画・録音・再生・トレイ・ロックの検知・更新は、受入基準 247 件の合格では確かめられていない。
+          - 【次に必ず行う】push の了承を人から得て CI の Windows のジョブを動かし、その後に Windows 11 の実機で、録画・録音・再生、ロックとスリープ、通知、トレイから開くこと、インストール・更新・アンインストールを確認する。終わるまでリリースのタグを付けない。
+          - 【修正の確認】資料の収集は、すべて渡し終えたときだけ、鍵の切り替えに停止し終えたと答える。送信と保管のロックの取り方も追い、残りを 0 件と数えた後に渡し残しが増えたまま切り替わる道は、V4 に記録された短い隙間のほかに見つからなかった。更新とアンインストールは待たない。
+          - 【修正の確認】release.yml は test.yml を呼び出し、合格した後だけビルドする。タグの push で test.yml が二重に動かない指定もある。実際に動かしてはいない。
+          - 【次に触るときに補う】AC-0003-41-LINK のテストは unix 専用で、tests/windows.rs には無い。Windows のジャンクションとシンボリックリンクでの確認を足すこと。
+          - 【人への報告に残す】更新の署名の鍵は未作成で、最初の配布より前に作る必要がある。Windows のコード署名は無く、SmartScreen の警告が出ることがある。リリースからの取得は模擬の配布元だけで確認した。
+          - 【人への報告に残す】相手のサーバーはまだ無く、解析と検索の結果は模擬サーバーの値である。知見を AI から生かすことは、サーバー側ができてから結合で確認する。
+          - SIGNOFF-STALE 4 件は修正による失効で、この確認の後に承認と審査を記録し直せば解消する。
+          - 【確認の範囲】今回読んだのは、2 つのコミットの差分、field と strategy の差分、field.yaml、context-map.yaml、用語集、流れ 9 本、レビューの記録（verify）、check の結果、修正した収集のコード。モデルと機能仕様は差分を中心に見て、全文は読んでいない。画面とほかのコードは前回読んだもので、今回は見直していない。自分では何も実行しておらず、合格とカバレッジは受領証の記載による。
+    - panelist: skeptic-2
+      stance: skeptic
+      vote: approve
+      reason: ストーリーの記録・送信・収集・一覧・検索・再生について、受入基準 247 件が今のコミット 3945678 で pass し、今回の直しもコードとテストで確かめられた。賛成は、push して Windows の CI と実機の確認へ進んでよいという意味で、Windows で動くことやリリースしてよいことは意味しない。V9 と V4 はそのままでよい。
+      concerns:
+          - 【最も疑った点。人への報告に必ず書く】Windows では一度もビルドも実行もしていない。合格は、キャプチャ・録音・圧縮・再生・DPAPI・インストールなどを偽物に替えて Linux で動かした結果で、ストーリーの中心の録画と録音が実際に動く証拠はまだ無い。残る確認には push の了承か実機が要るので、差し戻しでは解消しない。
+          - 【最初のリリースの前に必須】push の了承を得て Windows の CI を通し、spec/field.yaml の check にある実機の確認を行うこと。終わるまでバージョンのタグを push しない。
+          - '【前回の指摘は直った】release.yml は test.yml を呼び出し、build が needs: test で待つので、テストに失敗したバージョンは公開されない。test.yml の push をブランチだけにしたので、タグで二重にも動かない。ただし、どちらの workflow もまだ動かしていない。'
+          - 【今回の直しを確かめた】資料の収集は、渡し残しが無くなるまで、鍵の切り替えに停止し終えたと答えない。切り替えを終える判断は shipping のロックを持って行うので、渡した通知が件数に入る前に切り替わる道は、読んだ範囲では見つからなかった。更新とアンインストールは待たず、INV-0503 と合う。
+          - 【次に触るときに補う】run_collection が渡し残しの結果を鍵の切り替えへ伝える部分は、通しのテストが無い。片方ずつのテストとコードの読み取りで足りると見たが、ここが壊れても今のテストでは気づけない。
+          - 【人への報告に残す】GitHub のリリースからの実際の取得、実際のサーバーとの結合、更新の署名の鍵の作成は、どれもまだである。カバレッジ 91.2% も Linux での値で、Windows 専用のコードの保証ではない。
+          - 【確認の範囲】2 つのコミットの差分、field・context-map・glossary・flows の全文、FEAT-0004 の全文、収集と停止の依頼のコード、runtime.rs の一部、check-verify.txt、attest.txt、レビューの記録の指摘と理由を今回読んだ。ほかのモデルと機能仕様は差分で見た。画面は前回見た 5 枚だけで、今回は見直していない。テストと sdh check は自分では実行していない。
