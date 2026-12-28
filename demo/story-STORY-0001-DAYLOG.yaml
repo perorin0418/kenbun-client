@@ -1,0 +1,182 @@
+format: sdh/demo@1
+kind: story
+story: STORY-0001-DAYLOG
+title: "今日やったことと明日やることの記録"
+summary: "今日何をやったかを思い出せず、次にやることが漏れ、前に作った資料も見つけられませんでした。Kenbun は、PC の画面と音と資料を自動で記録し、やったことと、やるべき作業の一覧にします。"
+readings:
+  - { word: Kenbun, say: ケンブン }
+  - { word: Windows, say: ウィンドウズ }
+  - { word: Linux, say: リナックス }
+  - { word: Claude, say: クロード }
+  - { word: PowerPoint, say: パワーポイント }
+  - { word: Excel, say: エクセル }
+  - { word: Word, say: ワード }
+  - { word: CSV, say: シーエスブイ }
+  - { word: PC, say: ピーシー }
+  - { word: AI, say: エーアイ }
+  - { word: GB, say: ギガバイト }
+scenes:
+  - title: "Kenbun とは"
+    lines:
+      - { text: "Kenbun は、Windows の PC で仕事をする人のための、作業を記録するアプリです。" }
+      - { text: "PC の画面と音、指定したフォルダーの資料を記録して、サーバーへ送ります。", focus: "pc" }
+      - { text: "サーバーは、送られた記録を AI で解析し、何の作業をしていたかを文章にします。", focus: "sv" }
+      - { text: "その結果を、今日やったことと、やるべき作業の一覧として、アプリで見られます。", focus: "ap" }
+    points: ["Windows の PC で仕事をする本人が使います", "記録から、作業の一覧を自動で作ります"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c ' data-k='pc'><b>PC で記録</b>画面・PC の音・マイクの音・資料</div><div class='a'>→</div><div class='c ' data-k='sv'><b>サーバーで解析</b>AI が作業の内容を文章にする</div><div class='a'>→</div><div class='c d' data-k='ap'><b>アプリで確認</b>今日やったこと・やるべき作業・検索</div></div></div>", caption: "記録から一覧までの流れ。PC、サーバー、アプリの順に並べた図" }
+  - title: "作る前に困っていたこと"
+    lines:
+      - { text: "作る前は、4 つのことに困っていました。" }
+      - { text: "1 つ目は、夕方に日報を書こうとしても、午前中に何をやったかを思い出せないことです。", focus: "a" }
+      - { text: "2 つ目は、打ち合わせで決まった次の作業を書き忘れて、漏れてしまうことです。", focus: "b" }
+      - { text: "3 つ目は、作業の記録が残らないので、AI に相談するたびに一から説明していたことです。", focus: "c" }
+      - { text: "4 つ目は、前に作った資料がどのフォルダーにあるかを、見つけられないことです。", focus: "d" }
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='g'><div class='c n' data-k='a'><b>思い出せない</b>今日、何をやったか</div><div class='c n' data-k='b'><b>漏れる</b>次にやること</div><div class='c n' data-k='c'><b>残らない</b>AI に毎回、一から説明する</div><div class='c n' data-k='d'><b>見つからない</b>前に作った資料</div></div></div>", caption: "作る前の 4 つの困りごと" }
+  - title: "アプリをインストールする"
+    lines:
+      - { text: "では、使い始めるところから見ていきます。インストーラーを開くと、この画面が出ます。" }
+      - { text: "何を記録するアプリかと、いつでも一時停止できることを、最初に説明しています。", focus: "4.8,19.7,88.5,21.2" }
+      - { text: "右下の「インストールする」を押すと、すぐに記録が始まります。", focus: "67.3,79.4,27.3,12.1" }
+      - { text: "次からは、Windows にサインインすると自動で起動します。", focus: "4.8,44.8,82.7,7.9" }
+    points: ["管理者の権限が無くてもインストールできます"]
+    screen: { kind: image, src: assets/setup-install.png, caption: "インストールを始める画面" }
+  - title: "サーバーを登録する"
+    lines:
+      - { text: "記録は始まりましたが、解析するには、送り先のサーバーを登録する必要があります。" }
+      - { text: "画面の上に、サーバーの登録を案内する帯が出ています。", focus: "2.4,10.0,95.3,6.6" }
+      - { text: "「登録する」を押して、サーバーのホスト名と、この PC のために発行した鍵を入力します。", focus: "89.4,10.8,7.6,5.3" }
+      - { text: "登録は 1 回だけです。鍵は、Windows の機能で暗号化して PC に保存します。" }
+      - { text: "登録の前でも、作業は自分で追加できます。", focus: "54.7,22.6,43.1,5.3" }
+    points: ["登録を待つ間も、記録は PC に残ります"]
+    screen: { kind: image, src: assets/unregistered-dark.png, caption: "サーバーを登録する前の画面。Windows がダークモードのときの色" }
+  - title: "画面と音を自動で記録する"
+    lines:
+      - { text: "サインインしている間、アプリは 3 つのものを記録し続けます。" }
+      - { text: "画面は、1 秒に 1 枚の動画にします。モニターが複数あれば、全部を録画します。", focus: "v" }
+      - { text: "音は、PC から出る音と、マイクの音を、別々に録音します。", focus: "s" }
+      - { text: "画面をロックすると、記録を停止します。ロックを解除すると、自動で再開します。", focus: "l" }
+      - { text: "記録したくないときは、タスクトレイのアイコンのメニューか、画面の上のボタンで一時停止します。", focus: "p" }
+      - { text: "一時停止は、自分で再開するまで続きます。今どの状態かは、アイコンの色と形で分かります。", focus: "p" }
+    points: ["記録中・一部だけ記録中・停止中を、アイコンで見分けられます"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='g'><div class='c d' data-k='v'><b>画面</b>1 秒に 1 枚。すべてのモニター</div><div class='c d' data-k='s'><b>音</b>PC の音とマイクの音</div><div class='c ' data-k='l'><b>画面のロック中</b>記録を停止し、解除すると再開</div><div class='c ' data-k='p'><b>一時停止</b>自分で再開するまで停止したまま</div></div></div>", caption: "記録するものと、記録を停止するとき" }
+  - title: "記録を送信し、7 日間残す"
+    lines:
+      - { text: "記録は、10 分ごとに区切って、15 分以内にサーバーへ送信します。", focus: "a" }
+      - { text: "送信した後も 7 日間は PC に残すので、あとから見返せます。", focus: "b" }
+      - { text: "ネットワークに接続できない間は、記録を PC に残し、接続できたら送ります。", focus: "c" }
+      - { text: "PC の空き容量が 20 GB を下回ると、デスクトップ通知で本人に伝えます。", focus: "d" }
+      - { text: "そのときは、送信済みの古い記録から削除して、新しい記録を続けます。", focus: "d" }
+    points: ["送れていない記録を、容量のために削除することはありません"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c d' data-k='a'><b>記録して送信</b>10 分ごとに区切り、15 分以内に送る</div><div class='a'>→</div><div class='c ' data-k='b'><b>PC に残す</b>送信した後も 7 日間</div></div><br><div class='g'><div class='c ' data-k='c'><b>接続できないとき</b>送れるまで残し、あとで送る</div><div class='c n' data-k='d'><b>空き容量が 20 GB 未満</b>通知し、送信済みの古いものから削除</div></div></div>", caption: "記録を送信する時間と、PC に残す期間" }
+  - title: "今日やったことを見る"
+    lines:
+      - { text: "タスクトレイのアイコンから画面を開くと、今日の作業が 1 つの画面で分かります。" }
+      - { text: "左側が、やったことの一覧です。作業の時刻と内容が、順に並びます。", focus: "2.4,21.1,50.3,21.1" }
+      - { text: "たとえば 9 時 5 分からは、3 社分の見積もりを比較していたと分かります。", focus: "3.4,22.6,40.7,9.5" }
+      - { text: "どこまで解析が終わったかも出るので、作業が無いのか、解析の途中なのかを区別できます。", focus: "2.0,16.3,29.2,3.4" }
+      - { text: "日付の左右の矢印を押すと、前の日にやったことも見られます。", focus: "33.5,10.5,19.1,4.5" }
+      - { text: "すぐに最新の結果を見たいときは、「更新」を押します。", focus: "28.2,10.5,4.7,4.5" }
+    points: ["夕方の日報も、この一覧を見ながら書けます"]
+    screen: { kind: image, src: assets/today-light.png, caption: "今日の画面。左にやったこと、右にやるべき作業" }
+  - title: "やるべき作業を管理する"
+    lines:
+      - { text: "右側が、やるべき作業の一覧です。", focus: "54.7,10.5,43.1,51.3" }
+      - { text: "「解析の候補」と付いた作業は、記録の中から AI が見つけたものです。", focus: "55.9,33.9,40.3,11.8" }
+      - { text: "昨日までに終わらなかった作業も、いつから残っているかと一緒に出ます。", focus: "55.9,23.2,40.3,8.4" }
+      - { text: "自分で作業を追加するときは、上の欄に入力して「追加」を押します。", focus: "54.7,15.5,43.1,5.0" }
+      - { text: "変更した内容は、サーバーにも送られます。" }
+    points: ["書き忘れた作業も、AI が候補として出します"]
+    screen: { kind: image, src: assets/today-light.png, caption: "今日の画面。右側のやるべき作業に、AI の候補と残った作業が並んでいる" }
+  - title: "作業を完了にする"
+    lines:
+      - { text: "終わった作業は、左の四角を押すと完了になります。", focus: "55.9,37.4,40.3,11.8" }
+      - { text: "完了にした作業は、線を引いて「終わった作業」にまとめます。", focus: "55.9,34.2,40.3,19.7" }
+      - { text: "押し間違えたときは、下に出る「元に戻す」で、すぐに取り消せます。", focus: "55.9,88.4,40.7,6.8" }
+    screen: { kind: image, src: assets/undo.png, caption: "「見積書をお客さまに送る」を完了にした直後の画面" }
+  - title: "作業の内容を直す"
+    lines:
+      - { text: "AI が見つけた作業の文が合っていなければ、「修正」を押して直せます。", focus: "55.1,32.9,42.4,33.6" }
+      - { text: "題名と補足、それを行う日を変えて、「保存」を押します。", focus: "55.5,33.6,41.5,32.9" }
+      - { text: "要らない作業は、「不要」を押すと一覧に出なくなります。", focus: "92.8,23.7,3.4,3.4" }
+    points: ["不要にした作業は、下のチェックを付けると、もう一度表示できます"]
+    screen: { kind: image, src: assets/editing.png, caption: "「見積書をお客さまに送る」を修正している画面" }
+  - title: "明日の作業を確認する"
+    lines:
+      - { text: "帰る前に「明日」を押すと、明日やるべき作業が見られます。", focus: "73.1,10.5,4.7,4.5" }
+      - { text: "今日までに終わらなかった作業も、まとめて並びます。", focus: "55.1,26.3,42.4,65.8" }
+      - { text: "「今日の作業」と付いているので、今日の予定だったものが分かります。", focus: "58.9,48.7,14.0,3.9" }
+      - { text: "上の黄色い文は、サーバーから明日の一覧をまだ受け取っていないことを示しています。", focus: "54.7,21.1,28.8,3.2" }
+    points: ["終わらなかった作業が、次の日にも出ます"]
+    screen: { kind: image, src: assets/tomorrow.png, caption: "明日のやるべき作業を開いた画面。左は、作業の多い日のやったこと" }
+  - title: "録画と音を見返す"
+    lines:
+      - { text: "一覧の「再生」を押すと、その作業をしていた時刻から、録画と音が再生されます。" }
+      - { text: "ここに映っているのは、9 時 45 分に開いていた表です。", focus: "13.2,10.1,73.6,64.2" }
+      - { text: "下の緑色の帯が、記録のある時間です。押した所から再生できます。", focus: "2.4,84.9,95.3,11.2" }
+      - { text: "1 秒に 1 枚の動画なので、8 倍まで速くして、短い時間で見返せます。", focus: "78.8,75.0,19.1,5.0" }
+      - { text: "モニターが 2 台あれば切り替えられ、PC の音とマイクの音も別々に選べます。", focus: "63.4,80.0,34.4,4.7" }
+      - { text: "時刻を決めずに見返すときは、画面の右上の「録画を見る」から開きます。", focus: "86.1,2.1,8.3,4.7" }
+    points: ["PC に残っている 7 日分を見返せます"]
+    screen: { kind: image, src: assets/player.png, caption: "9 時 45 分の録画を再生している画面。表は、画面の確認のために用意した画像" }
+  - title: "作業と資料を探す"
+    lines:
+      - { text: "前にやったことや資料は、上の欄に言葉を入れて探します。", focus: "56.6,2.1,29.2,5.0" }
+      - { text: "「見積」で探すと、作業と資料が一緒に見つかりました。", focus: "2.4,13.4,95.3,42.1" }
+      - { text: "作業には日時が出るので、そのときの録画を再生できます。", focus: "3.1,15.1,36.4,11.8" }
+      - { text: "資料には場所が出るので、「フォルダーを開く」を押せば、すぐに開けます。", focus: "83.9,28.2,12.9,5.8" }
+      - { text: "移動や削除をした資料には「元の場所に無い」と出るので、探し回らずに済みます。", focus: "3.1,41.7,36.4,12.1" }
+    points: ["検索は、サーバーが行います"]
+    screen: { kind: image, src: assets/search.png, caption: "「見積」で検索した結果。作業が 1 件、資料が 2 件" }
+  - title: "集める資料を選ぶ"
+    lines:
+      - { text: "どの資料を集めるかは、右上のボタンから開く設定で決めます。", focus: "94.7,2.1,3.1,4.7" }
+      - { text: "「フォルダーを追加」で選んだフォルダーから、中の資料を自動で集めます。", focus: "19.2,85.8,12.9,4.7" }
+      - { text: "初めは、テキスト、CSV、Excel、Word、PowerPoint の資料を集めます。種類は設定で変えられます。" }
+      - { text: "フォルダーを移動したときは、見つからないことを示して、どうするかを本人に選んでもらいます。", focus: "18.8,50.0,62.3,25.7" }
+      - { text: "サーバーの鍵を発行し直したときも、この設定の「鍵を登録し直す」から変えられます。", focus: "19.0,28.7,11.0,5.3" }
+    points: ["集める種類は、拡張子で追加・削除できます"]
+    screen: { kind: image, src: assets/settings.png, caption: "設定の画面。集めるフォルダーのうち 1 つが、移動して見つからない" }
+  - title: "反映されなかった変更を確認する"
+    lines:
+      - { text: "サーバーが作業の変更を受け付けなかったときは、赤い枠で本人に伝えます。", focus: "54.7,21.1,43.1,18.4" }
+      - { text: "何を変えようとしたかと、受け付けられなかった理由が残っています。", focus: "55.5,22.6,33.9,16.1" }
+      - { text: "「確認した」を押すまで消えないので、入力した内容を失わずに、やり直せます。", focus: "89.5,21.8,7.1,4.7" }
+      - { text: "録画や録音が受け付けられなかったときは、設定で、もう一度送るか削除するかを選べます。" }
+    screen: { kind: image, src: assets/refused-change.png, caption: "作業を完了にした変更を、サーバーが受け付けなかったときの画面" }
+  - title: "新しいバージョンに自動で更新する"
+    lines:
+      - { text: "新しいバージョンが出ると、アプリが見つけて、自動でダウンロードします。", focus: "a" }
+      - { text: "ダウンロードしたファイルは、開発元が作ったものかを署名で確認し、確認できなければ使いません。", focus: "b" }
+      - { text: "更新は、画面をロックしている間に行うので、作業中の記録が途切れにくくなります。", focus: "c" }
+      - { text: "24 時間ロックされなければ、10 分前にデスクトップ通知を出してから更新します。", focus: "d" }
+      - { text: "更新に失敗したときは、前のバージョンで起動し直します。", focus: "e" }
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c ' data-k='a'><b>見つける</b>1 日に 1 回調べる</div><div class='a'>→</div><div class='c ' data-k='b'><b>確認する</b>開発元の署名</div><div class='a'>→</div><div class='c d' data-k='c'><b>更新する</b>画面のロック中</div></div><br><div class='g'><div class='c ' data-k='d'><b>24 時間ロックされないとき</b>10 分前に通知して更新</div><div class='c ' data-k='e'><b>失敗したとき</b>前のバージョンで起動し直す</div></div></div>", caption: "自動更新の流れ" }
+  - title: "アプリを終了する"
+    lines:
+      - { text: "アプリを終了するときは、タスクトレイのアイコンのメニューから「終了」を選びます。" }
+      - { text: "終了すると記録も停止するので、間違えて押したときのために、ここで確認します。", focus: "32.2,39.2,35.6,21.8" }
+      - { text: "作業を修正している途中なら、保存されないことも伝えます。", focus: "33.5,49.2,22.0,2.9" }
+      - { text: "「記録を続ける」を押すと、終了せずに元の画面に戻ります。", focus: "56.9,53.8,9.3,4.7" }
+    screen: { kind: image, src: assets/quit.png, caption: "作業を修正している途中で、終了を選んだときの画面" }
+  - title: "アンインストールする"
+    lines:
+      - { text: "使うのをやめるときに、まだ送れていない記録があれば、この画面で確認します。" }
+      - { text: "何が何件残っているかが、ここに出ます。", focus: "5.4,20.6,89.4,18.2" }
+      - { text: "「残す」を選ぶと、もう一度インストールしたときに、続きから送れます。", focus: "78.8,80.0,15.4,10.9" }
+      - { text: "「削除する」を選ぶと、PC から消えます。", focus: "61.9,80.0,16.2,10.9" }
+    points: ["送信済みの記録は、アンインストールすると自動で削除します"]
+    screen: { kind: image, src: assets/setup-remaining.png, caption: "アンインストールの途中で、残った記録をどうするかを選ぶ画面" }
+  - title: "まとめ"
+    lines:
+      - { text: "最後に、始めの 4 つの困りごとが、どうなったかをまとめます。" }
+      - { text: "今日やったことは、一覧と録画で思い出せます。", focus: "a" }
+      - { text: "次にやることは、AI が候補を出し、終わるまで次の日にも残ります。", focus: "b" }
+      - { text: "資料は、言葉で探して、場所まで分かります。", focus: "d" }
+      - { text: "残っている課題は 3 つです。1 つ目は、まだ Windows で一度も動かしていないことです。", focus: "x" }
+      - { text: "ここまでの画面は、開発用の Linux で、確認用のデータを使って表示したものです。", focus: "x" }
+      - { text: "画面の録画や録音が実際に動くかは、これから Windows 11 の PC で確認します。", focus: "x" }
+      - { text: "2 つ目は、記録を解析するサーバーです。別に作るので、今は、代わりのテスト用サーバーで確認しています。", focus: "y" }
+      - { text: "ためた知見を Claude などの AI から使えるようになるのも、サーバーが出来てからです。", focus: "y" }
+      - { text: "3 つ目は、自動更新に使う署名の鍵です。配布を始める前に作ります。", focus: "z" }
+    points: ["アプリの処理は、Linux でのテストで確認しました", "Windows での動作とサーバーとの接続は、これから確認します"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c d' data-k='a'><b>思い出せない → 分かる</b>一覧と録画</div><div class='c d' data-k='b'><b>漏れる → 残る</b>AI の候補と、次の日への表示</div><div class='c d' data-k='d'><b>見つからない → 探せる</b>作業と資料の検索</div></div><br><div class='r'><div class='c n' data-k='x'><b>これから 1</b>Windows 11 の PC で動かして確認する</div><div class='c n' data-k='y'><b>これから 2</b>解析するサーバーを作り、AI から使えるようにする</div><div class='c n' data-k='z'><b>これから 3</b>更新の署名の鍵を作る</div></div></div>", caption: "困りごとがどう変わったかと、これから行うこと" }

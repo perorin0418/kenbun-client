@@ -1,0 +1,60 @@
+format: sdh/demo@1
+kind: product
+title: "Kenbun の紹介"
+summary: "今日何をやったかを思い出せず、次にやることが漏れ、前に作った資料も見つけられませんでした。Kenbun は、PC の画面と音と資料を自動で記録し、やったことと、やるべき作業の一覧にします。"
+about: "Kenbun は、Windows の PC で行った作業を自動で記録し、一覧にするアプリです。何をやったかを思い出せない、次にやることが漏れる、資料が見つからないという困りごとがありました。Kenbun を使えば、画面・音・資料の記録から、今日やったことと、やるべき作業の一覧ができ、あとから言葉で探せます。"
+readings:
+  - { word: Kenbun, say: ケンブン }
+  - { word: Windows, say: ウィンドウズ }
+  - { word: Linux, say: リナックス }
+  - { word: Claude, say: クロード }
+  - { word: PowerPoint, say: パワーポイント }
+  - { word: Excel, say: エクセル }
+  - { word: Word, say: ワード }
+  - { word: CSV, say: シーエスブイ }
+  - { word: PC, say: ピーシー }
+  - { word: AI, say: エーアイ }
+  - { word: GB, say: ギガバイト }
+chapters:
+  - story: STORY-0001-DAYLOG
+    title: "作業の記録と確認"
+    narration: "PC で 1 日仕事をしていると、夕方には、午前中にやったことを思い出せなくなります。次にやることを書き忘れて漏れたり、前に作った資料が見つからなかったりもしていました。"
+scenes:
+  - title: "Kenbun とは"
+    lines:
+      - { text: "Kenbun は、Windows の PC で仕事をする人のための、作業を記録するアプリです。" }
+      - { text: "PC の画面と音、指定したフォルダーの資料を記録して、サーバーへ送ります。", focus: "pc" }
+      - { text: "サーバーは、送られた記録を AI で解析し、何の作業をしていたかを文章にします。", focus: "sv" }
+      - { text: "その結果を、今日やったことと、やるべき作業の一覧として、アプリで見られます。", focus: "ap" }
+    points: ["Windows の PC で仕事をする本人が使います", "記録から、作業の一覧を自動で作ります"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c ' data-k='pc'><b>PC で記録</b>画面・PC の音・マイクの音・資料</div><div class='a'>→</div><div class='c ' data-k='sv'><b>サーバーで解析</b>AI が作業の内容を文章にする</div><div class='a'>→</div><div class='c d' data-k='ap'><b>アプリで確認</b>今日やったこと・やるべき作業・検索</div></div></div>", caption: "記録から一覧までの流れ。PC、サーバー、アプリの順に並べた図" }
+  - from: { story: STORY-0001-DAYLOG, scene: 3 }
+  - from: { story: STORY-0001-DAYLOG, scene: 4 }
+  - from: { story: STORY-0001-DAYLOG, scene: 5 }
+  - from: { story: STORY-0001-DAYLOG, scene: 6 }
+  - from: { story: STORY-0001-DAYLOG, scene: 7 }
+  - from: { story: STORY-0001-DAYLOG, scene: 8 }
+  - from: { story: STORY-0001-DAYLOG, scene: 9 }
+  - from: { story: STORY-0001-DAYLOG, scene: 10 }
+  - from: { story: STORY-0001-DAYLOG, scene: 11 }
+  - from: { story: STORY-0001-DAYLOG, scene: 12 }
+  - from: { story: STORY-0001-DAYLOG, scene: 13 }
+  - from: { story: STORY-0001-DAYLOG, scene: 14 }
+  - from: { story: STORY-0001-DAYLOG, scene: 15 }
+  - from: { story: STORY-0001-DAYLOG, scene: 16 }
+  - from: { story: STORY-0001-DAYLOG, scene: 17 }
+  - from: { story: STORY-0001-DAYLOG, scene: 18 }
+  - title: "まとめ"
+    lines:
+      - { text: "最後に、ここまでの内容をまとめます。" }
+      - { text: "今日やったことは、一覧と録画で思い出せます。", focus: "a" }
+      - { text: "次にやることは、AI が候補を出し、終わるまで次の日にも残ります。", focus: "b" }
+      - { text: "資料は、言葉で探して、場所まで分かります。", focus: "d" }
+      - { text: "残っている課題は 3 つです。1 つ目は、まだ Windows で一度も動かしていないことです。", focus: "x" }
+      - { text: "ここまでの画面は、開発用の Linux で、確認用のデータを使って表示したものです。", focus: "x" }
+      - { text: "画面の録画や録音が実際に動くかは、これから Windows 11 の PC で確認します。", focus: "x" }
+      - { text: "2 つ目は、記録を解析するサーバーです。別に作るので、今は、代わりのテスト用サーバーで確認しています。", focus: "y" }
+      - { text: "ためた知見を Claude などの AI から使えるようになるのも、サーバーが出来てからです。", focus: "y" }
+      - { text: "3 つ目は、自動更新に使う署名の鍵です。配布を始める前に作ります。", focus: "z" }
+    points: ["アプリの処理は、Linux でのテストで確認しました", "Windows での動作とサーバーとの接続は、これから確認します"]
+    screen: { kind: html, body: "<style>.w{font-family:system-ui,'Noto Sans JP',sans-serif;background:#fff;color:#1d2529;padding:24px;font-size:17px;line-height:1.6}.r{display:flex;gap:12px;align-items:stretch}.c{flex:1;border:2px solid #cfd8dc;border-radius:12px;padding:14px;background:#f6f9f9}.c b{display:block;color:#0b6e69;font-size:18px}.a{align-self:center;font-size:26px;color:#0b6e69}.n{background:#fff4d6;border-color:#e0b84a}.d{background:#e2f1ef;border-color:#0b6e69}.g{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media (max-width:560px){.r{flex-direction:column}.a{transform:rotate(90deg)}.g{grid-template-columns:1fr}.w{padding:12px}}</style><div class='w'><div class='r'><div class='c d' data-k='a'><b>思い出せない → 分かる</b>一覧と録画</div><div class='c d' data-k='b'><b>漏れる → 残る</b>AI の候補と、次の日への表示</div><div class='c d' data-k='d'><b>見つからない → 探せる</b>作業と資料の検索</div></div><br><div class='r'><div class='c n' data-k='x'><b>これから 1</b>Windows 11 の PC で動かして確認する</div><div class='c n' data-k='y'><b>これから 2</b>解析するサーバーを作り、AI から使えるようにする</div><div class='c n' data-k='z'><b>これから 3</b>更新の署名の鍵を作る</div></div></div>", caption: "困りごとがどう変わったかと、これから行うこと" }
