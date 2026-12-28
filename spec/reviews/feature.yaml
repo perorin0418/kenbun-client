@@ -1,8 +1,8 @@
 format: sdh/review@1
 bundle: feature
 round: 1
-at: "2026-12-28T06:30:32Z"
-tool_version: 0.10.0
+at: "2026-12-28T13:12:32Z"
+tool_version: 0.12.0
 files:
     - path: spec/contexts/delivery/model.yaml
       blob: 1ab9690c9c445edea69334e3fbe55cc6f988759d
@@ -13,7 +13,7 @@ files:
     - path: spec/contexts/retrospect/model.yaml
       blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
     - path: spec/contexts/upkeep/model.yaml
-      blob: c984642eb1993de468e4c4d3a347c657280e9692
+      blob: e80f1383d12ed2d4b8fb63a5381d86900bc4fd44
     - path: spec/features/FEAT-0001-RECORD.yaml
       blob: 7fa43e16880fa16b91489985c017c2684bbd888f
     - path: spec/features/FEAT-0002-KEEP.yaml
@@ -31,7 +31,7 @@ files:
     - path: spec/features/FEAT-0008-PLAYBACK.yaml
       blob: b4388d9be98f3e87356d4643243ba9636fb81d41
     - path: spec/features/FEAT-0009-UPDATE.yaml
-      blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
+      blob: 0f83b3e93ee5ec1e2c2a0241681f67765f07d3b8
     - path: spec/features/FEAT-0010-INSTALL.yaml
       blob: 88768e4951d1dd38d5865a1ea7a13a3d94549602
     - path: spec/flows/FLOW-0001-RECORDING.yaml
