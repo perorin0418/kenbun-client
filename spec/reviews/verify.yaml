@@ -1,0 +1,80 @@
+format: sdh/review@1
+bundle: verify
+round: 1
+at: "2026-12-28T06:05:38Z"
+tool_version: 0.10.0
+files:
+    - path: spec/contexts/delivery/model.yaml
+      blob: 24f0aaf2581c52d090f3b6c1bef1e516f2266f46
+    - path: spec/contexts/gathering/model.yaml
+      blob: 1b34ec83afc8838181afdf4d4f6ec232d05623de
+    - path: spec/contexts/recording/model.yaml
+      blob: 15d836440c5ae63c9b06208acdc6e8f2c2625bde
+    - path: spec/contexts/retrospect/model.yaml
+      blob: 29c3dd180bfafe136f10a2b038aab9098a7114f2
+    - path: spec/contexts/upkeep/model.yaml
+      blob: c984642eb1993de468e4c4d3a347c657280e9692
+    - path: spec/features/FEAT-0001-RECORD.yaml
+      blob: 7fa43e16880fa16b91489985c017c2684bbd888f
+    - path: spec/features/FEAT-0002-KEEP.yaml
+      blob: d3044294e5a20797bf6ddf71cd8a65557d05d459
+    - path: spec/features/FEAT-0003-COLLECT.yaml
+      blob: 714efb8886c91661b01b062c15cadc23ff810711
+    - path: spec/features/FEAT-0004-CONNECT.yaml
+      blob: 02ec49693f71901cae14202dff58d4f30acf7668
+    - path: spec/features/FEAT-0005-DAY.yaml
+      blob: 543b70c4e057e6792ee38b40feee3df0fa2fb5fa
+    - path: spec/features/FEAT-0006-TASK.yaml
+      blob: 4ee8de4eac7fb71de5d2b0a87989813e8cc19521
+    - path: spec/features/FEAT-0007-SEARCH.yaml
+      blob: 31f7d6d658d76646292dbfdbcea62467fba84f21
+    - path: spec/features/FEAT-0008-PLAYBACK.yaml
+      blob: d4783b29b1223c587602301087162b6c52bd09bd
+    - path: spec/features/FEAT-0009-UPDATE.yaml
+      blob: 1c0b18a803459cf6c066ddb4ee32decb53dbc03d
+    - path: spec/features/FEAT-0010-INSTALL.yaml
+      blob: 4885a19995fff665c4f002b73eb6c8cc6de351d2
+    - path: spec/flows/FLOW-0001-RECORDING.yaml
+      blob: d0373db3fb8082ba7212911211eb5d73e0dcf61f
+    - path: spec/flows/FLOW-0002-DOCUMENT.yaml
+      blob: 9f301257d32d308c9590319faf5a680442f39a3a
+    - path: spec/flows/FLOW-0003-RESULT.yaml
+      blob: 83aead86acddca19525fe5b6d341a01ebca06d63
+    - path: spec/flows/FLOW-0004-PLAYBACK.yaml
+      blob: 860f1b638e2b93644e0c4a4e325c624f804362b6
+    - path: spec/flows/FLOW-0005-TASK.yaml
+      blob: 19d457f56bd96641510f69e2607e907f8442fb59
+    - path: spec/flows/FLOW-0006-TASKLIST.yaml
+      blob: 2e516ca546fffb1668ba9a2f0fcb3aa88428238d
+    - path: spec/flows/FLOW-0007-SEARCH.yaml
+      blob: b6e7b324a46bbe88753ef8a4ee9957263988734f
+    - path: spec/flows/FLOW-0008-MISSING.yaml
+      blob: c2a5ae86244aa73aea0dd29f8be6d52ceb0af073
+    - path: code#field
+      blob: f36a0c602ff3c6274f85791cf2599d5451fa7727
+reviews:
+    - reviewer: code-reviewer
+      findings:
+          - summary: '[delivery] アップロード先の証明書を検証できないことを、画面に示していない'
+            at: src/delivery/application/shipping_service.rs
+            resolution: declined
+            reason: 理由はログに書き、画面には 15 分を過ぎた送信の遅れとして示す。サーバーには接続できているので、接続できないとは示さない
+          - summary: '[delivery] 読めない保存値を、件数に数えていない'
+            resolution: declined
+            reason: 保存データが破損したときだけ起きる。読めないことはログに残る
+          - summary: '[upkeep] 更新の状態の許されない遷移を、ログに残していない'
+            at: src/upkeep/domain/app_update.rs
+            resolution: declined
+            reason: 許されない遷移は状態を変えないので、利用者への影響が無い
+          - summary: '[recording] 通知の無いスリープから戻ったときに、マイクが無い時間を数え直すことのテストが無い'
+            at: src/recording/application/recording_service.rs
+            resolution: declined
+            reason: 停止と、機器を調べられないときのテストがあり、同じ処理を呼んでいることをレビューで確かめた
+          - summary: '[delivery] アップロード先に接続できない理由がログに出ることのテストが無い'
+            at: src/delivery/application/shipping_service.rs
+            resolution: declined
+            reason: 待ち時間が延びることはテストしている。ログの文だけなので、レビューで支障が無いと判断された
+    - reviewer: domain-reviewer
+      findings: []
+    - reviewer: spec-reviewer
+      findings: []
