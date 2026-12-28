@@ -36,7 +36,7 @@ pub enum UpdateWork {
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum UpdateOutcome {
     Latest(Result<AppVersion, String>),
-    /// 検証できなかったファイルは、削除してある
+    /// ハッシュ値が一致しなかったファイルは、削除してある
     Downloaded { result: Result<PathBuf, String>, genuine: bool },
 }
 

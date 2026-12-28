@@ -476,6 +476,20 @@ fn ac_0009_19_installer_changed_while_preparing_is_not_started() {
     assert_eq!(w.notices, [UpkeepNotice::NotGenuine { version: v("v1.1.0") }]);
 }
 
+/// 一致しないことも失敗に数え、24 時間以上空けて 3 回でやめる（INV-0508-LIMITED-RETRY）
+#[test]
+fn hash_mismatch_is_retried_three_times() {
+    let pc = Pc::new(Some("v1.1.0"));
+    pc.world().genuine = false;
+    let mut s = pc.open("v1.0.0");
+    pc.pass(&mut s, 23 * HOUR);
+    let first = pc.world().downloads.len();
+    pc.pass(&mut s, 5 * 24 * HOUR);
+    let w = pc.world();
+    println!("実際: 23 時間の間の取得={first}、6 日間={}、通知={}", w.downloads.len(), w.notices.len());
+    assert_eq!((first, w.downloads.len(), w.notices.len()), (1, 3, 3));
+}
+
 #[test]
 fn ac_0009_18_no_hash() {
     let pc = Pc::new(Some("v1.1.0"));
