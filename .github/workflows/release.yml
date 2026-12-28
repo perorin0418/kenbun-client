@@ -1,6 +1,5 @@
-# バージョンのタグ（v1.2.3）を push すると、全テストに合格した後でインストーラーをビルドし、署名してリリースに置く。
-# 先に、リポジトリの設定で次の 3 つを登録しておく（packaging/README.md）。
-#   変数 KENBUN_PUBLIC_KEY、シークレット KENBUN_SIGNING_KEY・KENBUN_SIGNING_PASSWORD
+# バージョンのタグ（v1.2.3）を push すると、全テストに合格した後でインストーラーをビルドし、お試し版（プレリリース）として公開する。
+# 署名の鍵は使わない。そのため、アプリの自動更新は働かない（packaging/README.md）。
 name: release
 
 on:
@@ -11,21 +10,18 @@ permissions:
   contents: read
 
 jobs:
-  # テストが失敗したバージョンを公開しない。公開すると、利用者のアプリが自動で更新してしまうため
+  # テストが失敗したバージョンを公開しない
   test:
     uses: ./.github/workflows/test.yml
 
   build:
     needs: test
     runs-on: windows-2025
-    env:
-      KENBUN_PUBLIC_KEY: ${{ vars.KENBUN_PUBLIC_KEY }}
     steps:
       - uses: actions/checkout@v7
-      - name: 公開鍵とバージョンを確かめる
+      - name: バージョンを確かめる
         shell: bash
         run: |
-          test -n "$KENBUN_PUBLIC_KEY" || { echo "変数 KENBUN_PUBLIC_KEY がありません"; exit 1; }
           version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[0].version')
           test "$GITHUB_REF_NAME" = "v$version" || { echo "タグと Cargo.toml のバージョン（$version）が違います"; exit 1; }
       - run: cargo build --locked --release
@@ -40,10 +36,9 @@ jobs:
           path: kenbun-setup.exe
           if-no-files-found: error
 
-  # 署名の鍵は、ビルドで動くライブラリのコードから読めないように、別のジョブだけに渡す
+  # リリースに書き込む権限は、ビルドで動くライブラリのコードに渡さないように、別のジョブだけに付ける
   publish:
     needs: build
-    # apt の minisign のバージョンを固定する。鍵と署名の方式（Ed25519）が変わらないようにするため
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -51,25 +46,9 @@ jobs:
       - uses: actions/download-artifact@v8
         with:
           name: installer
-      - run: sudo apt-get update && sudo apt-get install -y minisign
-      - name: 署名する
-        env:
-          SIGNING_KEY: ${{ secrets.KENBUN_SIGNING_KEY }}
-          SIGNING_PASSWORD: ${{ secrets.KENBUN_SIGNING_PASSWORD }}
-          KENBUN_PUBLIC_KEY: ${{ vars.KENBUN_PUBLIC_KEY }}
-        run: |
-          umask 077
-          printf '%s\n' "$SIGNING_KEY" > "$RUNNER_TEMP/signing.key"
-          printf '%s\n' "$KENBUN_PUBLIC_KEY" > "$RUNNER_TEMP/public.key"
-          # アプリは、このコメントのバージョンが合わなければ受け付けない
-          printf '%s\n' "$SIGNING_PASSWORD" |
-            minisign -S -s "$RUNNER_TEMP/signing.key" -m kenbun-setup.exe \
-            -x kenbun-setup.exe.minisig -t "kenbun $GITHUB_REF_NAME"
-          rm "$RUNNER_TEMP/signing.key"
-          minisign -V -p "$RUNNER_TEMP/public.key" -m kenbun-setup.exe -x kenbun-setup.exe.minisig
       - name: リリースに置く
         env:
           GH_TOKEN: ${{ github.token }}
         run: >
-          gh release create "$GITHUB_REF_NAME" kenbun-setup.exe kenbun-setup.exe.minisig
+          gh release create "$GITHUB_REF_NAME" kenbun-setup.exe --prerelease
           --repo "$GITHUB_REPOSITORY" --title "Kenbun $GITHUB_REF_NAME" --generate-notes
