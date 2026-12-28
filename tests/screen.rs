@@ -275,7 +275,7 @@ fn player_and_settings_pages() {
 #[test]
 fn setup_pages() {
     let folder = r"C:\Users\user\AppData\Local\Kenbun";
-    let remaining = Remaining { videos: 2, audios: 3, task_changes: 1 };
+    let remaining = Remaining { videos: 2, audios: 3, task_changes: 1, refused_changes: 1 };
     let stages = [
         ("setup-install", SetupStage::ConfirmInstall, "インストールする"),
         ("setup-uninstall", SetupStage::ConfirmUninstall, "アンインストールする"),
@@ -638,7 +638,8 @@ fn player_explains_missing_recordings() {
     let server = MockServer::start();
     server.world().day = json!({
         "analysis_state": "up_to_date", "analyzed_until": "2027-01-15T09:00:00Z",
-        "activities": [activity("a1", "2027-01-15T08:01:00Z", "2027-01-15T08:04:00Z", "最初の作業", "")],
+        "activities": [activity("a1", "2027-01-15T08:01:00Z", "2027-01-15T08:04:00Z", "最初の作業", ""),
+            activity("a2", "2027-01-15T08:20:00Z", "2027-01-15T08:44:00Z", "途中からの作業", "")],
     });
     let pc = Pc::new(&server.trust);
     *pc.devices.speaker.lock().unwrap() = true;
@@ -673,6 +674,15 @@ fn player_explains_missing_recordings() {
     let nearest = has(&screen, "この時刻の記録は残っていません。いちばん近い記録は 1 月 15 日（金） 17:40 です");
     println!("実際: いちばん近い記録の日時={nearest}");
     assert!(nearest);
+    // 17:20 に始めた作業は、17:40 からしか残っていない（AC-0008-14-LATE）
+    screen.harness.get_by_label("今日の一覧に戻る").click();
+    screen.harness.run_steps(3);
+    screen.harness.get_by_label("再生：途中からの作業").click();
+    screen.harness.run_steps(3);
+    let late = has(&screen, "17:20 から 17:40 までの記録はありません") && has(&screen, "17:40:0");
+    screen.save("player-late");
+    println!("実際: 残っているところから始め、無い時間を示す={late}");
+    assert!(late);
 }
 
 #[test]

@@ -58,6 +58,8 @@ pub struct Remaining {
     pub videos: usize,
     pub audios: usize,
     pub task_changes: usize,
+    /// サーバーに断られ、利用者がまだ確認していない変更
+    pub refused_changes: usize,
 }
 
 impl Remaining {
@@ -66,11 +68,16 @@ impl Remaining {
     }
 
     pub fn text(self) -> String {
-        [("録画", self.videos), ("録音", self.audios), ("やるべき作業の変更", self.task_changes)]
-            .iter()
-            .filter(|(_, count)| *count > 0)
-            .map(|(name, count)| format!("{name} {count} 件"))
-            .collect::<Vec<_>>()
-            .join("・")
+        [
+            ("録画", self.videos),
+            ("録音", self.audios),
+            ("やるべき作業の変更", self.task_changes),
+            ("サーバーに断られ、まだ確認していない変更", self.refused_changes),
+        ]
+        .iter()
+        .filter(|(_, count)| *count > 0)
+        .map(|(name, count)| format!("{name} {count} 件"))
+        .collect::<Vec<_>>()
+        .join("・")
     }
 }

@@ -4,10 +4,12 @@ use super::connection_service::{Candidate, ConnectionPorts, ConnectionService, R
 use super::fake_world::{Fake, answered, at};
 use super::result_service::ResultService;
 use super::shipping_service::{LinkState, ShippingService};
+use crate::delivery::domain::carried_values::TaskChange;
 use crate::delivery::domain::device_key::DeviceKey;
 use crate::delivery::domain::ports::DeliveryNotice;
 use crate::delivery::domain::recording_shipment::ShipmentState;
 use crate::delivery::domain::server_connection::ConnectionState;
+use crate::delivery::domain::task::TaskState;
 use crate::gathering::domain::collected_file::CollectedFile;
 
 const KEY_A: &str = "key-of-pc-a-0123456789012345678901";
@@ -548,4 +550,35 @@ fn failed_deletion_is_tried_again_at_the_next_start() {
     pc.connection.clear_previous_device(&mut pc.results);
     pc.connection.history_cleared();
     assert!(!Pc::boot(pc.fake).connection.connection().must_clear());
+}
+fn refused_change(pc: &mut Pc) -> TaskChange {
+    let change = TaskChange {
+        task_id: "t1".into(),
+        change_number: 1,
+        title: "見積書を送る".into(),
+        note: String::new(),
+        planned_date: "2026-01-06".parse().unwrap(),
+        state: TaskState::Open,
+        created_at: at("2026-01-05T09:00:00+09:00"),
+    };
+    pc.results.change(change).unwrap();
+    let sent = pc.results.next_changes().remove(0);
+    pc.results.finish_change(&sent, Err(answered(400, "invalid_request")));
+    sent
+}
+
+#[test]
+fn ac_0004_27_refused_change_is_not_lost() {
+    let mut pc = Pc::with_a();
+    let change = refused_change(&mut pc);
+    let Registration::Refused(reason) = pc.register(KEY_B) else { panic!("断りません") };
+    println!("実際: {reason}、残っている変更={}", pc.results.rejected_changes().count());
+    assert!(reason.contains("1 件") && reason.contains("確認した"));
+    assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
+    pc.results.acknowledge_rejected(&change.task_id, change.change_number);
+    pc.agree(KEY_B);
+    // 同意した後に断られても、停止せずに、切り替えをやめる
+    refused_change(&mut pc);
+    assert!(matches!(pc.step(), Some(SwitchProgress::NotSwitched(t)) if t.contains("確認した")));
+    assert_eq!((pc.device().as_str(), pc.results.rejected_changes().count(), pc.log().len()), ("PC-A", 1, 0));
 }

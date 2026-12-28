@@ -36,7 +36,7 @@ pub fn setup_view(ui: &mut Ui, stage: &SetupStage) -> Option<SetupAction> {
             "記録を停止し、まだ送れていないものを最長 2 分まで送ってから、送信済みの録画・録音と PC の鍵を削除します。送れないものが残ったときは、残すか削除するかを選べます。",
         ),
         SetupStage::Working(text) => ("しばらくお待ちください", text.as_str()),
-        SetupStage::AskRemaining(text) => ("送れていないものを残しますか？", text.as_str()),
+        SetupStage::AskRemaining(text) => ("残っているものを、残しますか？", text.as_str()),
         SetupStage::Finished(text) => ("終わりました", text.as_str()),
         SetupStage::Failed(text) => ("できませんでした", text.as_str()),
     };

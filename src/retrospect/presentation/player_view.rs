@@ -6,7 +6,7 @@ use egui::{Align, ColorImage, Layout, Rect, RichText, Sense, Stroke, StrokeKind,
 
 use crate::platform::look::{Icon, Tone, chip, colors, icon_button, strong, weak};
 use super::date_picker::date_picker;
-use crate::retrospect::application::player_service::{NoRecording, PlayerService, PlayerView as State};
+use crate::retrospect::application::player_service::{NoRecording, PlayStart, PlayerService, PlayerView as State};
 use crate::retrospect::domain::carried_values::{RecordedSegment, SegmentKind};
 use crate::platform::japan_time::{clock_on, date_text, in_japan, japan_date};
 use crate::retrospect::domain::playback::{Playback, PlaybackState};
@@ -23,8 +23,14 @@ pub struct PlayerView {
 }
 
 impl PlayerView {
-    pub fn new(player: PlayerService, decoder: Box<dyn PictureDecoder>, ctx: &egui::Context) -> Self {
-        Self { player, loader: PictureLoader::start(decoder, ctx.clone()), texture: None, message: None }
+    pub fn new(
+        player: PlayerService,
+        start: PlayStart,
+        decoder: Box<dyn PictureDecoder>,
+        ctx: &egui::Context,
+    ) -> Self {
+        let message = start.missing_from.map(|from| missing_text(from, start.at));
+        Self { player, loader: PictureLoader::start(decoder, ctx.clone()), texture: None, message }
     }
 
     /// `segments` は、下の帯に示す、残っている記録。
@@ -290,4 +296,9 @@ impl PictureLoader {
     fn take(&self) -> Option<Loaded> {
         self.ready.try_iter().last()
     }
+}
+/// 作業の始まりから、残っている記録の始まりまで
+fn missing_text(from: DateTime<Utc>, at: DateTime<Utc>) -> String {
+    let day = japan_date(from);
+    format!("{} から {} までの記録はありません", clock_on(day, from), clock_on(day, at))
 }

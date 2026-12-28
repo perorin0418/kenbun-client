@@ -44,11 +44,15 @@ impl UninstallSteps for AppUninstall {
     fn remaining(&self) -> Remaining {
         let left = locked(&self.0.shipping).left_behind();
         let not_handed_over = locked(&self.0.recording).not_handed_over();
-        let task_changes = locked(&self.0.results).unsent();
+        let (task_changes, refused_changes) = {
+            let results = locked(&self.0.results);
+            (results.unsent(), results.rejected_changes().count())
+        };
         Remaining {
             videos: left.videos + not_handed_over.videos,
             audios: left.audios + not_handed_over.audios,
             task_changes,
+            refused_changes,
         }
     }
 

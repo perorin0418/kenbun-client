@@ -3,6 +3,7 @@ use egui::{Align, Layout, RichText, Sense, Stroke, Ui, vec2};
 
 use super::date_picker::date_picker;
 use crate::platform::look::{Icon, Tone, chip, colors, draw, empty, strong, tall_card, weak};
+use crate::retrospect::application::player_service::PlayStart;
 use crate::retrospect::application::today_service::{DayView, TodayService};
 use crate::retrospect::domain::day_report::{DayReport, Progress};
 
@@ -13,8 +14,8 @@ pub fn day_pane(
     ui: &mut Ui,
     today: &mut TodayService,
     registered: bool,
-    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<DateTime<Utc>>,
-) -> Option<DateTime<Utc>> {
+    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<PlayStart>,
+) -> Option<PlayStart> {
     ui.horizontal(|ui| {
         ui.label(strong("やったこと", 18.0));
         ui.with_layout(Layout::right_to_left(Align::Center), |ui| {
@@ -61,8 +62,8 @@ pub fn day_pane(
 fn show_report(
     ui: &mut Ui,
     report: &DayReport,
-    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<DateTime<Utc>>,
-) -> Option<DateTime<Utc>> {
+    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<PlayStart>,
+) -> Option<PlayStart> {
     if report.activities().is_empty() {
         let help = match report.progress() {
             Progress::NoRecordings => "記録の送信と解析が終わると、ここに出ます。",
@@ -94,8 +95,8 @@ fn show_report(
                         }
                     });
                     ui.with_layout(Layout::right_to_left(Align::TOP), |ui| {
-                        let at = is_playable(activity.started_at, activity.ended_at);
-                        play = play.or(play_button(ui, &activity.title, at));
+                        let start = is_playable(activity.started_at, activity.ended_at);
+                        play = play.or(play_button(ui, &activity.title, start));
                     });
                 });
                 // 時刻の並びを、縦の線と点で示す
@@ -113,8 +114,8 @@ fn show_report(
 }
 
 /// 録画が残っているときだけ押せる。
-pub fn play_button(ui: &mut Ui, title: &str, at: Option<DateTime<Utc>>) -> Option<DateTime<Utc>> {
-    let Some(at) = at else {
+pub fn play_button(ui: &mut Ui, title: &str, start: Option<PlayStart>) -> Option<PlayStart> {
+    let Some(start) = start else {
         let p = colors(ui);
         ui.label(RichText::new("録画なし").size(12.0).color(p.weak))
             .on_hover_text("録画が残っていません。記録は 7 日間で削除されます");
@@ -134,5 +135,5 @@ pub fn play_button(ui: &mut Ui, title: &str, at: Option<DateTime<Utc>>) -> Optio
         egui::FontId::proportional(13.0),
         color,
     );
-    response.clicked().then_some(at)
+    response.clicked().then_some(start)
 }

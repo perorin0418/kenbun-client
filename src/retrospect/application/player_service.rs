@@ -20,6 +20,8 @@ const PREPARE_LIMIT_MS: i64 = 3_000;
 const SOUND_RETRY_MS: i64 = 5_000;
 /// これより短い途切れは、区切りの境目とみなして示さない
 const SHORTEST_GAP_MS: i64 = 1_000;
+/// 作業の始まりから記録の始まりまでがこれより短ければ、示さない。時刻は分までしか示さないため
+const SHORTEST_LATE_START_MS: i64 = 60_000;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub struct NoRecording {
@@ -50,9 +52,19 @@ pub struct PlayerView {
     pub skipped_minutes: Option<i64>,
 }
 
-/// その時間の中で、記録が残っているいちばん早い日時。作業から再生を始める位置にする
-pub fn first_recording(segments: &[RecordedSegment], from: DateTime<Utc>, to: DateTime<Utc>) -> Option<DateTime<Utc>> {
-    segments.iter().filter(|s| s.ended_at > from && s.started_at < to).map(|s| s.started_at.max(from)).min()
+/// 作業から再生を始める位置。
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct PlayStart {
+    pub at: DateTime<Utc>,
+    /// 作業の始まりの記録が無いときの、作業の始まりの日時。ここから `at` までの記録は無い
+    pub missing_from: Option<DateTime<Utc>>,
+}
+
+/// その時間の中で、記録が残っているいちばん早い日時から始める。
+pub fn first_recording(segments: &[RecordedSegment], from: DateTime<Utc>, to: DateTime<Utc>) -> Option<PlayStart> {
+    let at = segments.iter().filter(|s| s.ended_at > from && s.started_at < to).map(|s| s.started_at.max(from)).min()?;
+    let is_late = (at - from).num_milliseconds() >= SHORTEST_LATE_START_MS;
+    Some(PlayStart { at, missing_from: is_late.then_some(from) })
 }
 
 /// いちばん新しい記録の始まり。「録画を見る」で開く位置にする

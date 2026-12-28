@@ -3,7 +3,6 @@
 use std::sync::Arc;
 use std::sync::mpsc::{Receiver, Sender, channel};
 
-use chrono::{DateTime, Utc};
 use egui::{Align, Frame, Key, Layout, Margin, Ui, ViewportCommand, vec2};
 
 use super::parts::Desktop;
@@ -19,7 +18,7 @@ use crate::platform::look::{
 use crate::recording::application::recording_service::RecordingService;
 use crate::recording::domain::recording_state::{Indicator, StopReason};
 use crate::recording::presentation::quit_dialog::{QuitAnswer, quit_dialog};
-use crate::retrospect::application::player_service::{PlayerService, first_recording, latest_recording};
+use crate::retrospect::application::player_service::{PlayStart, PlayerService, first_recording, latest_recording};
 use crate::retrospect::application::today_service::TodayService;
 use crate::retrospect::domain::carried_values::RecordedSegment;
 use crate::retrospect::domain::ports::ResultDesk;
@@ -254,8 +253,8 @@ impl MainWindow {
                 self.tasks.show(ui, &mut self.today, registered);
             });
         });
-        if let Some(at) = play {
-            self.open_player(at, ui.ctx());
+        if let Some(start) = play {
+            self.open_player(start, ui.ctx());
         }
     }
 
@@ -263,7 +262,7 @@ impl MainWindow {
         let segments = &self.segments;
         let action = self.search.show(ui, &|from, to| first_recording(segments, from, to));
         match action {
-            Some(SearchAction::Play(at)) => self.open_player(at, ui.ctx()),
+            Some(SearchAction::Play(start)) => self.open_player(start, ui.ctx()),
             Some(SearchAction::Reveal(path)) => self.desktop.reveal(&path),
             None => {}
         }
@@ -347,18 +346,18 @@ impl MainWindow {
     /// いちばん新しい記録を開く。
     fn open_latest(&mut self, ctx: &egui::Context) {
         match latest_recording(&self.segments) {
-            Some(at) => self.open_player(at, ctx),
+            Some(at) => self.open_player(PlayStart { at, missing_from: None }, ctx),
             None => self.message = Some("見られる記録は、まだありません。10 分ごとに区切って保存します。".into()),
         }
     }
 
-    fn open_player(&mut self, at: DateTime<Utc>, ctx: &egui::Context) {
+    fn open_player(&mut self, start: PlayStart, ctx: &egui::Context) {
         self.close_player();
         let audio = self.desktop.audio_player();
-        match PlayerService::open(self.app.library(), audio, self.app.wall_clock(), at) {
+        match PlayerService::open(self.app.library(), audio, self.app.wall_clock(), start.at) {
             Ok(mut player) => {
                 player.play();
-                self.player = Some(PlayerView::new(player, self.desktop.picture_decoder(), ctx));
+                self.player = Some(PlayerView::new(player, start, self.desktop.picture_decoder(), ctx));
                 self.before_player = self.page;
                 self.page = Page::Player;
             }

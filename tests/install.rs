@@ -198,7 +198,7 @@ fn recording_that_cannot_be_handed_over_is_counted() {
     fs::create_dir(&file).unwrap(); // 読めないファイルの代わり
     let remaining = asked(begin_uninstall(&pc, &app));
     println!("実際: 残り={remaining:?}");
-    assert_eq!(remaining, Remaining { videos: 1, audios: 0, task_changes: 0 });
+    assert_eq!(remaining, Remaining { videos: 1, audios: 0, task_changes: 0, refused_changes: 0 });
 }
 
 /// 名前を変えた実行ファイルだけを削除し、再びインストールしたものには触れない
@@ -238,7 +238,7 @@ fn ac_0010_05_unfinished_file_is_counted() {
     let segments = app.library().segments();
     let seconds = (segments[0].ended_at - segments[0].started_at).num_seconds();
     println!("実際: 残り={remaining:?}、閉じた録画の長さ={seconds} 秒、大きさ={size}（書けていた分 {complete}）");
-    assert_eq!(remaining, Remaining { videos: 1, audios: 0, task_changes: 0 });
+    assert_eq!(remaining, Remaining { videos: 1, audios: 0, task_changes: 0, refused_changes: 0 });
     assert_eq!(size, complete);
     assert!((11..=13).contains(&seconds));
 }
@@ -267,7 +267,7 @@ fn ac_0010_07_counts_are_shown() {
     let remaining = asked(begin_uninstall(&pc, &app));
     let text = question_text(remaining, &pc.data().display().to_string());
     println!("実際: 残り={remaining:?}、文={text}");
-    assert_eq!(remaining, Remaining { videos: 2, audios: 1, task_changes: 1 });
+    assert_eq!(remaining, Remaining { videos: 2, audios: 1, task_changes: 1, refused_changes: 0 });
     for part in ["録画 2 件", "録音 1 件", "やるべき作業の変更 1 件", "もう一度インストールして", "登録するまで送られません"] {
         assert!(text.contains(part), "{part}");
     }
@@ -359,7 +359,7 @@ fn ac_0010_11_continue_after_reinstall() {
     // 変更は届いていなかったことにする
     ResultDesk::change(&*app, TaskChange { change_number: 2, title: "見積書を直す".into(), ..change() }).unwrap();
     let kept = asked(begin_uninstall(&pc, &app));
-    assert_eq!(kept, Remaining { videos: 2, audios: 0, task_changes: 1 });
+    assert_eq!(kept, Remaining { videos: 2, audios: 0, task_changes: 1, refused_changes: 0 });
     decide(&AppUninstall(app.clone()), app.clock(), Choice::Keep).unwrap();
     drop(app);
 
@@ -443,4 +443,29 @@ fn ac_0010_13_other_key_is_refused() {
         assert!(reason.contains(part), "{part}");
     }
     assert!(!app.is_registered());
+}
+#[test]
+fn ac_0010_14_refused_change_is_asked() {
+    let server = MockServer::start();
+    let pc = Pc::new(&server.trust);
+    let app = pc.open();
+    app.with_recording(|r| r.pause());
+    register(&app, &server, KEY_A);
+    server.world().refuses_tasks = true;
+    ResultDesk::change(&*app, change()).unwrap();
+    deliver_until(&pc, &app, "断られる変更", || !app.rejected_changes().is_empty());
+    let remaining = asked(begin_uninstall(&pc, &app));
+    let text = question_text(remaining, "D");
+    assert_eq!(remaining, Remaining { refused_changes: 1, ..Remaining::default() });
+    assert!(text.contains("まだ確認していない変更 1 件") && !text.contains("送られません"));
+    // 残すと、もう一度インストールしたときに確認できる
+    decide(&AppUninstall(app.clone()), app.clock(), Choice::Keep).unwrap();
+    drop(app);
+    let app = pc.open_as(Startup { for_uninstall: true, ..Startup::default() });
+    let kept = app.rejected_changes();
+    asked(begin_uninstall(&pc, &app));
+    decide(&AppUninstall(app.clone()), app.clock(), Choice::Delete).unwrap();
+    println!("実際: 残り={remaining:?}、残した後={}、削除した後={}", kept.len(), app.rejected_changes().len());
+    assert_eq!((kept.len(), kept[0].change.title.as_str()), (1, "見積書を送る"));
+    assert!(app.rejected_changes().is_empty());
 }

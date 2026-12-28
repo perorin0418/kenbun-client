@@ -7,6 +7,7 @@ use egui::{Align, Layout, Ui, vec2};
 use crate::retrospect::domain::carried_values::SearchHit;
 use super::day_pane::play_button;
 use crate::platform::look::{Tone, card, chip, empty, highlighted, strong_font, weak};
+use crate::retrospect::application::player_service::PlayStart;
 use crate::retrospect::application::search_service::{SearchOutcome, search};
 use crate::platform::japan_time::{clock_on, date_text, japan_date};
 use crate::retrospect::domain::ports::ResultDesk;
@@ -14,7 +15,7 @@ use crate::retrospect::domain::ports::ResultDesk;
 /// 検索の結果から選ばれた操作。
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub enum SearchAction {
-    Play(DateTime<Utc>),
+    Play(PlayStart),
     /// この資料を選んだ状態で、フォルダーを開く
     Reveal(String),
 }
@@ -46,7 +47,7 @@ impl SearchView {
     pub fn show(
         &mut self,
         ui: &mut Ui,
-        is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<DateTime<Utc>>,
+        is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<PlayStart>,
     ) -> Option<SearchAction> {
         if let Some(outcome) = self.waiting.as_ref().and_then(|w| w.try_recv().ok()) {
             self.outcome = Some(outcome);
@@ -84,7 +85,7 @@ fn show_hit(
     ui: &mut Ui,
     hit: &SearchHit,
     word: &str,
-    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<DateTime<Utc>>,
+    is_playable: &dyn Fn(DateTime<Utc>, DateTime<Utc>) -> Option<PlayStart>,
 ) -> Option<SearchAction> {
     let mut action = None;
     ui.horizontal_top(|ui| {

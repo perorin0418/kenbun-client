@@ -303,6 +303,30 @@ fn ac_0001_20_no_microphone() {
 }
 
 #[test]
+fn ac_0001_45_microphone_is_removed() {
+    let pc = FakePc::new("2026-01-05T09:01:00", 1);
+    let mut s = pc.boot();
+    pc.run(&mut s, 10 * SEC);
+    // 機器の切り替わりで、短い間だけ見えなくなる
+    pc.world().devices.microphone = None;
+    pc.run(&mut s, 2 * SEC);
+    pc.world().devices.microphone = Some("MIC".into());
+    pc.run(&mut s, 10 * SEC);
+    assert!(pc.world().notices.is_empty());
+    let mut seen = Vec::new();
+    for _ in 0..2 {
+        pc.world().devices.microphone = None;
+        pc.run(&mut s, MIN);
+        seen.push((pc.writing().len(), s.state().indicator(), pc.world().notices.len()));
+        pc.world().devices.microphone = Some("MIC".into());
+        pc.run(&mut s, 10 * SEC);
+    }
+    println!("実際: 外した後の（書いているもの、アイコン、通知の数）={seen:?}、付け直した後={}", pc.writing().len());
+    assert_eq!(seen, [(2, Indicator::Recording, 1), (2, Indicator::Recording, 2)]);
+    assert_eq!(pc.writing().len(), 3);
+}
+
+#[test]
 fn ac_0001_21_added_monitor() {
     let pc = FakePc::new("2026-01-05T09:01:00", 1);
     let mut s = pc.boot();

@@ -3,7 +3,7 @@ use std::sync::{Arc, Mutex, MutexGuard};
 
 use chrono::{DateTime, Duration, Utc};
 
-use super::player_service::{NoRecording, PlayerService, PlayerView, first_recording};
+use super::player_service::{NoRecording, PlayerService, PlayStart, PlayerView, first_recording};
 use crate::delivery::application::fake_world::{Fake, at};
 use crate::delivery::application::shipping_service::ShippingService;
 use crate::retrospect::domain::carried_values::{RecordedSegment, SegmentKind};
@@ -356,9 +356,23 @@ fn ac_0008_11_from_activity() {
     room.put_all("14:00:00", "14:10:00");
     let started_at = t("14:05:00");
     let at = first_recording(&room.segments(), started_at, t("14:30:00"));
-    let view = room.try_open_at(at.unwrap()).ok().unwrap().view();
+    let view = room.try_open_at(at.unwrap().at).ok().unwrap().view();
     println!("実際: 再生を始める日時={at:?}、位置={}", view.position);
-    assert_eq!((at, view.position), (Some(started_at), started_at));
+    assert_eq!(at, Some(PlayStart { at: started_at, missing_from: None }));
+    assert_eq!(view.position, started_at);
+}
+
+#[test]
+fn ac_0008_14_late_recording() {
+    let room = Room::new();
+    room.put_all("14:40:00", "14:50:00");
+    let (started_at, ended_at) = (t("14:05:00"), t("15:00:00"));
+    let start = first_recording(&room.segments(), started_at, ended_at);
+    println!("実際: 再生の始まり={start:?}");
+    assert_eq!(start, Some(PlayStart { at: t("14:40:00"), missing_from: Some(started_at) }));
+    // 1 分に満たないずれは、示さない
+    let near = first_recording(&room.segments(), t("14:39:30"), ended_at);
+    assert_eq!(near, Some(PlayStart { at: t("14:40:00"), missing_from: None }));
 }
 
 #[test]

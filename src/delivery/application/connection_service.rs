@@ -177,6 +177,10 @@ impl ConnectionService {
                 Err(reason) => Registration::Refused(reason),
             };
         }
+        let refused = results.rejected_changes().count();
+        if refused > 0 {
+            return Registration::Refused(unconfirmed_text(refused));
+        }
         let unsent = shipping.unsent() + results.unsent();
         // 書きかけの記録も、停止すると送るものになる。停止してから断らないように、ほかに残りが無くても 1 件と数える
         let left = (unsent + shipping.status().rejected.len()).max(usize::from(self.ports.sources.is_holding()));
@@ -213,6 +217,11 @@ impl ConnectionService {
             return Some(self.not_switched(format!(
                 "送信できない記録が {rejected} 件あります。先に、もう一度送るか削除してください"
             )));
+        }
+        // 切り替えると、断られた変更の内容も消える。確認するまで待つ
+        let refused = results.rejected_changes().count();
+        if refused > 0 {
+            return Some(self.not_switched(unconfirmed_text(refused)));
         }
         // 今の鍵で送れないなら、待っても残りは減らない
         let is_holding = give_up_at.is_none() && self.ports.sources.is_holding();
@@ -340,6 +349,13 @@ fn kept_text(device_name: &str, left: usize) -> String {
     format!(
         "{device_name} の記録が {left} 件残っているため、登録できません。\
          {device_name} の鍵を登録するか、アンインストールして残りの削除を選んでください"
+    )
+}
+
+fn unconfirmed_text(refused: usize) -> String {
+    format!(
+        "反映されなかったやるべき作業の変更が {refused} 件あり、まだ確認していません。\
+         先に、やるべき作業の一覧で内容を見て「確認した」を押してください"
     )
 }
 

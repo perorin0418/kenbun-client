@@ -212,13 +212,18 @@ mod tests {
 
     #[cfg(unix)]
     #[test]
-    fn links_are_neither_collected_nor_missing() {
+    fn ac_0003_41_links_are_neither_collected_nor_missing() {
         let (root, disk, work) = disk();
         let moved = root.path().join("moved");
         fs::rename(format!("{work}/sub"), &moved).unwrap();
         std::os::unix::fs::symlink(&moved, format!("{work}/sub")).unwrap();
         let listing = disk.list(&work).unwrap();
+        println!("実際: 集める資料={}、調べられない={:?}", listing.files.len(), listing.unreadable);
         assert_eq!((sizes(&listing), listing.unreadable), (vec![1], vec![format!("{work}/sub")]));
+        // 設定したフォルダー自体がリンクなら、その先を集める
+        let linked = root.path().join("linked");
+        std::os::unix::fs::symlink(&moved, &linked).unwrap();
+        assert!(!disk.list(linked.to_str().unwrap()).unwrap().files.is_empty());
     }
 
     #[cfg(unix)]

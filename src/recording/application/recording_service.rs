@@ -45,6 +45,9 @@ pub struct StartupConditions {
     pub storage: StorageLevel,
 }
 
+/// マイクがこの長さだけ続けて無ければ、無いと通知する
+const MICROPHONE_MISSING_MS: i64 = 5_000;
+
 /// 閉じたが、送信と保管に渡し終えていない録画と録音の件数。
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct NotHandedOver {
@@ -108,7 +111,8 @@ pub struct RecordingService {
     unrecovered: Vec<SegmentFile>,
     limiter: NoticeLimiter,
     storage_notice_due: bool,
-    microphone_missing_notified: bool,
+    /// マイクが無いと分かった時点と、通知したか
+    microphone_missing: Option<(i64, bool)>,
     /// 記録している間の、前の `tick` の時点
     last_tick: Option<i64>,
     next_hand_over: i64,
@@ -143,7 +147,7 @@ impl RecordingService {
             unrecovered: Vec::new(),
             limiter: NoticeLimiter::default(),
             storage_notice_due: conditions.storage == StorageLevel::Stop,
-            microphone_missing_notified: false,
+            microphone_missing: None,
             last_tick: None,
             next_hand_over: 0,
             unsaved_pause: None,
@@ -385,13 +389,23 @@ impl RecordingService {
             self.keep_unknown_screens(&mut out, &e);
         }
         out.extend(Wanted::audio(CaptureSource::Speaker, list.speaker, list.speaker_error));
-        let microphone = Wanted::audio(CaptureSource::Microphone, list.microphone, list.microphone_error);
-        if microphone.is_none() && !self.microphone_missing_notified {
-            self.microphone_missing_notified = true;
+        if list.microphone.is_some() {
+            self.microphone_missing = None;
+        } else if list.microphone_error.is_none() {
+            self.notify_missing_microphone();
+        }
+        out.extend(Wanted::audio(CaptureSource::Microphone, list.microphone, list.microphone_error));
+        out
+    }
+
+    /// マイクが無い状態がしばらく続いたら、無くなるたびに 1 回だけ通知する。機器の切り替わりの途中では通知しない。
+    fn notify_missing_microphone(&mut self) {
+        let now = self.ports.clock.elapsed_ms();
+        let (since, notified) = *self.microphone_missing.get_or_insert((now, false));
+        if !notified && now - since >= MICROPHONE_MISSING_MS {
+            self.microphone_missing = Some((since, true));
             self.ports.notifier.notify(RecordingNotice::MicrophoneMissing);
         }
-        out.extend(microphone);
-        out
     }
 
     /// モニターを調べられなかったときは、今の記録と失敗を、外されたとはみなさずに続ける。

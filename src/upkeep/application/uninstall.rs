@@ -123,9 +123,13 @@ pub fn finish(steps: &dyn UninstallFinish, choice: Choice) -> Result<PathBuf, St
 }
 
 pub fn question_text(remaining: Remaining, folder: &str) -> String {
-    format!(
-        "サーバーに送れていないものが残っています：{}。\n\
-         残すと、もう一度インストールして同じ PC の鍵を登録するまで送られません。保存先：{folder}",
-        remaining.text()
-    )
+    let unsent = Remaining { refused_changes: 0, ..remaining };
+    let mut text = format!("サーバーに反映されていないものが残っています：{}。", remaining.text());
+    if !unsent.is_empty() {
+        text += "\n残すと、もう一度インストールして同じ PC の鍵を登録するまで送られません。";
+    }
+    if remaining.refused_changes > 0 {
+        text += "\n断られた変更は、残すと、もう一度インストールしたときに内容を確認できます。";
+    }
+    format!("{text}\n保存先：{folder}")
 }

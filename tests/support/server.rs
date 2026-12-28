@@ -52,6 +52,8 @@ pub struct World {
     pub is_revoked: bool,
     /// この種類は受け付けない
     pub refused_kind: Option<String>,
+    /// やるべき作業の変更を断る
+    pub refuses_tasks: bool,
     /// この種類は、混み合っていると答える
     pub busy_kind: Option<String>,
 }
@@ -207,6 +209,7 @@ fn answer(world: &mut World, request: &Request, host: &str) -> (u16, Value) {
             let id = path.trim_start_matches("/v1/uploads/").trim_end_matches("/complete").to_string();
             complete_upload(world, &id)
         }
+        ("PUT", _) if world.refuses_tasks => error(400, "invalid_request"),
         ("PUT", path) => {
             let id = path.trim_start_matches("/v1/tasks/").to_string();
             let mut task = request.json();
